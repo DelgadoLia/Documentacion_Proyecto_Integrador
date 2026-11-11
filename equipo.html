@@ -1,0 +1,815 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Equipo · Clue-me-in</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+
+<style>
+
+/* ===== CONFIGURACIÓN GENERAL ===== */
+
+html {
+  min-height: 100%;
+  overflow-y: auto !important;
+  scroll-behavior: smooth;
+}
+
+body.inner {
+  min-height: 100vh;
+  height: auto !important;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
+
+body.inner main {
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.team-container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 30px 70px;
+}
+
+/* ===== PORTADA EDITORIAL ===== */
+
+.team-poster {
+  min-height: 430px;
+  padding: 28px 35px;
+  margin-bottom: 75px;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+
+  background: linear-gradient(
+    145deg,
+    #493c9d,
+    #963b9c 38%,
+    #e743a0 72%,
+    #ffb28b
+  );
+
+  color: white;
+}
+
+.team-poster::before {
+  content: "✳";
+  position: absolute;
+  font-size: 290px;
+  right: 20px;
+  top: 40px;
+  line-height: 1;
+  color: rgba(255,255,255,.12);
+  transform: rotate(-15deg);
+}
+
+.poster-top,
+.poster-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.poster-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(75px,12vw,135px);
+  font-weight: 700;
+  line-height: .72;
+  letter-spacing: -5px;
+}
+
+.poster-title span:last-child {
+  color: #ffd7a5;
+  font-style: italic;
+}
+
+.poster-bottom a {
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid white;
+  padding-bottom: 5px;
+}
+
+/* ===== ENCABEZADOS ===== */
+
+.team-section {
+  margin-bottom: 75px;
+}
+
+.team-heading {
+  margin-bottom: 30px;
+}
+
+.team-heading small {
+  display: block;
+  color: #b15b91;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.team-heading h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 44px;
+  line-height: 1;
+  margin: 0 0 13px;
+}
+
+.team-heading p {
+  max-width: 730px;
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: .8;
+}
+
+/* ===== INTEGRANTES ===== */
+
+.team-members {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+
+.member {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--member-color);
+  transition: transform .3s,box-shadow .3s;
+}
+
+.member:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(60,30,60,.12);
+}
+
+.member::after {
+  content: "✳";
+  position: absolute;
+  right: -15px;
+  top: -30px;
+  font-size: 130px;
+  color: rgba(255,255,255,.25);
+  pointer-events: none;
+}
+
+.member-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.member-avatar {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.65);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 39px;
+  font-weight: 700;
+}
+
+.member-number {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: .65;
+}
+
+.member h3 {
+  position: relative;
+  z-index: 1;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 29px;
+  line-height: 1.1;
+  margin: 23px 0 5px;
+}
+
+.member-role {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 7px 12px;
+  background: rgba(255,255,255,.55);
+  border-radius: 20px;
+}
+
+.member p {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 19px 0;
+}
+
+.member p b {
+  font-size: 13px;
+}
+
+.member-link {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+  transition: opacity .2s;
+}
+
+.member-link:hover {
+  opacity: .6;
+}
+
+/* ===== DISTRIBUCIÓN DEL TRABAJO ===== */
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+
+.workflow-card {
+  padding: 25px;
+  border-radius: 18px;
+  background: #f5edf4;
+  transition: transform .3s,background .3s;
+}
+
+.workflow-card:hover {
+  transform: translateY(-6px);
+  background: #f0ddec;
+}
+
+.workflow-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 13px;
+  background: white;
+  font-size: 22px;
+  margin-bottom: 17px;
+}
+
+.workflow-card h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.workflow-card p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.workflow-card code {
+  background: rgba(255,255,255,.8);
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+/* ===== RAMAS ===== */
+
+.branch-box {
+  padding: 30px;
+  margin-top: 20px;
+  border-radius: 20px;
+  background: linear-gradient(120deg,#e9def5,#f9e2ed);
+}
+
+.branch-box h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 29px;
+  margin: 0 0 12px;
+}
+
+.branch-box p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.branch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.branch {
+  padding: 9px 15px;
+  background: rgba(255,255,255,.75);
+  border-radius: 30px;
+  font-family: monospace;
+  font-size: 12px;
+  transition: transform .2s;
+}
+
+.branch:hover {
+  transform: scale(1.07);
+}
+
+/* ===== ETIQUETAS ===== */
+
+.labels-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.label-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform .2s;
+}
+
+.label-chip:hover {
+  transform: translateY(-4px);
+}
+
+.label-chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.label-feature {background:#f8dcae;color:#936322}
+.label-bug {background:#f7c5cb;color:#a63c52}
+.label-integration {background:#d9c9f2;color:#7350a2}
+.label-security {background:#bfe3d4;color:#31745c}
+.label-data {background:#bcd5f5;color:#345f9b}
+
+/* ===== CIERRE ===== */
+
+.team-final {
+  padding: 40px;
+  text-align: center;
+  border-radius: 23px;
+  background: linear-gradient(120deg,#f5d9e9,#e9def5);
+}
+
+.team-final h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 39px;
+  margin: 0 0 12px;
+}
+
+.team-final p {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ===== ANIMACIONES ===== */
+
+.team-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+
+.team-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .team-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:750px) {
+  .team-members {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:550px) {
+  .team-container {
+    padding: 15px 15px 45px;
+  }
+
+  .team-poster {
+    min-height: 350px;
+    padding: 22px;
+  }
+
+  .poster-title {
+    font-size: 75px;
+  }
+
+  .poster-top,
+  .poster-bottom {
+    font-size: 8px;
+  }
+
+  .team-heading h2 {
+    font-size: 36px;
+  }
+
+  .member {
+    padding: 23px;
+  }
+
+  .team-final {
+    padding: 28px 20px;
+  }
+}
+
+</style>
+</head>
+
+<body class="inner">
+
+<aside id="side"></aside>
+
+<main>
+
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Trabajo colaborativo</div>
+  <h1>Equipo</h1>
+  <p>Personas, responsabilidades y organización del proyecto.</p>
+</header>
+
+<div class="team-container">
+
+  <!-- PORTADA -->
+
+  <section class="team-poster team-reveal">
+
+    <div class="poster-top">
+      <span>CLUE-ME-IN</span>
+      <span>TRABAJO COLABORATIVO</span>
+    </div>
+
+    <div class="poster-title">
+      <span>CUATRO</span>
+      <span>IDEAS.</span>
+      <span>UN EQUIPO.</span>
+    </div>
+
+    <div class="poster-bottom">
+      <span>CREATIVIDAD · TECNOLOGÍA · COLABORACIÓN</span>
+      <a href="#integrantes">CONÓCENOS ↓</a>
+    </div>
+
+  </section>
+
+  <!-- INTEGRANTES -->
+
+  <section class="team-section team-reveal" id="integrantes">
+
+    <div class="team-heading">
+      <small>01 / LAS PERSONAS DETRÁS DEL PROYECTO</small>
+      <h2>Conoce al equipo</h2>
+      <p>
+        Cada integrante tiene a su cargo un componente principal
+        del proyecto, aportando conocimientos y habilidades
+        para construir una plataforma integrada.
+      </p>
+    </div>
+
+    <div class="team-members">
+
+      <article class="member" style="--member-color:#d9c9f2">
+
+        <div class="member-top">
+          <div class="member-avatar">D</div>
+          <span class="member-number">01 / 04</span>
+        </div>
+
+        <h3>Dulce Mariana Andrade Olvera</h3>
+        <span class="member-role">LA ANALISTA</span>
+
+        <p>
+          <b>Python y análisis de datos.</b>
+          Encargada de la lógica y el análisis de datos del
+          proyecto, así como de la elaboración de gráficas
+          con Matplotlib para representar los resultados.
+        </p>
+
+        <a class="member-link"
+           href="https://github.com/DulceMarianaAndrade"
+           target="_blank" rel="noopener">
+          Ver perfil de GitHub ↗
+        </a>
+
+      </article>
+
+      <article class="member" style="--member-color:#f2c19f">
+
+        <div class="member-top">
+          <div class="member-avatar">E</div>
+          <span class="member-number">02 / 04</span>
+        </div>
+
+        <h3>Elia Guadalupe Arteaga Delgado</h3>
+        <span class="member-role">LA GUARDIANA</span>
+
+        <p>
+          <b>Seguridad informática.</b>
+          Responsable de la protección de los datos,
+          la identificación y atención de riesgos, y
+          la planificación de medidas de seguridad
+          durante el desarrollo del sistema.
+        </p>
+
+        <a class="member-link"
+           href="https://github.com/delgadolia"
+           target="_blank" rel="noopener">
+          Ver perfil de GitHub ↗
+        </a>
+
+      </article>
+
+      <article class="member" style="--member-color:#f8dcae">
+
+        <div class="member-top">
+          <div class="member-avatar">G</div>
+          <span class="member-number">03 / 04</span>
+        </div>
+
+        <h3>Georgina Guadalupe Calzada González</h3>
+        <span class="member-role">LA DISEÑADORA</span>
+
+        <p>
+          <b>Flutter e interfaz de usuario.</b>
+          Encargada del diseño y desarrollo visual
+          de la aplicación, buscando una experiencia
+          atractiva, intuitiva y consistente en sus
+          diferentes secciones.
+        </p>
+
+        <a class="member-link"
+           href="https://github.com/Nnova7"
+           target="_blank" rel="noopener">
+          Ver perfil de GitHub ↗
+        </a>
+
+      </article>
+
+      <article class="member" style="--member-color:#f4a3d6">
+
+        <div class="member-top">
+          <div class="member-avatar">V</div>
+          <span class="member-number">04 / 04</span>
+        </div>
+
+        <h3>Valeria Ramos López</h3>
+        <span class="member-role">LA ARQUITECTA</span>
+
+        <p>
+          <b>Base de datos distribuida.</b>
+          Responsable de la administración de la base
+          de datos y de las decisiones relacionadas
+          con la distribución de información entre
+          los diferentes contenedores o nodos.
+        </p>
+
+        <a class="member-link"
+           href="https://github.com/valeriaramoslopez"
+           target="_blank" rel="noopener">
+          Ver perfil de GitHub ↗
+        </a>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ORGANIZACIÓN -->
+
+  <section class="team-section team-reveal">
+
+    <div class="team-heading">
+      <small>02 / ORGANIZACIÓN</small>
+      <h2>¿Cómo trabajamos?</h2>
+      <p>
+        El desarrollo se organiza mediante un flujo de
+        trabajo colaborativo que facilita la integración
+        de cambios, la revisión del código y el seguimiento
+        de las decisiones del proyecto.
+      </p>
+    </div>
+
+    <div class="workflow-grid">
+
+      <article class="workflow-card">
+        <div class="workflow-icon">⌘</div>
+        <h3>Ramas de desarrollo</h3>
+        <p>
+          La rama <code>main</code> conserva las versiones
+          integradas y funcionales. Las nuevas tareas se
+          desarrollan en ramas independientes para evitar
+          afectar directamente la versión principal.
+        </p>
+      </article>
+
+      <article class="workflow-card">
+        <div class="workflow-icon">↗</div>
+        <h3>Revisión de cambios</h3>
+        <p>
+          La integración se realiza mediante Pull Requests,
+          que permiten revisar las modificaciones y recibir
+          observaciones de otra integrante antes de incorporarlas.
+        </p>
+      </article>
+
+      <article class="workflow-card">
+        <div class="workflow-icon">▤</div>
+        <h3>Documentación</h3>
+        <p>
+          El repositorio mantiene archivos de apoyo como el
+          README, la bitácora de uso de IA, el registro de
+          decisiones de diseño y los archivos de configuración.
+        </p>
+      </article>
+
+      <article class="workflow-card">
+        <div class="workflow-icon">✧</div>
+        <h3>Control de versiones</h3>
+        <p>
+          Git y GitHub permiten mantener un historial de
+          modificaciones, identificar aportaciones y
+          facilitar el trabajo simultáneo del equipo.
+        </p>
+      </article>
+
+    </div>
+
+    <!-- RAMAS -->
+
+    <div class="branch-box">
+
+      <h3>Tipos de ramas</h3>
+
+      <p>
+        Cada rama se identifica mediante un prefijo
+        que permite reconocer el propósito de los cambios.
+      </p>
+
+      <div class="branch-list">
+        <span class="branch">feature/</span>
+        <span class="branch">fix/</span>
+        <span class="branch">docs/</span>
+        <span class="branch">test/</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ETIQUETAS -->
+
+  <section class="team-section team-reveal">
+
+    <div class="team-heading">
+      <small>03 / CLASIFICACIÓN</small>
+      <h2>Etiquetas de trabajo</h2>
+      <p>
+        Se utilizan etiquetas para clasificar las tareas
+        del proyecto según su naturaleza y facilitar
+        su identificación dentro del repositorio.
+      </p>
+    </div>
+
+    <div class="labels-container">
+
+      <span class="label-chip label-feature">Funcionalidad</span>
+
+      <span class="label-chip label-bug">Corrección de errores</span>
+
+      <span class="label-chip label-integration">Integración</span>
+
+      <span class="label-chip label-security">Seguridad</span>
+
+      <span class="label-chip label-data">Datos</span>
+
+    </div>
+
+  </section>
+
+  <!-- CIERRE -->
+
+  <section class="team-final team-reveal">
+
+    <h2>Un proyecto, cuatro perspectivas.</h2>
+
+    <p>
+      La colaboración entre las distintas áreas permite
+      integrar diseño, análisis, seguridad y administración
+      de datos para dar forma a Clue-me-in.
+    </p>
+
+  </section>
+
+  <p style="margin-top:25px">
+    <a class="more" href="index.html">« Volver al inicio</a>
+  </p>
+
+</div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+
+<script>
+
+// Aparición progresiva de las secciones
+
+const teamElements = document.querySelectorAll('.team-reveal');
+
+if ('IntersectionObserver' in window) {
+
+  const teamObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('visible');
+
+        teamObserver.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
+
+  teamElements.forEach((element) => {
+    teamObserver.observe(element);
+  });
+
+} else {
+
+  teamElements.forEach((element) => {
+    element.classList.add('visible');
+  });
+
+}
+
+</script>
+
+</body>
+</html>

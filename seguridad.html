@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cubo de McCumber · Clue-me-in</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+
+<style>
+/* ===== CONFIGURACIÓN GENERAL ===== */
+
+html {
+  min-height: 100%;
+  overflow-y: auto !important;
+  scroll-behavior: smooth;
+}
+
+body.inner {
+  min-height: 100vh;
+  height: auto !important;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
+
+body.inner main {
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.mc-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 30px 65px;
+}
+
+/* ===== PORTADA EDITORIAL ===== */
+
+.mc-poster {
+  min-height: 380px;
+  padding: 28px 35px;
+  margin-bottom: 55px;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  background: linear-gradient(145deg, #493c9d, #963b9c 38%, #e743a0 72%, #ffb28b);
+}
+
+.mc-poster::after {
+  content: "✳";
+  position: absolute;
+  right: 20px;
+  top: 5px;
+  font-size: 260px;
+  line-height: 1;
+  color: rgba(255,255,255,.13);
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+.mc-poster-top,
+.mc-poster-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: Quicksand, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mc-poster-title {
+  position: relative;
+  z-index: 1;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(75px, 11vw, 125px);
+  font-weight: 700;
+  line-height: .8;
+  letter-spacing: -5px;
+}
+
+.mc-poster-title span { display: block; }
+
+.mc-poster-title span:last-child {
+  color: #ffd5a0;
+  font-style: italic;
+}
+
+.mc-poster-bottom a {
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid white;
+  padding-bottom: 4px;
+}
+
+/* ===== ENCABEZADOS ===== */
+
+.mc-section { margin: 55px 0 25px; }
+
+.mc-heading { margin-bottom: 22px; }
+
+.mc-heading small {
+  display: block;
+  color: #b15b91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.mc-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  line-height: 1;
+  margin: 0 0 12px;
+}
+
+.mc-heading p {
+  max-width: 800px;
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: .85;
+}
+
+/* ===== EXPLICACIÓN ===== */
+
+.mc-intro {
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #f5e4f1, #eee3fa);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mc-intro::after {
+  content: "01";
+  position: absolute;
+  right: 18px;
+  bottom: -35px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 130px;
+  font-weight: 700;
+  color: rgba(160,90,150,.09);
+}
+
+.mc-intro h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.mc-intro p {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  line-height: 1.95;
+  margin: 0;
+}
+
+/* ===== INSTRUCCIONES ===== */
+
+.mc-instructions {
+  padding: 22px 25px;
+  margin: 18px 0;
+  border-left: 5px solid #e743a0;
+  background: #fff0f7;
+  border-radius: 0 14px 14px 0;
+}
+
+.mc-instructions h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.mc-instructions p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ===== AVISO DE ESCENARIOS ===== */
+
+.mc-warning {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px 24px;
+  margin: 22px 0 35px;
+  border: 1px solid #e8b6d1;
+  border-radius: 15px;
+  background: #fff8fc;
+}
+
+.mc-warning-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7d5e9;
+  font-size: 19px;
+}
+
+.mc-warning h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  margin: 0 0 7px;
+}
+
+.mc-warning p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ===== CUBO INTERACTIVO ===== */
+
+.mc {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin: 22px 0;
+}
+
+.mc-box {
+  background: #fff8fc;
+  color: #17122b;
+  border: 1.5px solid #dcb4d2;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 #e9b4d5;
+  font-family: Quicksand, sans-serif;
+}
+
+.mc-stage {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  background:
+    radial-gradient(rgba(23,18,43,.13) 1.2px, transparent 1.6px) 0 0/8px 8px,
+    linear-gradient(135deg, #ffd1e8 0%, #f3c8ff 55%, #c9f4ee 100%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.mc-stage:active { cursor: grabbing; }
+
+.mc-cube {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.mc-c {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+
+.mc-f {
+  position: absolute;
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) / -2);
+  width: var(--w);
+  height: var(--w);
+  backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(23,18,43,.55);
+  font: 700 19px Comfortaa, sans-serif;
+  color: #17122b;
+  transition: opacity .25s, background .25s;
+}
+
+.mc-f.front { transform: translateZ(var(--h)); }
+.mc-f.back  { transform: rotateY(180deg) translateZ(var(--h)); }
+.mc-f.right { transform: rotateY(90deg) translateZ(var(--h)); }
+.mc-f.left  { transform: rotateY(-90deg) translateZ(var(--h)); }
+.mc-f.top   { transform: rotateX(90deg) translateZ(var(--h)); }
+.mc-f.bot   { transform: rotateX(-90deg) translateZ(var(--h)); }
+
+.mc-f.hot { color: white; }
+
+.mc-c.off .mc-f { opacity: .14; }
+
+.mc-c.sel .mc-f {
+  box-shadow: inset 0 0 0 4px #17122b;
+  border-color: #17122b;
+}
+
+.mc-c:not(.off) .mc-f:hover { filter: brightness(1.12); }
+
+/* ===== ETIQUETAS DEL CUBO ===== */
+
+.mc-lbls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mc-l {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid #17122b;
+  background: white;
+  color: #17122b;
+  font: 700 12px Quicksand, sans-serif;
+  padding: 5px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .2s;
+}
+
+.mc-l[data-a=s] { background: #c8f560; }
+.mc-l[data-a=c] { background: #ffc247; }
+.mc-l[data-a=g] { background: #7fe5d8; }
+
+.mc-l:hover {
+  filter: brightness(1.08);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.mc-l[data-a].on {
+  background: #e743a0;
+  border-color: #17122b;
+  color: white;
+}
+
+/* ===== CONTROLES ===== */
+
+.mc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  border-top: 1px solid #e8c9dd;
+  font-size: 12px;
+}
+
+.mc-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mc-scale i {
+  display: inline-block;
+  width: 85px;
+  height: 9px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #eee0ff, #ff91c8, #c4126f);
+}
+
+.mc-btn {
+  font: 700 12px Quicksand, sans-serif;
+  background: #f8d9eb;
+  color: #17122b;
+  border: 1px solid #d79abf;
+  border-radius: 20px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.mc-btn:hover {
+  background: #f3b6d8;
+  transform: translateY(-2px);
+}
+
+/* ===== PANEL DE RIESGOS ===== */
+
+.mc-panel h3 {
+  margin: 0;
+  padding: 18px 16px 5px;
+  font: 700 17px Comfortaa, sans-serif;
+}
+
+.mc-panel .sub {
+  padding: 5px 16px 13px;
+  font-size: 12px;
+  opacity: .85;
+}
+
+.mc-list {
+  max-height: 390px;
+  overflow: auto;
+  padding: 5px 10px 10px;
+  border-top: 1px dashed #e2b6d0;
+}
+
+.mc-it {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #f2dce9;
+  padding: 12px 6px;
+  cursor: pointer;
+  font: 500 12px Quicksand, sans-serif;
+  color: #17122b;
+  transition: background .2s;
+}
+
+.mc-it:hover { background: #ffeaf5; }
+
+.mc-it small {
+  margin-left: auto;
+  opacity: .7;
+  white-space: nowrap;
+}
+
+.mc-empty {
+  padding: 20px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.mc-hint {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 18px 0;
+  padding: 17px 20px;
+  background: #f3edf8;
+  border-radius: 12px;
+}
+
+/* ===== EJES Y DIMENSIONES ===== */
+
+.mc-axes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 35px;
+}
+
+.mc-axis {
+  padding: 18px;
+  background: #f8edf5;
+  border-radius: 14px;
+}
+
+.mc-axis h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  margin: 0 0 9px;
+}
+
+.mc-axis p {
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.mc-axis:nth-child(1) { background: #e7dafa; }
+.mc-axis:nth-child(2) { background: #f8e1b9; }
+.mc-axis:nth-child(3) { background: #cceee7; }
+
+/* ===== CIERRE ===== */
+
+.mc-final {
+  padding: 32px;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(120deg, #f4d9e9, #e8def7);
+  margin-top: 40px;
+}
+
+.mc-final h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  margin: 0 0 10px;
+}
+
+.mc-final p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ===== ANIMACIONES ===== */
+
+.mc-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.mc-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mc-l:focus-visible,
+.mc-it:focus-visible,
+.mc-btn:focus-visible {
+  outline: 3px solid #e743a0;
+  outline-offset: 3px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 980px) {
+  .mc { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .mc-axes { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 550px) {
+  .mc-container { padding: 12px 15px 45px; }
+
+  .mc-poster {
+    min-height: 320px;
+    padding: 22px;
+  }
+
+  .mc-poster-title {
+    font-size: 72px;
+    letter-spacing: -3px;
+  }
+
+  .mc-poster-top,
+  .mc-poster-bottom { font-size: 8px; }
+
+  .mc-stage { height: 380px; }
+
+  .mc-foot { gap: 12px; }
+
+  .mc-warning { padding: 17px; }
+
+  .mc-heading h2 { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body class="inner">
+
+<aside id="side"></aside>
+
+<main>
+
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Seguridad en Sistemas de Cómputo I</div>
+  <h1>Seguridad de la información</h1>
+  <p>Identificación de riesgos mediante el modelo tridimensional de McCumber.</p>
+</header>
+
+<div class="mc-container">
+
+  <!-- PORTADA -->
+
+  <section class="mc-poster mc-reveal">
+
+    <div class="mc-poster-top">
+      <span>CLUE-ME-IN</span>
+      <span>SEGURIDAD INFORMÁTICA</span>
+    </div>
+
+    <div class="mc-poster-title">
+      <span>EL CUBO</span>
+      <span>DE</span>
+      <span>McCUMBER.</span>
+    </div>
+
+    <div class="mc-poster-bottom">
+      <span>CONFIDENCIALIDAD · INTEGRIDAD · DISPONIBILIDAD</span>
+      <a href="#modelo">EXPLORAR MODELO ↓</a>
+    </div>
+
+  </section>
+
+  <!-- EXPLICACIÓN -->
+
+  <section class="mc-reveal" id="modelo">
+
+    <div class="mc-heading">
+      <small>01 / FUNDAMENTO</small>
+      <h2>¿Por qué elegimos este modelo?</h2>
+    </div>
+
+    <div class="mc-intro">
+      <h3>Una visión tridimensional de la seguridad</h3>
+      <p>
+        Se eligió el cubo de McCumber porque el enfoque principal
+        de esta entrega era la tríada CIA (Confidencialidad,
+        Integridad y Disponibilidad), y necesitábamos una forma
+        de visualizar cómo aplicar cada uno de estos principios
+        en diferentes situaciones. El cubo permite relacionar
+        los objetivos de seguridad con los estados de la información
+        y las medidas de protección, facilitando la identificación
+        de posibles riesgos y sus soluciones.
+      </p>
+    </div>
+
+    <div class="mc-instructions">
+      <h3>¿Cómo explorar el cubo?</h3>
+      <p>
+        Arrastra el cubo para girarlo y observar sus diferentes caras.
+        Selecciona una etiqueta para resaltar una dimensión completa
+        o pulsa un cubito para consultar los riesgos asociados
+        a esa combinación. El número de cada cubito representa
+        la cantidad de riesgos identificados; cuanto más intenso
+        sea el color rosa, mayor será su cantidad.
+      </p>
+    </div>
+
+    <!-- AVISO IMPORTANTE -->
+
+    <div class="mc-warning">
+      <div class="mc-warning-icon">ⓘ</div>
+      <div>
+        <h3>Alcance de los escenarios representados</h3>
+        <p>
+          Los riesgos mostrados son <strong>suposiciones y escenarios
+          potenciales</strong> planteados a partir de las características
+          conocidas del proyecto a la fecha del 06/11/2026.
+          Aunque son situaciones que podrían presentarse durante
+          el desarrollo o funcionamiento del sistema, no representan
+          incidentes ocurridos ni vulnerabilidades comprobadas.
+          Su identificación en el cubo tiene un propósito preventivo
+          e ilustrativo. La evaluación, priorización, comprobación
+          y tratamiento de estos escenarios se realizarán mediante
+          una metodología específica en una etapa posterior
+          del proyecto.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CUBO -->
+
+  <section class="mc-reveal">
+
+    <div class="mc-heading">
+      <small>02 / EXPLORACIÓN INTERACTIVA</small>
+      <h2>Mapa de riesgos</h2>
+      <p>
+        Explora las combinaciones entre los objetivos de seguridad,
+        los estados de la información y las medidas de protección.
+        Cada selección permite consultar los escenarios relacionados.
+      </p>
+    </div>
+
+    <div class="mc">
+
+      <section class="mc-box">
+
+        <div class="mc-stage" id="stage" aria-label="Cubo de McCumber en tres dimensiones">
+          <div class="mc-cube" id="cube"></div>
+          <div class="mc-lbls" id="lbls"></div>
+        </div>
+
+        <div class="mc-foot">
+          <span class="mc-scale">Menos <i></i> Más riesgos</span>
+          <button class="mc-btn" id="reset" type="button">↻ Restablecer vista</button>
+        </div>
+
+      </section>
+
+      <aside class="mc-box mc-panel" id="panel" aria-live="polite"></aside>
+
+    </div>
+
+    <p class="mc-hint">
+      <strong>Cómo interpretar el cubo:</strong>
+      Los ejes representan el objetivo de seguridad,
+      el estado de la información y la medida de protección.
+      Los cubitos muestran las combinaciones entre estas dimensiones.
+      Selecciona cualquiera para consultar los escenarios asociados.
+    </p>
+
+  </section>
+
+  <!-- DIMENSIONES -->
+
+  <section class="mc-section mc-reveal">
+
+    <div class="mc-heading">
+      <small>03 / DIMENSIONES DEL MODELO</small>
+      <h2>Los tres ejes de seguridad</h2>
+      <p>
+        El modelo relaciona tres dimensiones que permiten
+        analizar la seguridad de la información desde
+        diferentes perspectivas.
+      </p>
+    </div>
+
+    <div class="mc-axes">
+
+      <article class="mc-axis">
+        <h3>Objetivos de seguridad</h3>
+        <p>
+          <strong>Confidencialidad:</strong> impedir el acceso
+          a información por personas no autorizadas.
+          <br><br>
+          <strong>Integridad:</strong> conservar la exactitud
+          y consistencia de los datos.
+          <br><br>
+          <strong>Disponibilidad:</strong> garantizar el acceso
+          a la información cuando sea necesario.
+        </p>
+      </article>
+
+      <article class="mc-axis">
+        <h3>Estados de la información</h3>
+        <p>
+          <strong>Transmisión:</strong> información que viaja
+          entre dispositivos o sistemas.
+          <br><br>
+          <strong>Almacenamiento:</strong> información guardada
+          en bases de datos o dispositivos.
+          <br><br>
+          <strong>Procesamiento:</strong> información que está
+          siendo utilizada o modificada.
+        </p>
+      </article>
+
+      <article class="mc-axis">
+        <h3>Medidas de protección</h3>
+        <p>
+          <strong>Tecnología:</strong> herramientas y controles
+          técnicos de seguridad.
+          <br><br>
+          <strong>Políticas y prácticas:</strong> reglas y
+          procedimientos para proteger los recursos.
+          <br><br>
+          <strong>Educación:</strong> capacitación y concientización
+          de las personas usuarias.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- CIERRE -->
+
+  <section class="mc-final mc-reveal">
+
+    <h2>La seguridad se construye desde todas las dimensiones.</h2>
+
+    <p>
+      El cubo de McCumber permite visualizar cómo los objetivos,
+      los estados de la información y las medidas de protección
+      se relacionan entre sí. Esta representación funciona como
+      punto de partida para el análisis posterior de los escenarios
+      identificados en Clue-me-in.
+    </p>
+
+  </section>
+
+  <p style="margin-top:25px">
+    <a class="more" href="index.html">« Volver al inicio</a>
+  </p>
+
+</div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+
+<!-- ===== JAVASCRIPT ORIGINAL DEL CUBO (sin cambios) ===== -->
+<script>
+/* Índices: objetivo C=0 I=1 D=2 · estado Trans=0 Alm=1 Proc=2 · medida Tec=0 Pol=1 Edu=2 */
+const CI=['Confidencialidad','Integridad','Disponibilidad'];
+const ST=['Transmisión','Almacenamiento','Procesamiento'];
+const SG=['Tecnología','Políticas y prácticas','Educación y concientización'];
+const SGs=['Tecnología','Políticas','Educación'];
+
+/* [id, objetivo, estados, medidas, prioridad, riesgo, amenaza, protección] */
+const R=[
+['C-01',0,[1],[0],'Alta','Acceso no autorizado a datos personales','Controles insuficientes, permisos incorrectos o consultas mal hechas.','Autenticación segura y por roles, consultas asociadas a la identidad del usuario y mínimo privilegio.'],
+['C-02',0,[0],[0],'Alta','Interceptación de comunicaciones','Conexiones sin cifrado o configuraciones inadecuadas.','HTTPS mediante TLS y conexiones cifradas.'],
+['C-03',0,[1,0],[0,1],'Alta','Exposición de credenciales y secretos técnicos','Secretos en código fuente, repositorios, archivos de configuración o registros.','Variables de entorno fuera del código, permisos restringidos y hash seguro para contraseñas.'],
+['C-04',0,[1,2],[0,1],'Alta','Acceso indebido a nodos y bases de datos','Puertos expuestos, cuentas compartidas o privilegios excesivos.','Firewall, NAT, ACL, SSH con llaves, VPN o túneles seguros para acceso remoto.'],
+['C-05',0,[2,0],[0],'Alta','Robo o suplantación de sesiones y tokens','Tokens sin expiración, sin firma adecuada o expuestos en tránsito o en el cliente.','Tokens firmados con expiración corta, rotación de llaves, cierre de sesión efectivo y TLS.'],
+['C-06',0,[1],[0],'Media','Datos expuestos en el almacenamiento local de la aplicación','Información y tokens en texto plano en el dispositivo o en el navegador; robo del dispositivo.','Almacenamiento seguro del token (keystore o keychain), base local cifrada cuando sea viable, guardar solo lo indispensable.'],
+['C-07',0,[1,0],[1,2],'Media','Exposición de información mediante herramientas de IA','Introducir información sensible en prompts, archivos o conversaciones externas.','No compartir credenciales, llaves ni datos personales reales; usar datos sintéticos o anonimizados.'],
+['I-01',1,[1,2],[0],'Media','Modificación no autorizada del catálogo','Validación insuficiente de entradas y controles de autorización débiles en la API.','Validación de entradas, consultas parametrizadas, autorización por roles y restricciones en la base de datos.'],
+['I-02',1,[1,2],[0],'Media','Manipulación de favoritos, búsquedas y outfits','Falta de validación de propiedad de registros y autorización insuficiente.','Verificar identidad y permisos en cada operación y registrar modificaciones relevantes.'],
+['I-03',1,[2],[0,2],'Alta','Inyección SQL o NoSQL','Construcción insegura de consultas y validación insuficiente de parámetros.','Consultas parametrizadas, validación de entradas y privilegios mínimos para cuentas de servicio.'],
+['I-04',1,[1,0],[0],'Media','Alteración de información durante la replicación','Verificación, control de acceso y supervisión insuficientes en la replicación.','Conexiones cifradas, privilegios restringidos, monitoreo y verificación de integridad.'],
+['I-05',1,[1],[0,1],'Media','Alteración o corrupción de respaldos y bitácoras','Archivos modificables por quien accede al nodo; respaldos sin verificación.','Sumas de verificación, firma digital con llave pública y privada, bitácoras enviadas a otro nodo y permisos de solo escritura.'],
+['I-06',1,[2],[0,1],'Media','Dependencias o librerías comprometidas o vulnerables','Paquetes desactualizados, maliciosos o inventados; imágenes de contenedor sin revisar.','Fijar versiones, auditar dependencias, imágenes base mínimas y revisión por pull request.'],
+['I-07',1,[2,0],[0,1],'Media','Datos de tiendas incorrectos o manipulados durante la carga','Fuentes externas sin validar, procesos de limpieza incompletos.','Validación de esquema y rangos en la carga, registro del origen de los datos y revisión de anomalías.'],
+['I-08',1,[2],[0,2],'Media','Incorporación de código inseguro generado por IA','Aceptar código generado sin revisión, pruebas ni comprensión.','Revisión humana, pruebas unitarias, análisis de dependencias y revisión antes de integrar cambios.'],
+['D-01',2,[1,2],[0],'Media','Denegación de servicio contra la API REST','Ausencia de límites de solicitudes y de protección ante tráfico anormal.','Limitación de solicitudes, firewall, monitoreo y detección de actividad anormal.'],
+['D-02',2,[1,0],[0,1],'Alta','Caída de nodos','Dependencia de nodos individuales o mecanismos de recuperación insuficientes.','Replicación, monitoreo del estado de nodos, respaldos y procedimientos de recuperación.'],
+['D-03',2,[1,0],[0,1],'Alta','Fallos en replicación y recuperación','Configuración incorrecta o ausencia de pruebas de recuperación.','Monitoreo, pruebas de pérdida de nodo y partición de red, respaldos y restauración documentada.'],
+['D-04',2,[2],[1,2],'Baja','Configuraciones incorrectas generadas con IA','Implementar configuraciones sin comprobar compatibilidad y funcionamiento.','Validar en entornos de prueba, documentar cambios y mantener respaldos.']
+];
+const rk=a=>({id:a[0],c:a[1],s:a[2],g:a[3],p:a[4],n:a[5],t:a[6],m:a[7]});
+const RISKS=R.map(rk);
+
+/* ejes del cubo: x = estado, y = objetivo, z = medida */
+const S = innerWidth<560 ? 62 : 80, W=S-6, H=S/2;
+const cube=document.getElementById('cube'), stage=document.getElementById('stage'), lbls=document.getElementById('lbls');
+cube.style.setProperty('--w',W+'px'); cube.style.setProperty('--h',H+'px');
+const inCell=(r,i,j,k)=>r.c===j && r.s.includes(i) && r.g.includes(k);
+const cellRisks=(i,j,k)=>RISKS.filter(r=>inCell(r,i,j,k));
+
+let rx=-25, ry=-35, f={c:null,s:null,g:null}, sel=null;
+const cubies=[];
+
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++){
+  const faces=[]; if(k===2)faces.push('front'); if(k===0)faces.push('back');
+  if(i===2)faces.push('right'); if(i===0)faces.push('left'); if(j===0)faces.push('top'); if(j===2)faces.push('bot');
+  if(!faces.length) continue;
+  const n=cellRisks(i,j,k).length;
+  const el=document.createElement('div');
+  el.className='mc-c';
+  el.style.transform='translate3d('+(i-1)*S+'px,'+(j-1)*S+'px,'+(k-1)*S+'px)';
+  el.dataset.i=i; el.dataset.j=j; el.dataset.k=k;
+  el.innerHTML=faces.map(c=>{
+    const bg=n?''+(n>=4?'rgba(196,18,111,.96)':'rgba(255,61,154,'+Math.min(.95,.32+.18*n)+')')+'':'rgba(122,60,255,.13)';
+    return '<div class="mc-f '+c+(n>=3?' hot':'')+'" style="background:'+bg+'">'+(n||'')+'</div>';
+  }).join('');
+  cube.appendChild(el); cubies.push({el,i,j,k});
+}
+
+/* etiquetas clicables ancladas a puntos 3D */
+const labels=[];
+const addL=(axis,v,text,pt)=>{
+  const b=document.createElement('button');
+  b.type='button'; b.className='mc-l'; b.textContent=text; b.dataset.a=axis; b.dataset.v=v;
+  lbls.appendChild(b); labels.push({b,pt,axis,v});
+};
+const e=1.5*S;
+ST.forEach((t,i)=>addL('s',i,t,[(i-1)*S,-e-22,e+22]));
+CI.forEach((t,j)=>addL('c',j,t,[-e-58,(j-1)*S,e]));
+SGs.forEach((t,k)=>addL('g',k,t,[e+30,-e-22,(k-1)*S]));
+
+function project([x,y,z]){
+  const a=ry*Math.PI/180, b=rx*Math.PI/180;
+  const x1=x*Math.cos(a)+z*Math.sin(a), z1=-x*Math.sin(a)+z*Math.cos(a);
+  return [x1, y*Math.cos(b)-z1*Math.sin(b)];
+}
+function place(){
+  cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+  const cx=stage.clientWidth/2, cy=stage.clientHeight/2;
+  labels.forEach(l=>{const p=project(l.pt); l.b.style.left=(cx+p[0])+'px'; l.b.style.top=(cy+p[1])+'px';});
+}
+
+const match=r=>(f.c===null||r.c===f.c)&&(f.s===null||r.s.includes(f.s))&&(f.g===null||r.g.includes(f.g));
+const cellOn=(i,j,k)=>(f.c===null||f.c===j)&&(f.s===null||f.s===i)&&(f.g===null||f.g===k);
+
+function paint(){
+  cubies.forEach(c=>{
+    c.el.classList.toggle('off',!cellOn(c.i,c.j,c.k));
+    c.el.classList.toggle('sel',!!sel&&sel[0]===c.i&&sel[1]===c.j&&sel[2]===c.k);
+  });
+  labels.forEach(l=>l.b.classList.toggle('on',f[l.axis]===l.v));
+  const panel=document.getElementById('panel');
+  let title,list;
+  if(sel){
+    list=cellRisks(...sel);
+    title=CI[sel[1]]+' · '+ST[sel[0]]+' · '+SGs[sel[2]];
+  }else{
+    list=RISKS.filter(match);
+    const parts=[]; if(f.c!==null)parts.push(CI[f.c]); if(f.s!==null)parts.push(ST[f.s]); if(f.g!==null)parts.push(SG[f.g]);
+    title=parts.length?parts.join(' · '):'Todos los riesgos';
+  }
+  panel.innerHTML='<h3>'+title+'</h3><div class="sub">'+list.length+(list.length===1?' riesgo':' riesgos')+
+    ((sel||f.c!==null||f.s!==null||f.g!==null)?' · <button class="mc-btn" id="clr" type="button">Quitar selección</button>':'')+'</div>'+
+    (list.length?'<div class="mc-list">'+list.map(r=>
+      '<button class="mc-it" data-id="'+r.id+'"><span class="chip '+r.id[0]+'">'+r.id+'</span><span>'+r.n+'</span><small>'+r.p+'</small></button>').join('')+'</div>'
+      :'<div class="mc-empty">Ningún riesgo identificado en esta combinación. Puede ser una oportunidad para revisar si falta cubrir algo.</div>');
+}
+
+function openRisk(id){
+  const r=RISKS.find(x=>x.id===id);
+  openWindow({
+    title:r.id,
+    html:'<p><b>'+r.n+'</b></p>'+
+      '<h4>Dónde cae en el cubo</h4><p>'+CI[r.c]+' · '+r.s.map(i=>ST[i]).join(' / ')+' · '+r.g.map(k=>SGs[k]).join(' / ')+'</p>'+
+      '<h4>Amenaza o vulnerabilidad</h4><p>'+r.t+'</p>'+
+      '<h4>Protección propuesta</h4><p>'+r.m+'</p>'+
+      '<h4>Prioridad</h4><span class="tool">'+r.p+'</span>'
+  });
+}
+
+/* interacción */
+document.getElementById('panel').addEventListener('click',ev=>{
+  if(ev.target.id==='clr'){f={c:null,s:null,g:null};sel=null;paint();return;}
+  const it=ev.target.closest('.mc-it'); if(it) openRisk(it.dataset.id);
+});
+lbls.addEventListener('click',ev=>{
+  const b=ev.target.closest('.mc-l'); if(!b) return;
+  const a=b.dataset.a, v=+b.dataset.v;
+  f[a]=f[a]===v?null:v; sel=null; paint();
+});
+document.getElementById('reset').onclick=()=>{rx=-25;ry=-35;place();};
+
+let drag=null;
+stage.addEventListener('pointerdown',ev=>{
+  if(ev.target.closest('.mc-l')) return;
+  drag={x:ev.clientX,y:ev.clientY,moved:0,tgt:ev.target.closest('.mc-c')};
+  const mv=m=>{
+    const dx=m.clientX-drag.x, dy=m.clientY-drag.y;
+    drag.moved+=Math.abs(dx)+Math.abs(dy);
+    ry+=dx*.5; rx=Math.max(-85,Math.min(85,rx-dy*.5));
+    drag.x=m.clientX; drag.y=m.clientY; place();
+  };
+  const up=()=>{
+    removeEventListener('pointermove',mv); removeEventListener('pointerup',up);
+    if(drag.moved<6){
+      if(drag.tgt && !drag.tgt.classList.contains('off')){
+        const t=[+drag.tgt.dataset.i,+drag.tgt.dataset.j,+drag.tgt.dataset.k];
+        sel=(sel&&sel.join()===t.join())?null:t;
+      }else sel=null;
+      paint();
+    }
+    drag=null;
+  };
+  addEventListener('pointermove',mv); addEventListener('pointerup',up);
+});
+addEventListener('resize',place);
+place(); paint();
+</script>
+
+<!-- ===== ANIMACIÓN DE APARICIÓN (nuevo) ===== -->
+<script>
+const mcElements = document.querySelectorAll('.mc-reveal');
+
+if ('IntersectionObserver' in window) {
+  const mcObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        mcObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  mcElements.forEach((el) => mcObserver.observe(el));
+} else {
+  mcElements.forEach((el) => el.classList.add('visible'));
+}
+</script>
+
+</body>
+</html>

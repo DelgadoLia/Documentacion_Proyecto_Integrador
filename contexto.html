@@ -1,0 +1,667 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inicio · Clue-me-in</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+
+<style>
+/* ===== INICIO CLUE-ME-IN ===== */
+
+.inicio {
+  overflow: hidden;
+}
+
+.cmi-container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 30px 65px;
+}
+
+/* HERO */
+
+.cmi-hero {
+  position: relative;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  padding: 55px;
+  margin-bottom: 65px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(120deg,#f9d9e9,#e9dafa 60%,#f8e8d5);
+}
+
+.cmi-hero::before,
+.cmi-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cmi-hero::before {
+  width: 310px;
+  height: 310px;
+  right: -65px;
+  top: -100px;
+  background: rgba(255,255,255,.3);
+}
+
+.cmi-hero::after {
+  width: 230px;
+  height: 230px;
+  right: 100px;
+  bottom: -150px;
+  background: rgba(255,255,255,.35);
+}
+
+.cmi-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.cmi-tag {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.65);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.cmi-hero h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(48px,7vw,78px);
+  line-height: .95;
+  margin: 0 0 20px;
+  color: #29232d;
+}
+
+.cmi-hero h2 span {
+  color: #a64c83;
+  font-style: italic;
+}
+
+.cmi-hero p {
+  max-width: 570px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #514454;
+}
+
+.cmi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 27px;
+}
+
+.cmi-btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 30px;
+  background: #34283a;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  transition: transform .25s,background .25s;
+}
+
+.cmi-btn:hover {
+  transform: translateY(-4px);
+  background: #a64c83;
+}
+
+.cmi-btn.secondary {
+  background: rgba(255,255,255,.65);
+  color: #34283a;
+}
+
+/* SECCIONES */
+
+.cmi-section {
+  margin-bottom: 70px;
+}
+
+.cmi-heading {
+  margin-bottom: 25px;
+}
+
+.cmi-heading small {
+  display: block;
+  color: #b15b91;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.cmi-heading h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 43px;
+  line-height: 1;
+  margin: 0 0 12px;
+}
+
+.cmi-heading p {
+  max-width: 730px;
+  line-height: 1.8;
+  opacity: .8;
+}
+
+/* ESTADÍSTICAS */
+
+.cmi-stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.cmi-stat {
+  position: relative;
+  padding: 25px 20px;
+  min-height: 165px;
+  border-radius: 18px;
+  background: var(--stat-color);
+  transition: transform .3s,box-shadow .3s;
+}
+
+.cmi-stat:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(50,30,50,.10);
+}
+
+.cmi-stat b {
+  display: block;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 39px;
+  margin-bottom: 12px;
+}
+
+.cmi-stat span {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* PROBLEMA Y SOLUCIÓN */
+
+.cmi-problem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.cmi-panel {
+  padding: 30px;
+  border-radius: 22px;
+  background: #f7e8ef;
+}
+
+.cmi-panel.solution {
+  background: #eae4f5;
+}
+
+.cmi-panel h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 30px;
+  margin: 0 0 13px;
+}
+
+.cmi-panel p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.cmi-panel .symbol {
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.cmi-problem-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.cmi-mini-stat {
+  padding: 20px;
+  border-radius: 17px;
+  background: #fff;
+  border: 1px solid #eee2ed;
+  transition: transform .25s;
+}
+
+.cmi-mini-stat:hover {
+  transform: translateY(-5px);
+}
+
+.cmi-mini-stat b {
+  display: block;
+  font-size: 27px;
+  color: #ae548c;
+  margin-bottom: 9px;
+}
+
+.cmi-mini-stat span {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* USUARIOS */
+
+.cmi-users {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.cmi-user {
+  padding: 27px;
+  border-radius: 20px;
+  transition: transform .3s,box-shadow .3s;
+}
+
+.cmi-user:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(50,30,50,.09);
+}
+
+.cmi-user .number {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 42px;
+  opacity: .6;
+}
+
+.cmi-user h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.cmi-user p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* CIERRE */
+
+.cmi-final {
+  padding: 38px;
+  text-align: center;
+  border-radius: 24px;
+  background: linear-gradient(120deg,#f5d9e9,#e9def5);
+}
+
+.cmi-final h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 37px;
+  margin: 0 0 12px;
+}
+
+.cmi-final p {
+  max-width: 650px;
+  margin: 0 auto 20px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ANIMACIONES */
+
+.cmi-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+
+.cmi-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmi-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .cmi-stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .cmi-problem {
+    grid-template-columns: 1fr;
+  }
+
+  .cmi-users {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:550px) {
+  .cmi-container {
+    padding: 15px 15px 45px;
+  }
+
+  .cmi-hero {
+    padding: 35px 25px;
+    min-height: 350px;
+  }
+
+  .cmi-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cmi-stat {
+    padding: 17px 13px;
+  }
+
+  .cmi-stat b {
+    font-size: 30px;
+  }
+
+  .cmi-stat span {
+    font-size: 11px;
+  }
+
+  .cmi-problem-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .cmi-heading h2 {
+    font-size: 36px;
+  }
+
+  .cmi-final {
+    padding: 28px 20px;
+  }
+}
+</style>
+</head>
+
+<body class="inner inicio">
+
+<aside id="side"></aside>
+
+<main>
+
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Proyecto</div>
+  <h1>Inicio</h1>
+  <p>Descubre nuevas formas de combinar la moda.</p>
+</header>
+
+<div class="cmi-container">
+<section class="home-poster">
+
+  <div class="poster-top">
+    <span>CLUE-ME-IN</span>
+    <span>DESCUBRIMIENTO DE MODA</span>
+  </div>
+
+  <div class="poster-title">
+    <span>TU</span>
+    <span>ESTILO</span>
+    <span>SIN</span>
+    <span>LÍMITES.</span>
+  </div>
+
+  <div class="poster-bottom">
+    <span>ENCUENTRA TU PRÓXIMA COMBINACIÓN</span>
+    <a href="#proyecto">EXPLORAR PROYECTO ↓</a>
+  </div>
+
+</section>
+
+  <!-- MERCADO -->
+
+  <section class="cmi-section cmi-reveal" id="proyecto">
+
+    <div class="cmi-heading">
+      <small>01 / CONTEXTO</small>
+      <h2>Un mercado en crecimiento</h2>
+      <p>
+        Clue-me-in se desarrolla entre el comercio electrónico
+        de moda, los sistemas de recomendación y la gestión
+        de datos de múltiples tiendas.
+      </p>
+    </div>
+
+    <div class="cmi-stats">
+
+      <article class="cmi-stat" style="--stat-color:#f8dcae">
+        <b>1,068.2</b>
+        <span>
+          Miles de millones de USD: valor del mercado global
+          de ropa de mujer en 2025. Se proyectan 1,412.5
+          miles de millones para 2034.
+        </span>
+      </article>
+
+      <article class="cmi-stat" style="--stat-color:#f4a3d6">
+        <b>+19.2%</b>
+        <span>
+          Crecimiento del comercio electrónico en México
+          durante 2025, hasta alcanzar 941 mil millones de pesos.
+        </span>
+      </article>
+
+      <article class="cmi-stat" style="--stat-color:#d9c9f2">
+        <b>6 de 10</b>
+        <span>
+          Compras en línea se realizan en tiendas de moda,
+          según la AMVO.
+        </span>
+      </article>
+
+      <article class="cmi-stat" style="--stat-color:#f2a46b">
+        <b>35%</b>
+        <span>
+          La moda y ropa fue la segunda categoría más
+          comprada durante El Buen Fin 2025.
+        </span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PROBLEMA Y SOLUCIÓN -->
+
+  <section class="cmi-section cmi-reveal">
+
+    <div class="cmi-heading">
+      <small>02 / NECESIDAD</small>
+      <h2>¿Qué problema buscamos resolver?</h2>
+      <p>
+        Encontrar prendas que coincidan con una idea o estilo
+        puede convertirse en un proceso largo cuando es
+        necesario consultar diferentes tiendas.
+      </p>
+    </div>
+
+    <div class="cmi-problem">
+
+      <article class="cmi-panel">
+        <div class="symbol">⌕</div>
+        <h3>El problema</h3>
+        <p>
+          Los buscadores de las tiendas suelen organizar
+          sus resultados mediante palabras clave, anuncios
+          y popularidad. Además, sus recomendaciones se
+          limitan principalmente a los productos de su
+          propio catálogo.
+        </p>
+      </article>
+
+      <article class="cmi-panel solution">
+        <div class="symbol">✧</div>
+        <h3>La propuesta</h3>
+        <p>
+          Clue-me-in integra información de distintas tiendas
+          y permite generar combinaciones de prendas a partir
+          de un producto seleccionado, mostrando outfits que
+          pueden incluir artículos de diferentes catálogos.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="cmi-problem-stats">
+
+      <article class="cmi-mini-stat">
+        <b>72%</b>
+        <span>
+          Abandona un sitio cuando la búsqueda no responde
+          a sus necesidades (Coveo, 2025).
+        </span>
+      </article>
+
+      <article class="cmi-mini-stat">
+        <b>72.6%</b>
+        <span>
+          Señala que no encontrar productos es la principal
+          razón para no comprar (Qubit).
+        </span>
+      </article>
+
+      <article class="cmi-mini-stat">
+        <b>58% · 65%</b>
+        <span>
+          No encontró productos relacionados con las
+          tendencias Y2K y clean girl aesthetic en el
+          buscador de un retailer (Algolia).
+        </span>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- USUARIOS -->
+
+  <section class="cmi-section cmi-reveal">
+
+    <div class="cmi-heading">
+      <small>03 / ALCANCE</small>
+      <h2>¿Quiénes utilizan la plataforma?</h2>
+      <p>
+        El público principal está conformado por mujeres
+        de 15 a 44 años. La plataforma contempla distintos
+        tipos de usuarios, cada uno con funciones específicas.
+      </p>
+    </div>
+
+    <div class="cmi-users">
+
+      <article class="cmi-user" style="background:#f4a3d6">
+        <span class="number">01</span>
+        <h3>Visitante</h3>
+        <p>
+          Puede conocer la plataforma, consultar las tiendas
+          disponibles y explorar el diseño general de la aplicación,
+          sin necesidad de registrarse.
+        </p>
+      </article>
+
+      <article class="cmi-user" style="background:#f8dcae">
+        <span class="number">02</span>
+        <h3>Usuaria</h3>
+        <p>
+          Puede registrarse, consultar outfits a partir de una
+          prenda, guardar sus combinaciones favoritas y acceder
+          a la tienda original para realizar sus compras.
+        </p>
+      </article>
+
+      <article class="cmi-user" style="background:#d9a9ef">
+        <span class="number">03</span>
+        <h3>Administradora</h3>
+        <p>
+          Gestiona el catálogo de tiendas, categorías y productos,
+          además de consultar las estadísticas generales
+          del sistema.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- CIERRE -->
+
+  <section class="cmi-final cmi-reveal">
+    <h2>Una nueva forma de descubrir tu estilo.</h2>
+
+    <p>
+      Conoce cómo funciona el algoritmo que permite relacionar
+      prendas de diferentes tiendas y generar nuevas
+      posibilidades de combinación.
+    </p>
+
+    <a href="algoritmo.html" class="cmi-btn">
+      Explorar el algoritmo →
+    </a>
+  </section>
+
+</div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+
+<script>
+// Animaciones de aparición al desplazarse
+
+const elementos = document.querySelectorAll('.cmi-reveal');
+
+if ('IntersectionObserver' in window) {
+
+  const observador = new IntersectionObserver((entradas) => {
+
+    entradas.forEach((entrada) => {
+
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        observador.unobserve(entrada.target);
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
+
+  elementos.forEach((elemento) => {
+    observador.observe(elemento);
+  });
+
+} else {
+
+  elementos.forEach((elemento) => {
+    elemento.classList.add('visible');
+  });
+
+}
+</script>
+
+</body>
+</html>

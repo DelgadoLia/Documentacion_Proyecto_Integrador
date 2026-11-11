@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1000" viewBox="0 0 1560 1000">
+  <title>Tríada CIA — Confidencialidad, Integridad y Disponibilidad</title>
+  <desc>Ilustración vectorial sin texto con un candado, un escudo con marca de verificación y un reloj con flecha circular.</desc>
+  <rect width="1560" height="1000" fill="#d8a9f2"/>
+  <rect x="12" y="12" width="1536" height="976" rx="118" fill="#d8a9f2" stroke="#080808" stroke-width="22"/>
+
+  <!-- Triángulo dividido en los tres principios -->
+  <path d="M780 112
+           Q823 112 849 151
+           L1258 744
+           Q1302 811 1224 833
+           L336 833
+           Q258 811 302 744
+           L711 151
+           Q737 112 780 112Z"
+        fill="#f5a0d0" stroke="#080808" stroke-width="20" stroke-linejoin="round"/>
+
+  <path d="M516 431 L780 151 L1044 431 L780 833 L336 833 Q258 811 302 744Z"
+        fill="#a9c2ff" stroke="#080808" stroke-width="0"/>
+  <path d="M1044 431 L1258 744 Q1302 811 1224 833 L780 833 L780 500Z"
+        fill="#ffb36b" stroke="#080808" stroke-width="0"/>
+  <path d="M516 431 L780 151 L1044 431" fill="none" stroke="#080808" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M516 431 L780 500 L1044 431" fill="none" stroke="#080808" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M780 500 L780 833" fill="none" stroke="#080808" stroke-width="20"/>
+  <path d="M516 431 L302 744 Q258 811 336 833 L780 833" fill="none" stroke="#080808" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M1044 431 L1258 744 Q1302 811 1224 833 L780 833" fill="none" stroke="#080808" stroke-width="20" stroke-linejoin="round"/>
+
+  <!-- Candado: confidencialidad -->
+  <path d="M738 257 V226 A42 42 0 0 1 822 226 V257"
+        fill="none" stroke="#080808" stroke-width="20" stroke-linecap="round"/>
+  <rect x="710" y="257" width="140" height="125" rx="20" fill="#f5a0d0" stroke="#080808" stroke-width="20"/>
+  <circle cx="780" cy="310" r="14" fill="#080808"/>
+  <path d="M780 322 V345" stroke="#080808" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Escudo con check: integridad -->
+  <path d="M548 564 L642 599 L642 682 Q642 746 548 782 Q454 746 454 682 L454 599Z"
+        fill="#a9c2ff" stroke="#080808" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M505 674 L536 704 L590 644" fill="none" stroke="#080808" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Reloj con flecha circular: disponibilidad -->
+  <path d="M1099 644 A91 91 0 1 1 1084 592" fill="none" stroke="#080808" stroke-width="19" stroke-linecap="round"/>
+  <path d="M1083 568 L1120 588 L1092 620" fill="none" stroke="#080808" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1014 610 V665 L1055 686" fill="none" stroke="#080808" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Escudo central y cerradura -->
+  <path d="M780 420 L909 466 V545 Q909 641 780 691 Q651 641 651 545 V466Z"
+        fill="#fff4df" stroke="#080808" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M750 526 V503 A30 30 0 0 1 810 503 V526"
+        fill="none" stroke="#080808" stroke-width="17" stroke-linecap="round"/>
+  <rect x="731" y="524" width="98" height="88" rx="16" fill="#080808"/>
+  <circle cx="780" cy="557" r="12" fill="#fff4df"/>
+  <path d="M780 566 L769 592 H791Z" fill="#fff4df"/>
+
+  <!-- Destellos decorativos -->
+  <g fill="#fff4df" stroke="#080808" stroke-width="11" stroke-linejoin="round">
+    <rect x="309" y="360" width="116" height="46" rx="23" transform="rotate(24 367 383)"/>
+    <rect x="386" y="276" width="116" height="46" rx="23" transform="rotate(58 444 299)"/>
+    <rect x="1135" y="276" width="116" height="46" rx="23" transform="rotate(-58 1193 299)"/>
+    <rect x="1135" y="360" width="116" height="46" rx="23" transform="rotate(-24 1193 383)"/>
+  </g>
+</svg>

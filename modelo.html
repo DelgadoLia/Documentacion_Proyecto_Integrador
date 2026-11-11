@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo de datos · Clue-me-in</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+
+<style>
+/* ===== CONFIGURACIÓN GENERAL ===== */
+
+html {
+  min-height: 100%;
+  overflow-y: auto !important;
+  scroll-behavior: smooth;
+}
+
+body.inner {
+  min-height: 100vh;
+  height: auto !important;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
+
+body.inner main {
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.dm-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 30px 65px;
+}
+
+/* ===== PORTADA EDITORIAL ===== */
+
+.dm-poster {
+  min-height: 380px;
+  padding: 28px 35px;
+  margin-bottom: 55px;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  background: linear-gradient(145deg, #493c9d, #963b9c 38%, #e743a0 72%, #ffb28b);
+}
+
+.dm-poster::after {
+  content: "✳";
+  position: absolute;
+  right: 20px;
+  top: 5px;
+  font-size: 260px;
+  line-height: 1;
+  color: rgba(255,255,255,.13);
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+.dm-poster-top,
+.dm-poster-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: Quicksand, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.dm-poster-top span:first-child {
+  font-family: var(--wide);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.dm-poster-title {
+  position: relative;
+  z-index: 1;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(75px, 11vw, 125px);
+  font-weight: 700;
+  line-height: .8;
+  letter-spacing: -5px;
+}
+
+.dm-poster-title span { display: block; }
+
+.dm-poster-title span:last-child {
+  color: #ffd5a0;
+  font-style: italic;
+}
+
+.dm-poster-bottom a {
+  color: white;
+  text-decoration: none;
+  border-bottom: 1px solid white;
+  padding-bottom: 4px;
+}
+
+/* ===== ENCABEZADOS ===== */
+
+.dm-section { margin: 55px 0 25px; }
+
+.dm-heading { margin-bottom: 22px; }
+
+.dm-heading small {
+  display: block;
+  color: #b15b91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.dm-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  line-height: 1;
+  margin: 0 0 12px;
+}
+
+.dm-heading p {
+  max-width: 800px;
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: .85;
+}
+
+/* ===== EXPLICACIÓN ===== */
+
+.dm-intro {
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #f5e4f1, #eee3fa);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dm-intro::after {
+  content: "12";
+  position: absolute;
+  right: 18px;
+  bottom: -35px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 130px;
+  font-weight: 700;
+  color: rgba(160,90,150,.09);
+}
+
+.dm-intro h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.dm-intro p {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  line-height: 1.95;
+  margin: 0;
+}
+
+.dm-instructions {
+  padding: 22px 25px;
+  margin: 18px 0;
+  border-left: 5px solid #e743a0;
+  background: #fff0f7;
+  border-radius: 0 14px 14px 0;
+}
+
+.dm-instructions h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.dm-instructions p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ===== AVISO ===== */
+
+.dm-note {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px 24px;
+  margin: 22px 0 10px;
+  border: 1px solid #e8b6d1;
+  border-radius: 15px;
+  background: #fff8fc;
+}
+
+.dm-note-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7d5e9;
+  font-size: 19px;
+}
+
+.dm-note h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  margin: 0 0 7px;
+}
+
+.dm-note p {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ===== TABLERO DEL DIAGRAMA ===== */
+
+.dm-fade {
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+
+.dm-fade.visible { opacity: 1; }
+
+.dm-board {
+  background: #fff8fc;
+  color: #17122b;
+  border: 1.5px solid #dcb4d2;
+  border-radius: 15px;
+  box-shadow: 5px 5px 0 #e9b4d5;
+  padding: 24px;
+  font-family: Quicksand, sans-serif;
+}
+
+/* filtros */
+
+.dm-board .legend {
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.dm-board .legend button {
+  font: 700 12px Quicksand, sans-serif;
+  background: #f8d9eb;
+  color: #17122b;
+  border: 1px solid #d79abf;
+  border-radius: 20px;
+  box-shadow: none;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.dm-board .legend button:hover {
+  background: #f3b6d8;
+  transform: translateY(-2px);
+}
+
+.dm-board .legend button.on {
+  background: #e743a0;
+  border-color: #17122b;
+  color: white;
+}
+
+.dm-board .legend i {
+  border: 1.5px solid rgba(23,18,43,.55);
+  border-radius: 50%;
+}
+
+.dm-board .legend button:focus-visible,
+.dm-board .ent:focus-visible {
+  outline: 3px solid #e743a0;
+  outline-offset: 3px;
+}
+
+/* diagrama */
+
+.dm-board .erd { padding: 10px 0 180px; }
+
+.dm-board .erd .links line {
+  stroke: #7a4aa8;
+  opacity: .5;
+}
+
+.dm-board .erd .links line.hl {
+  stroke: #e743a0;
+  stroke-width: 3.5px;
+  opacity: 1;
+}
+
+.dm-board .erd .links text {
+  fill: #493c9d;
+  stroke: #fff8fc;
+}
+
+.dm-board .ent {
+  border: 1.5px solid rgba(23,18,43,.5);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 rgba(23,18,43,.16);
+}
+
+.dm-board .ent .head {
+  font-size: 11px;
+  color: #17122b;
+}
+
+.dm-board .ent .attrs {
+  background: #fff8fc;
+  color: #17122b;
+  border: 1.5px solid #dcb4d2;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 #e9b4d5;
+  font-family: Quicksand, sans-serif;
+}
+
+.dm-board .attrs li { border-bottom: 1px dotted #d8bcd0; }
+
+.dm-board .attrs li b {
+  background: #e743a0;
+  border-radius: 99px;
+  padding: 0 7px;
+}
+
+.dm-board .attrs li b.FK { background: #493c9d; }
+
+.dm-board .attrs .nd {
+  display: block;
+  margin-top: 8px;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  background: #f3edf8;
+  border-radius: 8px;
+  border-bottom: 0;
+}
+
+.dm-hint {
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 18px 0;
+  padding: 17px 20px;
+  background: #f3edf8;
+  border-radius: 12px;
+}
+
+/* ===== GRUPOS ===== */
+
+.dm-groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+
+.dm-group {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--gc);
+  color: #17122b;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.dm-group:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(60,30,60,.12);
+}
+
+.dm-group .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  opacity: .55;
+  line-height: 1;
+}
+
+.dm-group h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  margin: 8px 0 8px;
+}
+
+.dm-group p {
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ===== CIERRE ===== */
+
+.dm-final {
+  padding: 34px;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(120deg, #f4d9e9, #e8def7);
+  margin-top: 40px;
+}
+
+.dm-final h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  margin: 0 0 10px;
+}
+
+.dm-final p {
+  max-width: 700px;
+  margin: 0 auto 20px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.dm-btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 30px;
+  background: #34283a;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  transition: transform .25s, background .25s;
+}
+
+.dm-btn:hover {
+  transform: translateY(-4px);
+  background: #a64c83;
+}
+
+/* ===== ANIMACIONES ===== */
+
+.dm-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.dm-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 980px) {
+  .dm-groups { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .dm-board .erd { padding-bottom: 60px; }
+}
+
+@media (max-width: 550px) {
+  .dm-container { padding: 12px 15px 45px; }
+
+  .dm-poster {
+    min-height: 320px;
+    padding: 22px;
+  }
+
+  .dm-poster-title {
+    font-size: 72px;
+    letter-spacing: -3px;
+  }
+
+  .dm-poster-top,
+  .dm-poster-bottom { font-size: 8px; }
+
+  .dm-poster-top span:first-child { font-size: 12px; }
+
+  .dm-heading h2 { font-size: 34px; }
+
+  .dm-board { padding: 16px; }
+
+  .dm-note { padding: 17px; }
+
+  .dm-groups { grid-template-columns: 1fr; }
+
+  .dm-final { padding: 26px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-reveal,
+  .dm-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body class="inner">
+
+<aside id="side"></aside>
+
+<main>
+
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Ingeniería de Datos I</div>
+  <h1>Modelo de datos</h1>
+  <p>12 entidades, un objetivo: combinar prendas de distintas tiendas en un mismo outfit. Modelo preliminar, sujeto a cambios.</p>
+</header>
+
+<div class="dm-container">
+
+  <!-- PORTADA -->
+
+  <section class="dm-poster dm-reveal">
+
+    <div class="dm-poster-top">
+      <span>CLUE-ME-IN</span>
+      <span>INGENIERÍA DE DATOS</span>
+    </div>
+
+    <div class="dm-poster-title">
+      <span>DOCE</span>
+      <span>ENTIDADES</span>
+      <span>UN OUTFIT.</span>
+    </div>
+
+    <div class="dm-poster-bottom">
+      <span>TIENDAS · PRODUCTOS · OUTFITS · USUARIAS</span>
+      <a href="#modelo">EXPLORAR MODELO ↓</a>
+    </div>
+
+  </section>
+
+  <!-- EXPLICACIÓN -->
+
+  <section class="dm-reveal" id="modelo">
+
+    <div class="dm-heading">
+      <small>01 / PUNTO DE PARTIDA</small>
+      <h2>¿Qué representa este modelo?</h2>
+    </div>
+
+    <div class="dm-intro">
+      <h3>Del catálogo de cada tienda al outfit de una usuaria</h3>
+      <p>
+        El modelo organiza en 12 entidades la información de tiendas,
+        categorías, productos, colores, tallas, usuarias, búsquedas y
+        outfits. Su objetivo es permitir que prendas de distintas tiendas
+        se combinen dentro de un mismo outfit. El color de cada entidad
+        indica dónde vive esa tabla dentro de la arquitectura distribuida.
+      </p>
+    </div>
+
+    <div class="dm-note">
+      <div class="dm-note-icon">⚠</div>
+      <div>
+        <h3>Modelo preliminar</h3>
+        <p>
+          Este modelo de datos es preliminar y está sujeto a cambios
+          conforme avance el proyecto.
+        </p>
+      </div>
+    </div>
+
+    <div class="dm-instructions">
+      <h3>¿Cómo explorar el diagrama?</h3>
+      <p>
+        Pasa el cursor sobre una entidad para ver sus atributos
+        (en celular, tócala); al hacerlo se resaltan sus relaciones.
+        Los números 1 y N en cada línea indican la cardinalidad, y la
+        línea punteada marca la relación con el producto que inició la
+        búsqueda. Usa los filtros para quedarte solo con las tablas de
+        un mismo grupo.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- DIAGRAMA -->
+
+  <section class="dm-fade">
+
+    <div class="dm-heading">
+      <small>02 / EXPLORACIÓN INTERACTIVA</small>
+      <h2>Diagrama de entidades</h2>
+      <p>
+        Cada tarjeta es una tabla. El número junto al nombre indica
+        cuántos atributos tiene, y las etiquetas PK y FK señalan
+        sus llaves primarias y foráneas.
+      </p>
+    </div>
+
+    <div class="dm-board">
+      <div class="legend" id="legend"></div>
+      <div class="erd" id="erd">
+        <svg id="links"></svg>
+        <div class="grid5" id="grid"></div>
+      </div>
+    </div>
+
+    <p class="dm-hint">
+      <strong>Cómo leer el diagrama:</strong>
+      una línea con 1 en un extremo y N en el otro significa que un
+      registro de la primera tabla se relaciona con muchos de la segunda.
+      Por ejemplo, una tienda tiene muchos productos.
+    </p>
+
+  </section>
+
+  <!-- RELACIÓN CLAVE -->
+
+  <section class="dm-section dm-reveal">
+
+    <div class="dm-heading">
+      <small>03 / LA RELACIÓN CLAVE</small>
+      <h2>Prendas de varias tiendas, un solo outfit</h2>
+    </div>
+
+    <div class="dm-intro">
+      <h3>Outfit_Producto</h3>
+      <p>
+        Esta entidad permite combinar prendas de diferentes tiendas dentro
+        de un mismo outfit (por ejemplo, una blusa de Suburbia, un pantalón
+        de Liverpool y unos tenis de Coppel). El campo
+        <strong>id_producto_origen</strong> en Outfit identifica la prenda
+        que inició la búsqueda.
+      </p>
+    </div>
+
+    <div class="dm-note">
+      <div class="dm-note-icon">ⓘ</div>
+      <div>
+        <h3>Sobre las imágenes</h3>
+        <p>
+          Las imágenes se guardan solo como URL de la tienda;
+          las usuarias no suben fotos propias.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- GRUPOS -->
+
+  <section class="dm-section dm-reveal">
+
+    <div class="dm-heading">
+      <small>04 / DISTRIBUCIÓN</small>
+      <h2>Cómo se agrupan las tablas</h2>
+      <p>
+        Los colores del diagrama corresponden a cuatro grupos, según
+        dónde vive cada tabla y con qué llave se fragmenta.
+      </p>
+    </div>
+
+    <div class="dm-groups">
+
+      <article class="dm-group" style="--gc:#6f93e8">
+        <div class="num">01</div>
+        <h3>Referencia</h3>
+        <p>
+          Nodo 0. Tablas pequeñas que casi no cambian: Tienda, Categoría,
+          Color y Talla. Usuario también vive aquí por seguridad,
+          con fragmentación vertical.
+        </p>
+      </article>
+
+      <article class="dm-group" style="--gc:#f8dcae">
+        <div class="num">02</div>
+        <h3>Catálogo</h3>
+        <p>
+          Producto, Producto_Color y Producto_Talla. Se fragmentan con
+          la llave {id_categoria, id_producto}.
+        </p>
+      </article>
+
+      <article class="dm-group" style="--gc:#f4a3d6">
+        <div class="num">03</div>
+        <h3>Actividad</h3>
+        <p>
+          Outfit, Outfit_Favorito y Busqueda. Se fragmentan
+          por hash(id_usuario).
+        </p>
+      </article>
+
+      <article class="dm-group" style="--gc:#d9a9ef">
+        <div class="num">04</div>
+        <h3>Lista del outfit</h3>
+        <p>
+          Outfit_Producto se fragmenta por id_outfit, de modo que la
+          lista de prendas vive junto al outfit.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- CIERRE -->
+
+  <section class="dm-final dm-reveal">
+
+    <h2>Un modelo pensado para combinar tiendas.</h2>
+
+    <p>
+      Conoce cómo se reparten estas entidades entre los nodos
+      de la base de datos distribuida. Recuerda que el modelo es
+      preliminar y está sujeto a cambios.
+    </p>
+
+    <a href="nodos.html" class="dm-btn">Ver cómo se reparten en los nodos →</a>
+
+  </section>
+
+</div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+
+<!-- ===== JAVASCRIPT DEL DIAGRAMA (misma lógica) ===== -->
+<script>
+const G = {
+  ref:{n:'Nodo 0 · referencia (tablas pequeñas)', c:'#6f93e8'},
+  cat:{n:'Catálogo · shard {id_categoria, id_producto}', c:'#f8dcae'},
+  usr:{n:'Actividad · shard hash(id_usuario)', c:'#f4a3d6'},
+  out:{n:'Outfit_Producto · shard id_outfit', c:'#d9a9ef'}
+};
+/* attrs: 'nombre|PK|FK' */
+const E = [
+ {k:'Tienda',g:'ref',c:1,r:1,a:['id_tienda|PK','nombre','descripcion','logo','sitio_web'],nd:'Nodo 0 · casi no cambia'},
+ {k:'Categoria',g:'ref',c:3,r:1,a:['id_categoria|PK','nombre','descripcion'],nd:'Nodo 0 · casi no cambia'},
+ {k:'Producto',g:'cat',c:2,r:2,a:['id_producto|PK','id_tienda|FK','id_categoria|FK','nombre','descripcion','marca','precio','precio_oferta','imagen_url','producto_url','disponibilidad','fecha_actualizacion'],nd:'Shard key: {id_categoria:1, id_producto:1}'},
+ {k:'Producto_Color',g:'cat',c:1,r:3,a:['id_producto_color|PK','id_producto|FK','id_color|FK'],nd:'Hereda la shard key de Producto'},
+ {k:'Color',g:'ref',c:1,r:4,a:['id_color|PK','nombre','codigo_hexadecimal'],nd:'Nodo 0 · casi no cambia'},
+ {k:'Producto_Talla',g:'cat',c:2,r:3,a:['id_producto_talla|PK','id_producto|FK','id_talla|FK','disponibilidad'],nd:'Hereda la shard key de Producto'},
+ {k:'Talla',g:'ref',c:2,r:4,a:['id_talla|PK','nombre','descripcion'],nd:'Nodo 0 · casi no cambia'},
+ {k:'Outfit_Producto',g:'out',c:3,r:3,a:['id_outfit_producto|PK','id_outfit|FK','id_producto|FK','orden'],nd:'Shard key: id_outfit (la lista vive junto al outfit)'},
+ {k:'Outfit',g:'usr',c:4,r:2,a:['id_outfit|PK','id_usuario|FK','id_producto_origen|FK','nombre','descripcion','estilo','fecha_creacion'],nd:'Shard por hash(id_usuario)'},
+ {k:'Usuario',g:'ref',c:5,r:2,a:['id_usuario|PK','nombre','correo','contrasena','rol','fecha_registro'],nd:'Nodo 0 (seguridad) · fragmentación vertical'},
+ {k:'Outfit_Favorito',g:'usr',c:4,r:3,a:['id_favorito|PK','id_usuario|FK','id_outfit|FK','fecha_agregado'],nd:'Shard por hash(id_usuario)'},
+ {k:'Busqueda',g:'usr',c:5,r:1,a:['id_busqueda|PK','id_usuario|FK','termino_busqueda','filtros_aplicados','fecha_busqueda'],nd:'Shard por hash(id_usuario)'}
+];
+/* [desde, hasta, card desde, card hasta, punteada?] */
+const R = [
+ ['Tienda','Producto','1','N'],['Categoria','Producto','1','N'],
+ ['Producto','Producto_Color','1','N'],['Color','Producto_Color','1','N'],
+ ['Producto','Producto_Talla','1','N'],['Talla','Producto_Talla','1','N'],
+ ['Usuario','Outfit','1','N'],['Producto','Outfit','1','N',1],
+ ['Outfit','Outfit_Producto','1','N'],['Producto','Outfit_Producto','1','N'],
+ ['Usuario','Outfit_Favorito','1','N'],['Outfit','Outfit_Favorito','1','N'],
+ ['Usuario','Busqueda','1','N']
+];
+
+const grid = document.getElementById('grid'), svg = document.getElementById('links'), erd = document.getElementById('erd');
+grid.innerHTML = E.map(e=>`
+ <div class="ent" data-k="${e.k}" data-g="${e.g}" style="--c:${e.c};--r:${e.r};--bg:${G[e.g].c}" tabindex="0">
+  <div class="head"><span>${e.t||e.k}</span><small>${e.a.length}</small></div>
+  <ul class="attrs">${e.a.map(a=>{const[p,f]=a.split('|');return `<li><span>${p}</span>${f?`<b class="${f}">${f}</b>`:''}</li>`}).join('')}
+   <li class="nd">${e.nd}</li></ul>
+ </div>`).join('');
+
+const els = Object.fromEntries([...grid.children].map(d=>[d.dataset.k,d]));
+let lines = [];
+function edge(r, c, tx, ty){            // punto del borde del rect hacia (tx,ty)
+  const dx=tx-c.x, dy=ty-c.y;
+  const t=Math.min((r.width/2)/Math.abs(dx||1e-6),(r.height/2)/Math.abs(dy||1e-6));
+  return {x:c.x+dx*t,y:c.y+dy*t,ux:dx/Math.hypot(dx,dy),uy:dy/Math.hypot(dx,dy)};
+}
+function draw(){
+  const o = erd.getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${o.width} ${o.height}`);
+  svg.innerHTML = '<g class="links"></g>';
+  const g = svg.firstChild; lines = [];
+  R.forEach(([a,b,ca,cb,dash])=>{
+    const ra=els[a].getBoundingClientRect(), rb=els[b].getBoundingClientRect();
+    const A={x:ra.left-o.left+ra.width/2,y:ra.top-o.top+ra.height/2}, B={x:rb.left-o.left+rb.width/2,y:rb.top-o.top+rb.height/2};
+    const pa=edge(ra,A,B.x,B.y), pb=edge(rb,B,A.x,A.y);
+    const ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ln.setAttribute('x1',pa.x);ln.setAttribute('y1',pa.y);ln.setAttribute('x2',pb.x);ln.setAttribute('y2',pb.y);
+    if(dash) ln.setAttribute('class','dash');
+    g.appendChild(ln);
+    const len=Math.hypot(pb.x-pa.x,pb.y-pa.y)||1, ux=(pb.x-pa.x)/len, uy=(pb.y-pa.y)/len;
+    [[pa,ca,1],[pb,cb,-1]].forEach(([p,t,s])=>{
+      const tx=document.createElementNS('http://www.w3.org/2000/svg','text');
+      tx.setAttribute('x',p.x+ux*s*14-4);
+      tx.setAttribute('y',p.y+uy*s*14+4);
+      tx.textContent=t; g.appendChild(tx);
+    });
+    lines.push({ln,a,b});
+  });
+}
+draw();
+addEventListener('resize',draw);
+document.fonts && document.fonts.ready.then(draw);
+
+function hl(k,on){
+  lines.forEach(l=>l.ln.classList.toggle('hl',on&&(l.a===k||l.b===k)));
+}
+Object.entries(els).forEach(([k,d])=>{
+  d.addEventListener('mouseenter',()=>hl(k,true));
+  d.addEventListener('mouseleave',()=>hl(k,false));
+  d.addEventListener('focus',()=>hl(k,true));
+  d.addEventListener('blur',()=>hl(k,false));
+  d.addEventListener('click',()=>{
+    const was=d.classList.contains('open');
+    document.querySelectorAll('.ent.open').forEach(x=>x.classList.remove('open'));
+    if(!was) d.classList.add('open');
+  });
+});
+
+/* filtros por grupo */
+const lg=document.getElementById('legend');
+lg.innerHTML='<button class="on" data-g="all">Todas</button>'+Object.entries(G).map(([k,v])=>`<button data-g="${k}"><i style="--c:${v.c}"></i>${v.n}</button>`).join('');
+lg.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  lg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  Object.values(els).forEach(d=>d.classList.toggle('dim',b.dataset.g!=='all'&&d.dataset.g!==b.dataset.g));
+});
+</script>
+
+<!-- ===== ANIMACIÓN DE APARICIÓN ===== -->
+<script>
+const dmElements = document.querySelectorAll('.dm-reveal, .dm-fade');
+
+if ('IntersectionObserver' in window) {
+  const dmObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        dmObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  dmElements.forEach((el) => dmObserver.observe(el));
+} else {
+  dmElements.forEach((el) => el.classList.add('visible'));
+}
+</script>
+
+</body>
+</html>

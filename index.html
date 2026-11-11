@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proyecto Integrador · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&family=Codystar&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+</head>
+<body class="home">
+<aside id="side"></aside>
+
+<header class="hero">
+  <h1 class="t1">Proyecto Integrador</h1>
+  <div class="t2">CLUE<span>-</span>ME<span>-</span>IN</div>
+</header>
+<button class="play" id="shuffle" title="Reordenar / reabrir ventanas" aria-label="Reordenar ventanas"><img src="assets/logo.png" alt=""></button>
+
+<main>
+  <section class="desk" id="desk" aria-label="Apartados del proyecto">
+
+    <article class="win" style="left:3%;top:20px">
+      <div class="tb"><span class="heart">♥</span><span>SEGURIDAD_CIA</span><span class="x">✕</span></div>
+      <div class="bd"><a href="seguridad.html"><img src="assets/art-security.svg" alt="CIA"></a><p>Cubo de McCumber dinamico</p></div>
+      <div class="btns"><a class="btn" href="seguridad.html">Abrir(Y)</a><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <article class="win" style="left:47%;top:40px">
+      <div class="tb"><span class="heart">♥</span><span>NODOS_DISTRIBUIDOS</span><span class="x">✕</span></div>
+      <div class="bd"><a href="nodos.html"><img src="assets/art-nodes.svg" alt="Cuatro nodos conectados"></a><p>Fragmentación y nodos</p></div>
+      <div class="btns"><a class="btn" href="nodos.html">Abrir(Y)</a><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <article class="win" style="right:3%;top:10px;width:230px">
+      <div class="tb"><span class="heart">♥</span><span>CONTEXTO.EXE</span><span class="x">✕</span></div>
+      <div class="bd"><a href="contexto.html"><img src="assets/art-context.svg" alt="Gráfica de barras ascendente"></a><p>El problema, el mercado y a quién va dirigido</p></div>
+      <div class="btns"><a class="btn" href="contexto.html">Abrir(Y)</a><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <article class="win" style="left:36%;top:255px">
+      <div class="tb"><span class="heart">♥</span><span>EQUIPO</span><span class="x">✕</span></div>
+      <div class="bd"><a href="equipo.html"><img src="assets/art-team.svg" alt="Cuatro integrantes"></a><p>Integrantes, roles e issues</p></div>
+      <div class="btns"><a class="btn" href="equipo.html">Abrir(Y)</a><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <article class="win news" style="left:60%;top:250px">
+      <div class="tb"><span>News</span><span class="x">✕</span></div>
+      <div class="bd"><time>2026.11.07</time> :Primera entrega</div>
+      <div class="btns"><a class="btn" href="equipo.html">Ver(Y)</a><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <article class="win news" style="left:52%;top:340px">
+      <div class="tb"><span>News</span><span class="x">✕</span></div>
+      <div class="bd"><time>PRÓXIMAMENTE</time> :Segunda entrega</div>
+      <div class="btns"><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <div class="ticker" aria-hidden="true"><span>CLUE-ME-IN ★ DESCUBRE ★ COMBINA ★ UNA PRENDA, MUCHAS TIENDAS ★ FLUTTER + PYTHON + BASES DISTRIBUIDAS ★ SEGURIDAD POR CAPAS ★</span></div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script>
+(function(){
+  const desk=document.getElementById('desk');
+  const wins=[...desk.querySelectorAll('.win')];
+  wins.forEach(w=>{
+    window.makeDraggable(w);
+    w.querySelector('.x').onclick=()=>w.style.display='none';
+    const c=w.querySelector('.close'); if(c) c.onclick=()=>w.style.display='none';
+  });
+  const btn=document.getElementById('shuffle');
+  btn.onclick=()=>{
+    btn.classList.toggle('on');
+    if(innerWidth<=900) return;
+    const W=desk.clientWidth, H=desk.clientHeight-70;
+    wins.forEach((w,i)=>{
+      w.style.display='';
+      w.style.right='auto';
+      const ww=w.offsetWidth, wh=w.offsetHeight;
+      w.style.transition='left .5s,top .5s';
+      w.style.left=Math.round(10+Math.random()*(W-ww-20))+'px';
+      w.style.top=Math.round(Math.random()*(H-wh))+'px';
+      setTimeout(()=>w.style.transition='',600);
+    });
+  };
+})();
+</script>
+</body>
+</html>
