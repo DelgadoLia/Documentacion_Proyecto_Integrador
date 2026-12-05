@@ -1,0 +1,242 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Análisis de datos · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Análisis de datos</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>En Clue-me-in se implementó el análisis de datos con la finalidad de
+transformar la información de los catálogos y los datos sintéticos en
+estadísticas que permitan conocer el estado de los productos, las
+tiendas, las búsquedas y los favoritos.</p>
+<p>Para este proceso se utilizó Python, Pandas y MongoDB. Los resultados
+pueden ser consultados mediante nuestra API REST y utilizados en el
+panel administrativo de la aplicación.</p>
+<h1 id="archivos-utilizados">Archivos utilizados</h1>
+<table>
+<colgroup>
+<col style="width: 47%"/>
+<col style="width: 52%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>analisis/estadisticas.py</td>
+<td>Calcula las estadísticas de los datos.</td>
+</tr>
+<tr class="even">
+<td>servicios/servicio_analitica.py</td>
+<td>Consulta la información almacenada en MongoDB.</td>
+</tr>
+<tr class="odd">
+<td>scripts/cargar_analitica_sintetica.py</td>
+<td>Carga las estadísticas obtenidas de los datos sintéticos.</td>
+</tr>
+<tr class="even">
+<td>api/rutas/analitica.py</td>
+<td>Permite consultar las estadísticas mediante la API REST.</td>
+</tr>
+<tr class="odd">
+<td>pruebas/test_estadisticas.py</td>
+<td>Comprueba el funcionamiento de los cálculos estadísticos.</td>
+</tr>
+<tr class="even">
+<td>pruebas/test_servicio_analitica.py</td>
+<td>Comprueba el funcionamiento del servicio de analítica.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Funcionamiento del análisis de datos</strong></p>
+<p>El proceso comienza utilizando la información previamente
+recolectada, generada y procesada. Posteriormente, Python realiza los
+cálculos estadísticos y los resultados se almacenan en MongoDB para que
+puedan consultarse mediante la API.</p>
+<h1 id="estadísticas-generadas">Estadísticas generadas</h1>
+<p>Dentro del archivo estadisticas.py se desarrollaron funciones para
+obtener diferentes indicadores.</p>
+<table>
+<colgroup>
+<col style="width: 35%"/>
+<col style="width: 64%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estadística</th>
+<th>¿Para qué sirve?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Productos por tienda</td>
+<td>Conocer qué tienda tiene más productos registrados.</td>
+</tr>
+<tr class="even">
+<td>Precio promedio</td>
+<td>Conocer el costo promedio de las prendas.</td>
+</tr>
+<tr class="odd">
+<td>Productos con oferta</td>
+<td>Identificar cuántos productos tienen descuentos.</td>
+</tr>
+<tr class="even">
+<td>Términos de búsqueda</td>
+<td>Identificar las palabras más buscadas.</td>
+</tr>
+<tr class="odd">
+<td>Categorías favoritas</td>
+<td>Conocer las categorías con mayor cantidad de favoritos.</td>
+</tr>
+<tr class="even">
+<td>Estadísticas de procesamiento</td>
+<td>Conocer los resultados de la limpieza y transformación de
+datos.</td>
+</tr>
+</tbody>
+</table>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/analisis/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/analisis/captura-1.png" alt="Evidencia 1 de analisis" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="almacenamiento-de-estadísticas-en-mongodb">Almacenamiento de
+estadísticas en MongoDB</h1>
+<p>Para almacenar los resultados del análisis se utilizó MongoDB, una
+base de datos no relacional que organiza la información mediante
+documentos y colecciones.</p>
+<p>Se eligió MongoDB para esta parte del proyecto porque permite
+almacenar resultados estadísticos con diferentes estructuras sin
+necesidad de crear una tabla relacional para cada indicador.</p>
+<p>Por ejemplo, un documento estadístico podría tener la siguiente
+estructura:</p>
+<p>{</p>
+<p>"tienda": "H&amp;M",</p>
+<p>"total_productos": 844</p>
+<p>}</p>
+<p>Este es un ejemplo simplificado de cómo se puede representar un
+resultado estadístico, no necesariamente la estructura exacta del
+documento almacenado.</p>
+<h1 id="diferencia-entre-postgresql-y-mongodb">Diferencia entre
+PostgreSQL y MongoDB</h1>
+<table>
+<colgroup>
+<col style="width: 52%"/>
+<col style="width: 47%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>PostgreSQL</th>
+<th>MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Almacena los registros relacionales del sistema.</td>
+<td>Almacena documentos de analítica.</td>
+</tr>
+<tr class="even">
+<td>Contiene productos, usuarios, tiendas y outfits.</td>
+<td>Contiene resultados estadísticos y reportes.</td>
+</tr>
+<tr class="odd">
+<td>Utiliza tablas, filas y columnas.</td>
+<td>Utiliza colecciones y documentos.</td>
+</tr>
+<tr class="even">
+<td>Permite realizar operaciones del sistema.</td>
+<td>Facilita la consulta de información resumida.</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, PostgreSQL puede almacenar 844 registros individuales de
+productos de H&amp;M, mientras que MongoDB puede almacenar un documento
+que resuma esa cantidad.</p>
+<h1 id="diferencia-entre-estadísticas-reales-y-sintéticas">Diferencia
+entre estadísticas reales y sintéticas</h1>
+<p>En el proyecto se utilizaron ambos tipos de información para generar
+estadísticas.</p>
+<table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 39%"/>
+<col style="width: 40%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Estadísticas sintéticas</th>
+<th>Estadísticas de catálogos reales</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Origen</td>
+<td>Datos generados mediante Python.</td>
+<td>Productos obtenidos de API externas.</td>
+</tr>
+<tr class="even">
+<td>Búsquedas</td>
+<td>Simuladas.</td>
+<td>No representan búsquedas reales de usuarias.</td>
+</tr>
+<tr class="odd">
+<td>Favoritos</td>
+<td>Generados artificialmente.</td>
+<td>No representan preferencias reales de usuarias.</td>
+</tr>
+<tr class="even">
+<td>Precios</td>
+<td>Simulados.</td>
+<td>Reportados por los proveedores.</td>
+</tr>
+<tr class="odd">
+<td>Finalidad</td>
+<td>Comprobar el funcionamiento de la analítica.</td>
+<td>Conocer las características del catálogo real.</td>
+</tr>
+</tbody>
+</table>
+<p>Las estadísticas sintéticas permitieron comprobar el funcionamiento
+del sistema antes de contar con suficientes usuarias reales. Sin
+embargo, no deben interpretarse como información sobre el comportamiento
+real de las personas.</p>
+<h1 id="consulta-de-estadísticas-mediante-la-api-rest">Consulta de
+estadísticas mediante la API REST</h1>
+<p>Para que Flutter pueda consultar los resultados almacenados en
+MongoDB, se desarrollaron rutas de analítica mediante FastAPI.</p>
+<p>Desde PowerShell, con acceso autorizado al servidor y la VPN cuando
+corresponda, se define la dirección del backend:</p>
+<p>$base = "https://cluemein.northcentralus.cloudapp.azure.com"</p>
+<p>Posteriormente, se puede consultar la cantidad de productos por
+tienda:</p>
+<p>Invoke-RestMethod "$base/analitica/productos-por-tienda"</p>
+<p>Para visualizar la respuesta completa en formato JSON:</p>
+<p>Invoke-RestMethod "$base/analitica/productos-por-tienda" |</p>
+<p>ConvertTo-Json -Depth 10</p>
+<h1 id="pruebas-automatizadas">Pruebas automatizadas</h1>
+<p>Para comprobar que los cálculos y las consultas de analítica
+funcionen correctamente se desarrollaron pruebas mediante Pytest.</p>
+<p>Desde la raíz del proyecto, con el entorno virtual activo, se
+ejecuta:</p>
+<p>Estas pruebas permiten comprobar el funcionamiento de los cálculos
+estadísticos y las consultas del servicio de analítica.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/analisis/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/analisis/captura-2.png" alt="Evidencia 2 de analisis" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>La implementación del análisis de datos permite aprovechar la
+información almacenada en el sistema para generar estadísticas, conocer
+las características de los catálogos y facilitar la toma de decisiones.
+Además, permite que el panel administrativo consulte información
+resumida sin tener que procesar todos los registros cada vez que se
+solicita una estadística.</p>
+<footer class="python-nav"><a href="python-catalogos.html">← Anterior</a><a href="python-graficas.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

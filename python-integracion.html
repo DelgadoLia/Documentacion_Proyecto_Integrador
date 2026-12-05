@@ -1,0 +1,169 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Integración y pruebas · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Integración y pruebas</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><h1 id="cómo-uní-el-backend-con-la-aplicación">Cómo uní el backend con
+la aplicación</h1>
+<p>Una vez que el backend de Python estaba funcionando en Azure, el
+siguiente paso fue conectarlo con la aplicación de Flutter. Para esto se
+utilizó la API REST de FastAPI como intermediaria: Flutter no se conecta
+directamente a las bases de datos, sino que solicita la información a
+Python mediante HTTP.</p>
+<p>El backend quedó alojado en Docker dentro de la máquina virtual de
+Azure. Se modificó la configuración de Nginx para recibir las
+solicitudes HTTPS y dirigirlas al puerto 8001 del servidor, el cual se
+comunica con el puerto 8000 de FastAPI dentro del contenedor. La
+dirección de la API se proporciona a Flutter mediante API_URL, sin tener
+que cambiar el código de cada pantalla.</p>
+<p>En Flutter, ApiCliente se encarga de enviar las solicitudes y
+RepositorioUsuariaApi convierte las respuestas JSON en modelos Dart. En
+Python, las rutas reciben los datos, los servicios aplican las reglas y
+la capa de conexión consulta la base correspondiente. PostgreSQL
+almacena los datos operativos y MongoDB los resultados analíticos.</p>
+<h1 id="cómo-se-inició-la-aplicación-conectada">Cómo se inició la
+aplicación conectada</h1>
+<p>Desde Windows, con acceso a la VPN, se ejecuta lo siguiente:</p>
+<p>cd app<br/>
+flutter pub get<br/>
+flutter run -d chrome --web-hostname=127.0.0.1 --web-port=8085 `<br/>
+--dart-define=API_URL=https://cluemein.northcentralus.cloudapp.azure.com</p>
+<p>El puerto 8085 debe estar autorizado en CORS. Ejecutar Flutter sin
+API_URL puede activar el modo de demostración, por lo que ver las
+pantallas no demuestra por sí solo que exista comunicación con
+Python.</p>
+<h1 id="section"></h1>
+<h1 id="comprobación-de-la-integración">Comprobación de la
+integración</h1>
+<h2 id="pruebas-manuales-de-la-api-a-la-pantalla">Pruebas manuales: de
+la API a la pantalla</h2>
+<p>Primero se comprobó que el servidor respondiera mediante el endpoint
+/estado. Después se revisaron las funciones de la aplicación que
+necesitan información real. El objetivo fue verificar tanto la respuesta
+de Python como el comportamiento de Flutter.</p>
+<p>curl.exe -i
+"https://cluemein.northcentralus.cloudapp.azure.com/estado"<br/>
+curl.exe -i
+"https://cluemein.northcentralus.cloudapp.azure.com/usuarios/perfil"</p>
+<p>El estado de la API devolvió HTTP 200 en la evidencia previa. Para el
+perfil sin token se espera HTTP 401; la captura de esta ruta sigue
+pendiente. Estos comandos se ejecutan en PowerShell, no dentro de
+Ubuntu.</p>
+<p>Registro e inicio de sesión. Se comprobó previamente el registro de
+una cuenta y el acceso con sus credenciales. Python valida los datos y,
+al iniciar sesión correctamente, entrega un token JWT. Flutter utiliza
+ese token en las solicitudes personales. Se creó una cuenta y se cambió
+su rol a administrador en nodo1; el cambio se confirmó en nodo3.</p>
+<p>Perfil y medidas. Se probaron previamente las operaciones del perfil
+y las medidas corporales. La comprobación consiste en guardar los datos
+y volver a consultarlos para verificar que no se quedaron solamente en
+la pantalla.</p>
+<p>Outfits, favoritos y calendario. Se probaron estas funciones
+anteriormente. Para comprobar la integración final se debe crear un
+outfit, consultarlo nuevamente y verificar su registro en PostgreSQL.
+Marcarlo como favorito es una operación distinta; el calendario
+relaciona un outfit con una fecha. La descripción vacía enviada por
+Flutter y el origen opcional deben considerarse al revisar la
+creación.</p>
+<h2 id="problemas-encontrados">Problemas encontrados</h2>
+<p>El nodo2 presentó timeout y la réplica B del nodo0 no mostró la
+cuenta creada. La causa del problema de favoritos no quedó determinada.
+Por ello, falta repetir las escrituras con app_rw y comprobar su
+persistencia. La foto local aún no se sincroniza. Se probó la versión
+web, pero no se da por demostrada la integración final de APK y
+escritorio.</p>
+<h1 id="cómo-se-hicieron-las-pruebas">Cómo se hicieron las pruebas</h1>
+<h2 id="pruebas-automatizadas-con-pytest">Pruebas automatizadas con
+Pytest</h2>
+<p>Además de probar las pantallas, se crearon archivos de pruebas dentro
+de backend/pruebas. Cada prueba prepara datos, ejecuta una función o
+solicita una ruta y compara el resultado con lo esperado. Así se pueden
+detectar errores sin tener que repetir manualmente todas las acciones de
+la aplicación.</p>
+<p>Se probaron tanto casos correctos como incorrectos. Por ejemplo, en
+test_api_usuarios.py se revisan el registro, el correo duplicado, la
+contraseña corta, el inicio de sesión incorrecto y el perfil sin token.
+En test_api_personal.py se revisan medidas inválidas, outfits ajenos,
+favoritos y fechas de calendario inválidas. En test_algoritmo.py se
+comprueba que las recomendaciones respeten presupuesto, tallas y
+disponibilidad, y que no se repitan combinaciones.</p>
+<p>Para aislar componentes se utilizaron dobles de prueba, que
+sustituyen dependencias externas por respuestas controladas. Esto
+permite simular errores de conexión sin depender de que todos los nodos
+estén disponibles. No sustituye las pruebas reales de integración.</p>
+<h2 id="cómo-ejecutar-y-medir-las-pruebas">Cómo ejecutar y medir las
+pruebas</h2>
+<p>En PowerShell, desde la raíz del proyecto y con el entorno virtual
+instalado:</p>
+<p>.\backend\.venv\Scripts\Activate.ps1<br/>
+cd backend<br/>
+python -m pytest pruebas/ -v --cov=clue_me_in --cov-branch
+--cov-report=term-missing --cov-fail-under=60</p>
+<p>Pytest muestra los casos aprobados y fallidos. Coverage indica qué
+partes del código se ejecutaron durante las pruebas; la cobertura de
+ramas también revisa caminos alternativos de las condiciones. El mínimo
+solicitado fue 60%. En una ejecución previa se reportaron 1663 pruebas y
+94.81% de cobertura. No es una medición nueva ni significa que el
+sistema esté libre de errores.</p>
+<h2 id="manejo-de-errores">Manejo de errores</h2>
+<p>En ControlCatalogos.consultar se utiliza try para realizar la
+consulta, except para manejar el error de SQLite, else para devolver el
+resultado si no hubo error y finally para cerrar la conexión. Las
+pruebas verifican tanto el resultado válido como el error de SQLite.
+Esto evita dejar conexiones abiertas cuando ocurre un problema.</p>
+<h1 id="integración-continua"><br/>
+Integración continua</h1>
+<p>Para no depender únicamente de las pruebas ejecutadas en mi
+computadora, se configuró el workflow .github/workflows/python-ci.yml en
+GitHub Actions. Al realizar un push, abrir un Pull Request hacia main o
+iniciar el workflow manualmente, GitHub prepara un ambiente con Python
+3.12 e instala las dependencias del proyecto.</p>
+<p>La integración continua permite que el equipo revise si los cambios
+afectan funcionalidades existentes antes de integrarlos. Ruff revisa
+problemas de estilo y calidad del código; pip check revisa
+incompatibilidades entre dependencias instaladas; Bandit busca patrones
+de riesgo en Python y pip-audit revisa vulnerabilidades conocidas de
+dependencias. Los reportes XML, HTML y JUnit se conservan como
+artefactos durante 14 días.</p>
+<h2 id="comprobación-local-de-calidad-y-seguridad">Comprobación local de
+calidad y seguridad</h2>
+<p>Desde backend, con el entorno virtual activo:</p>
+<p>python -m ruff check .<br/>
+python -m pip check<br/>
+cd ..<br/>
+python -m bandit -r backend/clue_me_in backend/scripts -ll<br/>
+python -m pip_audit -r backend/requirements.txt</p>
+<p>Si alguna herramienta no está instalada, se deben revisar las
+dependencias de desarrollo del proyecto antes de ejecutar la
+comprobación. Un resultado verde indica que las verificaciones
+configuradas se completaron correctamente, no que todas las
+vulnerabilidades posibles hayan sido descartadas.</p>
+<h2 id="diferencia-entre-las-comprobaciones">Diferencia entre las
+comprobaciones</h2>
+<p>Las pruebas unitarias revisan piezas pequeñas de Python; las pruebas
+de rutas revisan las respuestas de la API; las pruebas manuales con
+Flutter y los nodos reales comprueban la comunicación entre componentes.
+GitHub Actions automatiza las verificaciones configuradas, pero no
+demuestra por sí solo el funcionamiento de todo el despliegue en
+Azure.</p>
+<h1 id="resultados-decisiones-y-uso-de-ia">Resultados, decisiones y uso
+de IA</h1>
+<p>Como resultado del trabajo se integró un backend en Python capaz de
+recibir solicitudes de Flutter, consultar catálogos, generar
+recomendaciones mediante reglas y ofrecer resultados analíticos. Se
+desplegó en Azure y posteriormente se trasladó su ejecución a Docker
+dentro de la misma máquina virtual.</p>
+<p>Se generaron 100,049 registros sintéticos para trabajar con datos de
+prueba. Por separado, el catálogo operativo reportado en PostgreSQL
+contenía 3,402 productos. Estas cifras representan conjuntos diferentes
+y no deben sumarse ni presentarse como usuarias reales.</p>
+<h2 id="cómo-se-organizó-el-desarrollo">Cómo se organizó el
+desarrollo</h2>
+<p>Los cambios se organizaron mediante issues, ramas, commits y Pull
+Requests. Un issue describe el trabajo pendiente; la rama permite
+desarrollar el cambio de manera separada; los commits registran los
+avances y el Pull Request permite revisar e integrar los cambios. Las
+pruebas ayudan a respaldar las modificaciones.</p>
+<p>La inteligencia artificial se utilizó como apoyo para proponer
+estructuras, pruebas y diagnósticos. Las decisiones y el código deben
+ser revisados por el equipo. El archivo docs/BITACORA_IA.md registra las
+interacciones de apoyo y docs/REGISTRO_DECISIONES.md permite consultar
+las decisiones documentadas.</p>
+<p>git log --oneline --all<br/>
+git log --oneline -- docs/BITACORA_IA.md docs/REGISTRO_DECISIONES.md</p>
+<footer class="python-nav"><a href="python-docker.html">← Anterior</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>

@@ -1,0 +1,116 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORS · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>CORS</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>En Clue-me-in se implementó la configuración CORS (Cross-Origin
+Resource Sharing) con la finalidad de permitir la comunicación entre la
+aplicación Flutter Web y la API REST desarrollada en Python mediante
+FastAPI.</p>
+<p>Esta configuración permite establecer desde qué orígenes se pueden
+realizar solicitudes a la API desde un navegador, evitando autorizar
+indiscriminadamente cualquier sitio web.</p>
+<p>Su implementación fue necesaria debido a que el frontend y el backend
+pueden ejecutarse en diferentes direcciones, puertos y ambientes de
+trabajo.</p>
+<table>
+<colgroup>
+<col style="width: 28%"/>
+<col style="width: 71%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>api/configuracion.py</td>
+<td>Carga y valida los orígenes permitidos.</td>
+</tr>
+<tr class="even">
+<td>api/principal.py</td>
+<td>Incorpora el middleware CORS a FastAPI.</td>
+</tr>
+<tr class="odd">
+<td>.env</td>
+<td>Almacena la configuración de los orígenes autorizados.</td>
+</tr>
+<tr class="even">
+<td>pruebas/test_cors.py</td>
+<td>Comprueba el comportamiento de la configuración CORS.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>¿Qué es CORS?</strong></p>
+<p>CORS es un mecanismo que permite a un servidor indicar al navegador
+desde qué orígenes se permite acceder a sus recursos.</p>
+<p>Un origen está compuesto por tres elementos: el protocolo, el nombre
+del servidor y el puerto.</p>
+<p>Aunque las direcciones http://localhost:8085 y http://127.0.0.1:8085
+pueden hacer referencia a la misma computadora, para CORS representan
+dos orígenes diferentes.</p>
+<p>Por esta razón, es necesario configurar correctamente las direcciones
+desde las cuales Flutter Web realizará las solicitudes.</p>
+<h1 id="funcionamiento-de-cors-en-clue-me-in">Funcionamiento de CORS en
+Clue-me-in</h1>
+<p>Cuando Flutter Web realiza una solicitud hacia la API REST, el
+navegador identifica el origen desde el cual se está realizando la
+petición.</p>
+<p>FastAPI utiliza la configuración CORS para determinar si dicho origen
+se encuentra autorizado. Cuando corresponde, el navegador realiza
+previamente una solicitud mediante el método OPTIONS, conocida como
+<em>preflight</em>, para comprobar los permisos.</p>
+<p>Si el origen está autorizado y se cumplen las condiciones de CORS, el
+navegador permite la comunicación. Si no, el navegador restringe el
+acceso a la respuesta.</p>
+<h1 id="configuración-de-los-orígenes-permitidos">Configuración de los
+orígenes permitidos</h1>
+<p>Dentro del archivo configuracion.py se implementó la lógica encargada
+de recuperar los orígenes permitidos por CORS_ORIGENES que es una
+variable de entorno.</p>
+<p>Se decidió utilizar una variable de entorno para permitir que la
+configuración pueda modificarse dependiendo del ambiente de trabajo, sin
+necesidad de cambiar directamente el código de Python.</p>
+<p>Desde Python se realiza un proceso de validación que consiste en
+separar los orígenes mediante comas, eliminar espacios innecesarios,
+eliminar valores duplicados y comprobar que cada dirección tenga una
+estructura válida.</p>
+<p>También se rechazan los comodines, las direcciones que contienen
+rutas adicionales, credenciales, parámetros de consulta o
+fragmentos.</p>
+<p>Esto permite mantener un mayor control sobre los orígenes
+autorizados.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/cors/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/cors/captura-1.png" alt="Evidencia 1 de cors" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="implementación-mediante-corsmiddleware">Implementación mediante
+CORSMiddleware</h1>
+<p>Para aplicar la configuración CORS se utilizó CORSMiddleware,
+proporcionado por FastAPI.</p>
+<p>Un middleware es un componente que interviene en el procesamiento de
+las solicitudes y respuestas de la API. En este caso, se encarga de
+gestionar los permisos relacionados con CORS.</p>
+<p>También permite los encabezados Authorization y Content-Type,
+necesarios para enviar los tokens de autenticación y los datos en
+formato JSON.</p>
+<p>La configuración establece allow_credentials=False, debido a que
+Flutter Web utiliza tokens Bearer para la autenticación y no cookies de
+sesión.</p>
+<p>La lógica de configuración se puede representar de la siguiente
+manera:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/cors/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/cors/captura-2.png" alt="Evidencia 2 de cors" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<footer class="python-nav"><a href="python-api.html">← Anterior</a><a href="python-azure.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

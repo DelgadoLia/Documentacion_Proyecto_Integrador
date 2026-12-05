@@ -1,0 +1,238 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lógica de las gráficas · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Lógica de las gráficas</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>En Clue-me-in se implementó la generación de gráficas para
+representar visualmente los resultados obtenidos durante el análisis de
+datos, facilitando la interpretación y comparación de la información de
+las diferentes tiendas.</p>
+<p>Para este proceso se utilizaron Pandas, Matplotlib y MongoDB,
+permitiendo transformar los resultados estadísticos en imágenes con
+formato PNG.</p>
+<p>Archivos utilizados</p>
+<table>
+<colgroup>
+<col style="width: 52%"/>
+<col style="width: 47%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>analisis/graficas.py</td>
+<td>Contiene las funciones para generar gráficas estadísticas.</td>
+</tr>
+<tr class="even">
+<td>analisis/graficas_multitienda.py</td>
+<td>Permite comparar la información de diferentes tiendas.</td>
+</tr>
+<tr class="odd">
+<td>scripts/generar_graficas.py</td>
+<td>Ejecuta la generación de gráficas a partir de las estadísticas
+almacenadas en MongoDB.</td>
+</tr>
+<tr class="even">
+<td>scripts/generar_graficas_multitienda.py</td>
+<td>Ejecuta la generación de gráficas comparativas.</td>
+</tr>
+<tr class="odd">
+<td>pruebas/test_graficas.py</td>
+<td>Comprueba la generación de gráficas.</td>
+</tr>
+<tr class="even">
+<td>pruebas/test_graficas_multitienda.py</td>
+<td>Comprueba los cálculos y las gráficas comparativas.</td>
+</tr>
+</tbody>
+</table>
+<p>Se decidió separar las gráficas individuales de las gráficas
+multitienda porque cada una requiere diferentes cálculos y formas de
+representar la información.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/graficas/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/graficas/captura-1.png" alt="Evidencia 1 de graficas" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="funcionamiento-de-la-generación-de-gráficas">Funcionamiento de
+la generación de gráficas</h1>
+<p>El proceso comienza consultando las estadísticas previamente
+calculadas. Posteriormente, se preparan los datos, se selecciona el tipo
+de gráfica y se genera una imagen utilizando Matplotlib.</p>
+<p><strong>Librerías utilizadas</strong></p>
+<table>
+<colgroup>
+<col style="width: 18%"/>
+<col style="width: 81%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Librería</th>
+<th>¿Para qué se utilizó?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pandas</td>
+<td>Organizar, agrupar y preparar los datos.</td>
+</tr>
+<tr class="even">
+<td>Matplotlib</td>
+<td>Crear y personalizar las gráficas.</td>
+</tr>
+<tr class="odd">
+<td>PyMongo</td>
+<td>Consultar las estadísticas almacenadas en MongoDB.</td>
+</tr>
+</tbody>
+</table>
+<p>Algunas de las funciones utilizadas para trabajar con las gráficas
+son:</p>
+<table>
+<colgroup>
+<col style="width: 18%"/>
+<col style="width: 81%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Función</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>barh()</td>
+<td>Crear gráficas de barras horizontales.</td>
+</tr>
+<tr class="even">
+<td>pivot()</td>
+<td>Organizar información por tienda y categoría.</td>
+</tr>
+<tr class="odd">
+<td>savefig()</td>
+<td>Guardar la gráfica como imagen.</td>
+</tr>
+<tr class="even">
+<td>close()</td>
+<td>Cerrar la figura y liberar recursos.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="gráficas-generadas-y-su-interpretación">Gráficas generadas y su
+interpretación</h1>
+<p><strong>Gráfica de productos por tienda</strong></p>
+<p>Permite comparar la cantidad de productos registrados de cada tienda
+e identificar cuáles cuentan con un catálogo más amplio dentro del
+sistema.</p>
+<p>En la gráfica se observa que H&amp;M cuenta con la mayor cantidad de
+productos, con 844 registros, seguida de Liverpool con 626 y Zara con
+613. Por otro lado, SHEIN cuenta con la menor cantidad, con 333
+productos.</p>
+<p>En total, la gráfica representa 3,404 productos correspondientes a
+los catálogos analizados.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/graficas/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/graficas/captura-2.png" alt="Evidencia 2 de graficas" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>Gráfica de procesamiento del catálogo</strong></p>
+<p>Permite conocer cuántos productos fueron recibidos, aceptados y
+descartados durante el procesamiento de un catálogo.</p>
+<p>En el caso de Liverpool se recibieron 700 registros, de los cuales
+626 fueron aceptados, representando el 89.43%, mientras que 74 no fueron
+aceptados, representando el 10.57%.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/graficas/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/graficas/captura-3.png" alt="Evidencia 3 de graficas" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>Estos resultados muestran que la mayoría de los registros obtenidos
+cumplieron con los criterios establecidos durante el procesamiento del
+catálogo.</p>
+<p><strong>Gráfica de búsquedas</strong></p>
+<p>Permite identificar cuáles son los términos que aparecen con mayor
+frecuencia dentro de los registros de búsqueda.</p>
+<p>En la gráfica se observa que el término más buscado fue “ropa
+deportiva”, con 328 búsquedas, seguido de “blusas elegantes”, con 308, y
+“vestidos casuales”, con 307. Por otro lado, el término con menor
+frecuencia fue “ropa formal”, con 279 búsquedas.</p>
+<p>Estos resultados provienen de datos sintéticos, por lo que permiten
+comprobar el funcionamiento de la analítica, pero no representan las
+preferencias de usuarias reales.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 4</span>
+    <a href="assets/python/imagenes/graficas/captura-4.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/graficas/captura-4.png" alt="Evidencia 4 de graficas" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 4 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>Mapa de calor de precios</strong></p>
+<p>El mapa de calor permite comparar los precios promedio de diferentes
+categorías entre las seis tiendas, utilizando tonalidades de color
+morado para representar los valores.</p>
+<p>Los colores más oscuros representan precios promedio más elevados,
+mientras que los colores más claros representan precios menores.</p>
+<p>En la gráfica se observa que Zara presenta precios elevados en varias
+categorías, especialmente en botas, mientras que SHEIN presenta precios
+menores en varias de las categorías comparadas.</p>
+<p>También aparecen valores identificados como N/D, los cuales indican
+que no se cuenta con información para esa combinación de tienda y
+categoría.</p>
+<p>Esta gráfica facilita la identificación de diferencias de precios
+entre tiendas y permite conocer qué alternativas podrían resultar más
+económicas según el tipo de prenda.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 5</span>
+    <a href="assets/python/imagenes/graficas/captura-5.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/graficas/captura-5.png" alt="Evidencia 5 de graficas" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 5 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="ejecución-de-la-generación-de-gráficas">Ejecución de la
+generación de gráficas</h1>
+<p>Desde la raíz del proyecto, con el entorno virtual activo, se ejecuta
+el siguiente comando para generar las gráficas individuales:</p>
+<p><strong>python backend/scripts/generar_graficas.py</strong></p>
+<p>Para generar las gráficas comparativas de las seis tiendas:</p>
+<p><strong>python
+backend/scripts/generar_graficas_multitienda.py</strong></p>
+<p>Estos comandos utilizan la información estadística disponible y
+generan los archivos PNG correspondientes.</p>
+<p>La generación debe realizarse utilizando una copia local y una
+conexión autorizada a MongoDB cuando sea necesaria. No es necesario
+volver a recolectar los catálogos mediante las API externas.</p>
+<p>Pruebas automatizadas</p>
+<p>Para comprobar el funcionamiento de los cálculos y la generación de
+las gráficas se desarrollaron pruebas mediante Pytest.</p>
+<p><strong>python -m pytest backend/pruebas/test_graficas.py
+backend/pruebas/test_graficas_multitienda.py -v</strong></p>
+<p>Estas pruebas permiten comprobar el funcionamiento de los componentes
+encargados de preparar los datos y generar las gráficas.</p>
+<p>La implementación de las gráficas permitió representar de manera más
+clara la información obtenida durante el análisis de datos, facilitando
+la comparación entre tiendas, precios, ofertas y resultados del
+procesamiento de los catálogos. Además, permite aprovechar la
+información almacenada en MongoDB y presentarla de una manera más fácil
+de interpretar.</p>
+<footer class="python-nav"><a href="python-analisis.html">← Anterior</a><a href="python-algoritmo.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

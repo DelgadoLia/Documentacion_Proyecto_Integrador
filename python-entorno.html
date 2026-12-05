@@ -1,0 +1,337 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entorno de desarrollo · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Entorno de desarrollo</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>El propósito de este documento es explicar cómo se preparo el
+ambiente de Python, cómo reproducirlo y cómo comprobar que esta listo
+sin modificar lo del equipo.</p>
+<h1 id="origen-y-herramientas">ORIGEN Y HERRAMIENTAS</h1>
+<p>El 14 de noviembre se registró el commit a5cabce, correspondiente a
+la configuración inicial del backend. En la segunda entrega se
+prepararon módulos, generación de datos, limpieza, archivos CSV y JSON,
+excepciones y pruebas. Todo se desarrolló hasta incorporar el API REST y
+bases distribuidas.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Herramienta</th>
+<th>Para qué se utiliza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python</td>
+<td>Ejecutar scripts, modelos, servicios y API.</td>
+</tr>
+<tr class="even">
+<td>PowerShell</td>
+<td>Ejecutar comandos en Windows.</td>
+</tr>
+<tr class="odd">
+<td>Visual Studio Code</td>
+<td>Editar archivos y seleccionar el intérprete.</td>
+</tr>
+<tr class="even">
+<td>Git / GitHub</td>
+<td>Control de versiones y colaboración.</td>
+</tr>
+<tr class="odd">
+<td>pip / venv</td>
+<td>Instalar dependencias y aislar el proyecto.</td>
+</tr>
+<tr class="even">
+<td>Docker</td>
+<td>Ejecutar servicios en contenedores.</td>
+</tr>
+<tr class="odd">
+<td>PostgreSQL / MongoDB</td>
+<td>Datos relacionales y analítica.</td>
+</tr>
+<tr class="even">
+<td>Flutter / Dart</td>
+<td>Aplicación, no son necesarios para ejecutar pruebas unitarias de
+Python.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="instalación-y-verificación">INSTALACIÓN Y VERIFICACIÓN</h1>
+<p>Para una computadora que no tiene Python lo primero es instalar
+Python 3.13 desde python.org, Git desde git-scm.com y Visual Studio Code
+desde code.visualstudio.com. En Windows, habilitar la opción de agregar
+Python al PATH si está disponible. Instalar la extensión Python de
+Microsoft en VS Code.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/entorno/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/entorno/captura-1.png" alt="Evidencia 1 de entorno" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>PATH es la lista de directorios donde Windows busca programas. Si
+python no se reconoce, revisar la instalación y abrir una terminal
+nueva. Si code no está disponible, abrir VS Code desde el menú
+Inicio.</p>
+<p>En el desarrollo local se utilizó Python 3.13.15; el README
+recomienda la familia 3.13. El archivo pyproject.toml se señala que sea
+&gt;=3.11, pero esto no garantiza que todas las dependencias funcionen
+con cada versión, por ejemplo, CI utiliza 3.12.</p>
+<h1 id="entorno-virtual-de-python">ENTORNO VIRTUAL DE PYTHON</h1>
+<p>Un entorno virtual es una instalación aislada de paquetes para un
+proyecto. Evita conflictos entre materias y permite reproducir
+versiones. .venv es una carpeta y .env es un archivo de configuración:
+no son lo mismo.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/entorno/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/entorno/captura-2.png" alt="Evidencia 2 de entorno" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>python -m ejecuta un módulo con el intérprete seleccionado. venv crea
+el entorno; Activate.ps1 ajusta PATH de la sesión. El prefijo (.venv)
+indica activación, pero sys.executable confirma qué Python se usa.</p>
+<p>Si PowerShell impide activar scripts, utilizar directamente el
+intérprete sin cambiar la política de seguridad con los siguientes
+comandos:</p>
+<p>.\backend\.venv\Scripts\python.exe --version<br/>
+.\backend\.venv\Scripts\python.exe -m pip --version</p>
+<h1 id="dependencias-del-backend">DEPENDENCIAS DEL BACKEND </h1>
+<p>El documento requirements.txt registra las bibliotecas externas y sus
+versiones. La siguiente tabla muestra las versiones del archivo.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 49%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dependencia</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>pandas==3.1.1</td>
+<td>Tablas y limpieza</td>
+</tr>
+<tr class="even">
+<td>numpy==2.5.4</td>
+<td>Cálculos numéricos</td>
+</tr>
+<tr class="odd">
+<td>matplotlib==3.11.2</td>
+<td>Gráficas</td>
+</tr>
+<tr class="even">
+<td>psycopg2-binary==2.9.13</td>
+<td>Conexión PostgreSQL</td>
+</tr>
+<tr class="odd">
+<td>pymongo==4.20.0</td>
+<td>Conexión MongoDB</td>
+</tr>
+<tr class="even">
+<td>python-dotenv==1.2.4</td>
+<td>Variables de entorno</td>
+</tr>
+<tr class="odd">
+<td>pytest==9.2.0</td>
+<td>Pruebas</td>
+</tr>
+<tr class="even">
+<td>pytest-cov==7.1.0</td>
+<td>Cobertura</td>
+</tr>
+<tr class="odd">
+<td>ruff==0.17.5</td>
+<td>Estilo y análisis estático</td>
+</tr>
+<tr class="even">
+<td>bandit==1.9.4</td>
+<td>Seguridad estática</td>
+</tr>
+<tr class="odd">
+<td>pip-audit==2.10.1</td>
+<td>Auditoría de dependencias</td>
+</tr>
+<tr class="even">
+<td>email-validator==2.4.0</td>
+<td>Validación de correo</td>
+</tr>
+<tr class="odd">
+<td>bcrypt==5.0.0</td>
+<td>Hash de contraseñas</td>
+</tr>
+<tr class="even">
+<td>requests==2.34.2</td>
+<td>Solicitudes HTTP</td>
+</tr>
+<tr class="odd">
+<td>fastapi==0.165.0</td>
+<td>API REST</td>
+</tr>
+<tr class="even">
+<td>uvicorn==0.54.0</td>
+<td>Servidor ASGI</td>
+</tr>
+<tr class="odd">
+<td>httpx==0.29.0</td>
+<td>Cliente HTTP para pruebas</td>
+</tr>
+<tr class="even">
+<td>PyJWT==2.15.1</td>
+<td>Tokens JWT</td>
+</tr>
+</tbody>
+</table>
+<p>Las bibliotecas estándar, como csv, json, pathlib y datetime, vienen
+con Python y no requieren instalación por pip.</p>
+<h1 id="configuración-del-paquete">CONFIGURACIÓN DEL PAQUETE</h1>
+<p>pyproject.toml describe el paquete y las herramientas. setuptools
+construye e instala el paquete clue-me-in, versión 0.1.0. El nombre
+importable es clue_me_in. Las dependencias se leen dinámicamente de
+requirements.txt.</p>
+<p>python -m pip install -e backend<br/>
+$env:PYTHONPATH = (Get-Location).Path<br/>
+python -m pip check<br/>
+python -c "import clue_me_in; print(clue_me_in.__file__)"</p>
+<p>Ejecutar desde la raíz con el entorno activo. -e instala en modo
+editable: los cambios al código se reflejan sin reinstalar el paquete.
+PYTHONPATH permite localizar database/router desde el repositorio. pip
+check detecta incompatibilidades declaradas.</p>
+<table>
+<colgroup>
+<col style="width: 49%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sección de pyproject.toml</th>
+<th>Configuración observada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>build-system</td>
+<td>setuptools&gt;=68; setuptools.build_meta</td>
+</tr>
+<tr class="even">
+<td>project</td>
+<td>clue-me-in, 0.1.0, Python &gt;=3.11</td>
+</tr>
+<tr class="odd">
+<td>packages.find</td>
+<td>clue_me_in y subpaquetes; raíz backend</td>
+</tr>
+<tr class="even">
+<td>pytest</td>
+<td>pruebas; test_*.py; rutas . y ..</td>
+</tr>
+<tr class="odd">
+<td>ruff</td>
+<td>79 caracteres; py311; reglas E, F, I</td>
+</tr>
+<tr class="even">
+<td>coverage</td>
+<td>clue_me_in; ramas; mínimo 60%</td>
+</tr>
+</tbody>
+</table>
+<h1 id="variables-de-entorno-y-seguridad">VARIABLES DE ENTORNO Y
+SEGURIDAD</h1>
+<p>El archivo .env se ubica en la raíz y contiene configuración local.
+.env.example es una plantilla compartida sin secretos.</p>
+<table>
+<colgroup>
+<col style="width: 52%"/>
+<col style="width: 47%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable o grupo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DB_USER, DB_PASSWORD, DB_NAME</td>
+<td>Acceso a PostgreSQL.</td>
+</tr>
+<tr class="even">
+<td>NODO0_HOST…NODO3_HOST y PORT</td>
+<td>Ubicación de nodos; completar con el equipo.</td>
+</tr>
+<tr class="odd">
+<td>MONGO_URI, MONGO_DB</td>
+<td>Conexión y base de analítica.</td>
+</tr>
+<tr class="even">
+<td>MONGO_USER, MONGO_PASSWORD</td>
+<td>Credenciales de infraestructura MongoDB.</td>
+</tr>
+<tr class="odd">
+<td>JWT_SECRET</td>
+<td>Firma de tokens.</td>
+</tr>
+<tr class="even">
+<td>CORS</td>
+<td>Orígenes autorizados de Flutter Web.</td>
+</tr>
+<tr class="odd">
+<td>REEF_API_KEY, APIFY_API_TOKEN</td>
+<td>Servicios externos de catálogo.</td>
+</tr>
+<tr class="even">
+<td>GRAFANA_PASSWORD</td>
+<td>Monitoreo.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="pruebas-de-preparación">PRUEBAS DE PREPARACIÓN </h1>
+<p>Comprobar primero importaciones, estilo y pruebas. Las siguientes
+instrucciones reproducen la configuración del paquete disponible.</p>
+<p>python -m pip check<br/>
+python -m ruff check backend<br/>
+Push-Location backend<br/>
+python -m pytest pruebas/ -v --cov=clue_me_in --cov-branch
+--cov-report=term-missing --cov-fail-under=60<br/>
+Pop-Location</p>
+<p>Pytest descubre los archivos test_*.py. PASSED significa que una
+prueba pasó; FAILED indica una comprobación fallida. Coverage mide
+líneas y ramas ejecutadas, no garantiza ausencia de errores. Ruff
+verifica reglas de estilo e importaciones.</p>
+<p>Para comprobar el servidor local, con configuración autorizada:</p>
+<p>python -m uvicorn clue_me_in.api.principal:app --host 127.0.0.1
+--port 8000</p>
+<h1 id="ambientes-local-ci-integración-continua-y-azure">AMBIENTES
+(LOCAL, CI integración continua Y AZURE)</h1>
+<p>El proyecto se desarrolló utilizando tres ambientes diferentes:
+local, integración continua (CI) y Azure. Cada uno tuvo una función
+específica durante el desarrollo, las pruebas y el despliegue del
+sistema. Además, se utilizó Docker para facilitar la configuración y
+ejecución de los servicios mediante contenedores.</p>
+<ul>
+<li><p><strong>Ambiente local:</strong> Se utilizó para desarrollar el
+código, realizar pruebas desde la propia computadora y detectar errores
+antes de subir los cambios al repositorio.</p></li>
+<li><p><strong>Ambiente de integración continua (CI):</strong> Se
+utilizó GitHub Actions para automatizar la ejecución de pruebas y la
+revisión del código, con la finalidad de verificar que los nuevos
+cambios no afectaran el funcionamiento del sistema.</p></li>
+<li><p><strong>Ambiente en Azure:</strong> Se utilizó una máquina
+virtual en la nube para desplegar el backend y alojar servicios mediante
+contenedores de Docker, incluyendo nodos de la base de datos
+distribuida. También se implementaron mecanismos de seguridad como VPN,
+SSH, HTTPS y firewall para proteger la comunicación entre los diferentes
+componentes del proyecto. Primero todo el backend de Python se tenía en
+la máquina virtual, pero no nos habíamos dado cuenta que el profesor lo
+pedía exactamente en un contenedor de Docker.</p></li>
+</ul>
+<footer class="python-nav"><a href="python-organizacion.html">← Anterior</a><a href="python-estructura.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

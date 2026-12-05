@@ -1,0 +1,219 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Principios SOLID · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Principios SOLID</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>SOLID está compuesto por cinco principios de diseño relacionados con
+la programación orientada a objetos.</p>
+<table>
+<colgroup>
+<col style="width: 8%"/>
+<col style="width: 29%"/>
+<col style="width: 61%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Letra</th>
+<th>Principio</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S</td>
+<td>Single Responsibility</td>
+<td>Responsabilidad única.</td>
+</tr>
+<tr class="even">
+<td>O</td>
+<td>Open/Closed</td>
+<td>Abierto a extensiones y cerrado a modificaciones.</td>
+</tr>
+<tr class="odd">
+<td>L</td>
+<td>Liskov Substitution</td>
+<td>Sustitución de Liskov.</td>
+</tr>
+<tr class="even">
+<td>I</td>
+<td>Interface Segregation</td>
+<td>Segregación de interfaces.</td>
+</tr>
+<tr class="odd">
+<td>D</td>
+<td>Dependency Inversion</td>
+<td>Inversión de dependencias.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="principio-de-responsabilidad-única-s">Principio de
+responsabilidad única (S)</h1>
+<p>En Clue-me-in se aplicó separando el código en diferentes archivos y
+carpetas.</p>
+<table>
+<colgroup>
+<col style="width: 34%"/>
+<col style="width: 65%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo o carpeta</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>limpieza.py</td>
+<td>Limpiar los datos.</td>
+</tr>
+<tr class="even">
+<td>manejo_archivos.py</td>
+<td>Leer y guardar archivos CSV y JSON.</td>
+</tr>
+<tr class="odd">
+<td>validaciones.py</td>
+<td>Validar la información.</td>
+</tr>
+<tr class="even">
+<td>contrasenas.py</td>
+<td>Generar y verificar hashes de contraseñas.</td>
+</tr>
+<tr class="odd">
+<td>api/rutas/</td>
+<td>Recibir solicitudes HTTP.</td>
+</tr>
+<tr class="even">
+<td>servicios/</td>
+<td>Ejecutar la lógica del sistema.</td>
+</tr>
+<tr class="odd">
+<td>recomendaciones/</td>
+<td>Generar combinaciones de ropa.</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, si se necesita modificar la manera en que se limpian los
+datos, se puede trabajar directamente en limpieza.py sin modificar el
+código encargado de leer los archivos.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/solid/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/solid/captura-1.png" alt="Evidencia 1 de solid" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="principio-abiertocerrado-o">Principio abierto/cerrado (O)</h1>
+<p>En el proyecto se aplicó mediante la clase abstracta
+RecolectorCatalogo, que permite crear recolectores independientes para
+cada tienda.</p>
+<p>Por ejemplo, si posteriormente se desea agregar otra tienda, se puede
+crear una nueva clase que herede de RecolectorCatalogo, sin necesidad de
+reescribir los recolectores existentes.</p>
+<p>Sin embargo, todavía sería necesario actualizar el registro y la
+selección de tiendas disponibles en el sistema.</p>
+<h1 id="principio-de-sustitución-de-liskov-l">Principio de sustitución
+de Liskov (L)</h1>
+<p>En Clue-me-in, los recolectores de las seis tiendas heredan de
+RecolectorCatalogo e implementan el método recolectar().</p>
+<p>Aunque cada tienda obtiene y procesa sus datos de manera diferente,
+los recolectores deben devolver una estructura compatible que
+contenga:</p>
+<ul>
+<li><p>Productos.</p></li>
+<li><p>Colores.</p></li>
+<li><p>Reporte del procesamiento.</p></li>
+</ul>
+<p>De esta manera, el sistema puede trabajar con diferentes recolectores
+sin tener que cambiar completamente la lógica que los utiliza.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/solid/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/solid/captura-2.png" alt="Evidencia 2 de solid" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/solid/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/solid/captura-3.png" alt="Evidencia 3 de solid" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="principio-de-segregación-de-interfaces-i">Principio de
+segregación de interfaces (I)</h1>
+<p>Este principio establece que una clase no debe estar obligada a
+implementar métodos que no necesita.</p>
+<p>En el proyecto se aplicó mediante la clase abstracta
+RecolectorCatalogo, que establece un contrato pequeño y relacionado
+únicamente con la recolección de productos.</p>
+<p>Por ejemplo, un recolector de Zara no necesita implementar métodos
+para registrar usuarios, generar outfits o administrar favoritos, ya que
+estas funcionalidades pertenecen a otros módulos.</p>
+<p>El siguiente código es un ejemplo simplificado del concepto
+aplicado:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 4</span>
+    <a href="assets/python/imagenes/solid/captura-4.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/solid/captura-4.png" alt="Evidencia 4 de solid" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 4 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>Esto permite que las clases hijas implementen únicamente la operación
+requerida por el contrato abstracto.</p>
+<h1 id="principio-de-inversión-de-dependencias-d">Principio de inversión
+de dependencias (D)</h1>
+<p>En Clue-me-in se aplicó mediante la inyección de dependencias de
+FastAPI, utilizando Depends.</p>
+<p>Esto permite que las rutas de la API reciban los servicios necesarios
+sin tener que crearlos directamente dentro de cada función.</p>
+<p>También se aplicó la inyección de dependencias en ServicioAnalitica,
+que recibe la base de datos con la que realizará sus operaciones.
+Facilita realizar pruebas utilizando servicios o conexiones simuladas,
+sin necesidad de conectarse siempre a las bases de datos reales.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 5</span>
+    <a href="assets/python/imagenes/solid/captura-5.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/solid/captura-5.png" alt="Evidencia 5 de solid" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 5 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="pruebas-automatizadas">Pruebas automatizadas</h1>
+<p>Para comprobar el funcionamiento de los componentes relacionados con
+los principios SOLID se desarrollaron pruebas mediante Pytest.</p>
+<p>Desde la raíz del proyecto, con el entorno virtual activo, se
+ejecuta:</p>
+<p>Estas pruebas permiten comprobar el funcionamiento de los
+recolectores, la sustitución de dependencias, los servicios, los
+resultados esperados y el manejo de errores.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 6</span>
+    <a href="assets/python/imagenes/solid/captura-6.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/solid/captura-6.png" alt="Evidencia 6 de solid" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 6 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 7</span>
+    <a href="assets/python/imagenes/solid/captura-7.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/solid/captura-7.png" alt="Evidencia 7 de solid" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 7 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<footer class="python-nav"><a href="python-poo.html">← Anterior</a><a href="python-catalogos.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

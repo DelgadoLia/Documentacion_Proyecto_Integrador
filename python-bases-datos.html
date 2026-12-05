@@ -1,0 +1,200 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bases de datos en Python · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Bases de datos en Python</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>En Clue-me-in se realizó la integración de dos bases de datos con
+Python, PostgreSQL y MongoDB, con la finalidad de consultar, registrar,
+actualizar y procesar la información necesaria para el funcionamiento de
+la aplicación.</p>
+<p>PostgreSQL se utiliza para almacenar la información relacionada con
+las usuarias, productos, tiendas, outfits, favoritos y demás entidades
+del sistema, mientras que MongoDB se utiliza para almacenar los
+resultados obtenidos durante el análisis de datos.</p>
+<table>
+<colgroup>
+<col style="width: 67%"/>
+<col style="width: 32%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>database/router/config_nodos.py</td>
+<td>Proporciona la configuración de los nodos de PostgreSQL.</td>
+</tr>
+<tr class="even">
+<td>database/router/conexion.py</td>
+<td>Gestiona las conexiones con PostgreSQL.</td>
+</tr>
+<tr class="odd">
+<td>backend/clue_me_in/base_datos/mongodb.py</td>
+<td>Gestiona la conexión con MongoDB.</td>
+</tr>
+<tr class="even">
+<td>backend/clue_me_in/servicios/servicio_usuario.py</td>
+<td>Realiza operaciones relacionadas con las usuarias.</td>
+</tr>
+<tr class="odd">
+<td>backend/clue_me_in/servicios/servicio_personal.py</td>
+<td>Gestiona operaciones relacionadas con la información personal de las
+usuarias.</td>
+</tr>
+<tr class="even">
+<td>backend/clue_me_in/servicios/servicio_analitica.py</td>
+<td>Consulta las estadísticas almacenadas en MongoDB.</td>
+</tr>
+<tr class="odd">
+<td>backend/pruebas/test_postgresql.py</td>
+<td>Comprueba los componentes relacionados con PostgreSQL.</td>
+</tr>
+<tr class="even">
+<td>backend/pruebas/test_mongodb.py</td>
+<td>Comprueba los componentes relacionados con MongoDB.</td>
+</tr>
+</tbody>
+</table>
+<p>Se decidió separar las conexiones de la lógica de los servicios para
+facilitar el mantenimiento del código y evitar que las rutas de la API
+tengan que gestionar directamente las conexiones con las bases de
+datos.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/bases-datos/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/bases-datos/captura-1.png" alt="Evidencia 1 de bases-datos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="librerías-utilizadas">Librerías utilizadas</h1>
+<p>Para realizar la integración de las bases de datos con Python se
+utilizaron principalmente dos librerías:</p>
+<ul>
+<li><p><strong>psycopg2:</strong> permite establecer conexiones con
+PostgreSQL, ejecutar consultas SQL, recuperar registros y gestionar
+transacciones.</p></li>
+<li><p><strong>PyMongo:</strong> permite establecer conexiones con
+MongoDB, acceder a colecciones, almacenar documentos y consultar
+información.</p></li>
+</ul>
+<p>Estas librerías permiten que Python funcione como intermediario entre
+la aplicación móvil y las bases de datos.</p>
+<h1 id="funcionamiento-de-la-integración">Funcionamiento de la
+integración</h1>
+<p>Cuando una usuaria realiza una acción desde Flutter, se envía una
+solicitud a la API REST. Python recibe la solicitud, realiza las
+validaciones correspondientes y utiliza el servicio encargado de
+consultar o modificar la información en la base de datos.</p>
+<p>Integración de las bases de datos mediante el backend de Python.</p>
+<p>Una vez realizada la operación, Python prepara la información
+obtenida y la devuelve mediante la API REST en formato JSON, permitiendo
+que Flutter pueda utilizarla y mostrarla en las diferentes pantallas de
+la aplicación.</p>
+<h1 id="conexión-de-python-con-postgresql">Conexión de Python con
+PostgreSQL</h1>
+<p>Para trabajar con PostgreSQL se utiliza la librería psycopg2, la cual
+permite ejecutar instrucciones SQL desde Python.</p>
+<p>El backend utiliza la configuración de los nodos y los componentes de
+conexión desarrollados en la carpeta database/router/, sin necesidad de
+que Flutter conozca directamente la ubicación de los servidores de bases
+de datos.</p>
+<p>Desde los servicios de Python se realizan operaciones como el
+registro de usuarias, inicio de sesión, actualización de perfiles,
+consulta de productos y gestión de outfits y favoritos.</p>
+<p><strong>Consultas</strong></p>
+<p>Para realizar consultas de manera segura se utilizan parámetros
+mediante %s, evitando concatenar directamente los datos proporcionados
+por la usuaria dentro de las instrucciones SQL.</p>
+<p>Un ejemplo simplificado de esta lógica es:</p>
+<p>cursor.execute( "SELECT * FROM usuario_a WHERE id_usuario = %s",
+(id_usuario,))</p>
+<p>En este ejemplo, Python envía por separado la consulta SQL y el valor
+del identificador de la usuaria reduciendo el riesgo de ataques de
+inyección SQL.</p>
+<p>backend/clue_me_in/servicios/servicio_usuario.py</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/bases-datos/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/bases-datos/captura-2.png" alt="Evidencia 2 de bases-datos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>Manejo de transacciones</strong></p>
+<p>Para realizar operaciones sobre PostgreSQL se utilizan contextos de
+conexión que permiten gestionar las transacciones locales.</p>
+<p>Cuando una operación se realiza correctamente, los cambios pueden
+confirmarse mediante commit, en caso de que ocurra un error, se pueden
+revertir mediante rollback.</p>
+<p>Esto ayuda a evitar que una operación incompleta deje información
+incorrecta dentro de una transacción local.</p>
+<p>Sin embargo, cuando una operación utiliza conexiones hacia diferentes
+nodos, las transacciones locales no garantizan por sí mismas la
+atomicidad de toda la operación distribuida.</p>
+<h1 id="conexión-de-python-con-mongodb">Conexión de Python con
+MongoDB</h1>
+<p>Para establecer la comunicación con MongoDB se utiliza la librería
+PyMongo.</p>
+<p>La lógica de conexión se encuentra en el archivo:</p>
+<p>backend/clue_me_in/base_datos/mongodb.py</p>
+<p>Este componente permite que los servicios y scripts de Python accedan
+a las colecciones de MongoDB sin tener que implementar nuevamente la
+conexión en cada archivo.</p>
+<p>MongoDB se utiliza principalmente para almacenar las estadísticas
+generadas durante el procesamiento y análisis de datos, como la cantidad
+de productos por tienda, precios promedio, ofertas, búsquedas, favoritos
+y reportes de procesamiento.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/bases-datos/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/bases-datos/captura-3.png" alt="Evidencia 3 de bases-datos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>Almacenamiento y consulta de estadísticas</strong></p>
+<p>Para almacenar la información estadística, Python utiliza los
+resultados obtenidos mediante Pandas y posteriormente los registra en
+MongoDB mediante PyMongo, así las estadísticas pueden consultarse
+después sin necesidad de volver a realizar todos los cálculos.</p>
+<p>El archivo servicio_analitica.py contiene la lógica encargada de
+recuperar estas estadísticas para que puedan ser consultadas mediante la
+API REST y utilizadas en otros componentes, como la generación de
+gráficas.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 4</span>
+    <a href="assets/python/imagenes/bases-datos/captura-4.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/bases-datos/captura-4.png" alt="Evidencia 4 de bases-datos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 4 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>También puedes colocar una captura de MongoDB mostrando los
+documentos estadísticos almacenados mediante los scripts de Python.</p>
+<p><strong>Manejo de errores de conexión</strong></p>
+<p>Debido a que el backend depende de conexiones externas con las bases
+de datos, pueden presentarse errores relacionados con la disponibilidad
+de los servidores, las credenciales, los permisos o los tiempos de
+espera.</p>
+<p>En PostgreSQL, la lógica de conexión y lectura permite intentar
+consultar réplicas cuando el nodo correspondiente no responde,
+dependiendo de la operación solicitada.</p>
+<p>Durante las comprobaciones realizadas se presentó un timeout al
+intentar establecer una conexión con el nodo 2. Sin embargo, fue posible
+establecer conexiones con los nodos 0, 1 y 3, encontrando 3,402
+productos tanto en el nodo 1 como en el nodo 3.</p>
+<p>Esta comprobación permitió identificar que existían conexiones
+alternativas disponibles, aunque todavía quedaron pendientes algunas
+comprobaciones relacionadas con la sincronización de la información.</p>
+<p>Desde Python, el manejo de estos errores es importante para evitar
+que una falla de conexión provoque una interrupción inesperada del
+backend.</p>
+<footer class="python-nav"><a href="python-algoritmo.html">← Anterior</a><a href="python-api.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

@@ -1,0 +1,79 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Docker y automatización · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Docker y automatización</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>Después de desplegar la API REST en la máquina virtual de Azure, se
+cambió la forma de ejecutar el backend de Python. Inicialmente se
+utilizaba un entorno virtual de Python y un servicio de systemd que
+iniciaba Uvicorn directamente en Ubuntu. Posteriormente se preparó una
+imagen Docker para ejecutar la API en un contenedor dentro de la misma
+máquina virtual.</p>
+<p>El objetivo fue facilitar la reproducción del ambiente, aislar las
+dependencias y mantener una configuración de despliegue consistente,
+además porque así lo pedía el profesor. Azure no fue sustituido por
+Docker: Azure continúa proporcionando la infraestructura y Docker
+administra el ambiente de ejecución de la API.</p>
+<h1 id="arquitectura-anterior">Arquitectura anterior</h1>
+<h1 id="nueva-arquitectura">Nueva arquitectura</h1>
+<p>En la nueva configuración, Nginx permanece instalado en Ubuntu y
+recibe las solicitudes HTTPS. El cambio consiste en dirigirlas al puerto
+8001 de la máquina virtual, que Docker publica únicamente en la interfaz
+local. Dentro del contenedor, Uvicorn escucha en el puerto 8000.</p>
+<p>El puerto 8001 no se publica directamente hacia Internet. La entrada
+de la API sigue siendo Nginx, conservando la configuración HTTPS y los
+controles de acceso existentes. La red externa red_hub permite integrar
+el contenedor con la infraestructura de datos; su prioridad de gateway
+forma parte de la configuración de Azure.</p>
+<h1 id="archivos-utilizados">Archivos utilizados</h1>
+<p>backend/Dockerfile: define la imagen de ejecución. Utiliza
+python:3.12-slim, instala las dependencias de requirements.txt, copia el
+backend y el router de bases de datos, utiliza el usuario appuser y
+declara el puerto 8000.</p>
+<p>.dockerignore: excluye secretos y archivos que no se necesitan
+durante la construcción de la imagen.</p>
+<p>docker-compose.backend.yml: define el servicio del backend, la
+publicación local del puerto y la carga de la configuración externa
+mediante .env.</p>
+<p>docker-compose.azure.yml: complementa la configuración para Azure,
+incorporando red_hub como red externa y la prioridad de gateway.</p>
+<h1 id="proceso">Proceso </h1>
+<p>Primero se preparó la imagen con las dependencias de Python. Después
+se configuró el contenedor para utilizar el puerto 8001 del servidor,
+evitando interferir con el servicio anterior que utilizaba el 8000. El
+proxy inverso se cambió para apuntar al nuevo puerto.</p>
+<p>Antes de retirar el servicio anterior se debe comprobar que la API
+responde dentro de Azure y mediante HTTPS. No se confirmó en el material
+de referencia que el servicio antiguo haya sido desactivado. El
+repositorio y el entorno virtual deben conservarse porque se utilizan
+para la automatización.</p>
+<p>sudo docker ps --filter name=cluemein-backend<br/>
+curl -i http://127.0.0.1:8001/estado<br/>
+sudo nginx -t<br/>
+sudo systemctl is-active cluemein-api.service</p>
+<p>Estos comandos se ejecutan en Ubuntu, dentro de la conexión SSH. Son
+consultas de comprobación; no detienen ni reconstruyen contenedores. No
+se debe ejecutar docker compose down sobre la configuración de las bases
+de datos.</p>
+<h1 id="automatización-de-catálogos">Automatización de catálogos</h1>
+<p>El script automatizar_catalogos.py permite revisar las recolecciones
+locales, registrar los resultados y guardar un reporte incluso cuando se
+presenta un error, mediante un bloque finally. La ejecución documentada
+corresponde al modo simulación: no realiza consultas a proveedores
+externos, no consume créditos y no modifica PostgreSQL ni MongoDB.</p>
+<p>La automatización es independiente del contenedor de la API. Por
+ello, aunque se retire el servicio anterior de Uvicorn, se debe
+conservar el entorno virtual. La ejecución manual fue reportada como
+exitosa; falta comprobar con evidencia una ejecución programada
+posterior. Esto no demuestra una actualización diaria de precios
+reales.</p>
+<h1 id="comprobaciones-y-evidencias">Comprobaciones y evidencias</h1>
+<p>Desde Ubuntu, conectado por SSH a Azure, consultar el contenedor y la
+programación del servicio:</p>
+<p>sudo docker ps --filter name=cluemein-backend<br/>
+sudo systemctl list-timers cluemein-catalogos.timer<br/>
+sudo journalctl -u cluemein-catalogos.service -n 30 --no-pager</p>
+<p>Desde Windows PowerShell, con la VPN conectada cuando corresponda,
+comprobar la API a través de Nginx:</p>
+<p>curl.exe -i
+"https://cluemein.northcentralus.cloudapp.azure.com/estado"</p>
+<p>Se espera una respuesta HTTP 200 con el estado de la API. Para las
+pruebas automatizadas, desde la raíz del repositorio local y con el
+entorno virtual activo:</p>
+<p>python -m pytest backend/pruebas/test_automatizacion.py -v</p>
+<footer class="python-nav"><a href="python-azure.html">← Anterior</a><a href="python-integracion.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>

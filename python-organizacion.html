@@ -1,0 +1,452 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Organización y planeación · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Organización y planeación</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><h1 class="TOC-Heading" id="índice">Índice</h1>
+<p><a href="#origen-y-propuesta">Origen y propuesta
+<span>3</span></a></p>
+<p><a href="#equipo-y-responsabilidades">Equipo y responsabilidades
+<span>4</span></a></p>
+<p><a href="#arquitectura-y-alcance">Arquitectura y alcance
+<span>5</span></a></p>
+<p><a href="#organización-en-github">Organización en GitHub
+<span>6</span></a></p>
+<p><a href="#flujo-de-trabajo-y-trazabilidad">Flujo de trabajo y
+trazabilidad <span>7</span></a></p>
+<p><a href="#cronología-del-desarrollo">Cronología del desarrollo
+<span>8</span></a></p>
+<p><a href="#participación-individual">Participación individual
+<span>9</span></a></p>
+<p><a href="#documentación-y-decisiones">Documentación y decisiones
+<span>9</span></a></p>
+<p><a href="#conclusión">Conclusión <span>10</span></a></p>
+<p>El propósito principal de este documento es reconstruir el origen del
+sistema y explicar cómo se organizó el trabajo, con evidencia del
+repositorio y de las entregas realizadas.</p>
+<h1 id="origen-y-propuesta">Origen y propuesta</h1>
+<p><strong>Cómo surgió</strong></p>
+<p>Clue-me-in nació como una plataforma de descubrimiento de moda. En la
+primera entrega se registró un cambio de temática respecto de la
+propuesta inicial del foro; no se conserva aquí el detalle de aquella
+propuesta anterior. La idea documentada consiste en seleccionar una
+prenda y descubrir combinaciones con productos de diferentes
+tiendas.</p>
+<p><strong>Problema y solución</strong></p>
+<p>Buscar prendas por separado obliga a recorrer catálogos, comparar
+precios y construir combinaciones manualmente. Las recomendaciones de
+una tienda suelen limitarse a su propio catálogo. Nuestro proyecto reúne
+productos de varias tiendas y propone outfits, con enlaces para
+consultar la prenda en su sitio original. No se plantea procesar pagos
+dentro de Clue-me-in.</p>
+<p><strong>Objetivos reconstruidos de la propuesta</strong></p>
+<p>Objetivo general: desarrollar una aplicación multiplataforma que
+permita descubrir prendas, crear combinaciones y organizar outfits
+mediante una arquitectura distribuida.</p>
+<p>Objetivos específicos: integrar catálogos; normalizar datos;
+implementar recomendaciones; conservar preferencias y favoritos; generar
+estadísticas; proteger las comunicaciones y organizar el desarrollo
+colaborativo.</p>
+<p><strong>Comparación inicial con otras apps</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aplicación</th>
+<th>¿Qué hace?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Whering</td>
+<td>Organizar prendas y planificación de outfits.</td>
+</tr>
+<tr class="even">
+<td>Acloset</td>
+<td>Organización, recomendaciones con IA y visualización con
+avatar.</td>
+</tr>
+<tr class="odd">
+<td>Clue-me-in</td>
+<td>Combinación multitienda; calendario y perfil corporal opcional como
+funciones propuestas.</td>
+</tr>
+</tbody>
+</table>
+<p>Estos datos se han tomado de la primera entrega páginas 5 -7 y
+14.</p>
+<h1 id="equipo-y-responsabilidades">Equipo y responsabilidades</h1>
+<p>El equipo distribuyó las responsabilidades por componente, de forma
+que cada uno de los integrantes pudiera desarrollar su área y colaborar
+con la integración.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Integrante</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dulce Mariana Andrade Olvera</td>
+<td>Python. Lógica del backend, procesamiento y análisis de datos.</td>
+</tr>
+<tr class="even">
+<td>Elia Guadalupe Arteaga Delgado</td>
+<td>Seguridad, riesgos, infraestructura y protección de
+información.</td>
+</tr>
+<tr class="odd">
+<td>Georgina Guadalupe Calzada González</td>
+<td>Flutter, diseño, navegación y experiencia de usuario.</td>
+</tr>
+<tr class="even">
+<td>Valeria Ramos López</td>
+<td>Bases de datos distribuidas, fragmentación, replicación y acceso a
+datos.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cómo es que se integran las cuatro materias</strong></p>
+<p>Flutter necesita una interfaz con una comunicación estable, Python da
+los endpoints y aplica reglas de negocio, el router de datos localiza
+los fragmentos, seguridad protege el acceso y la comunicación. Las
+responsabilidades se cruzan en la integración, sin que implique que una
+sola integrante haya creado todo.</p>
+<p><strong>Materias integradas</strong></p>
+<p>Programación en Python. Mstro. David Alejandro Montoya Murillo.</p>
+<p>Programación en dispositivos móviles. Mstro. Irving Cardona
+Camacho.</p>
+<p>Seguridad de sistemas de cómputo. Mstro. Gerardo Salazar Salazar.</p>
+<p>Ingeniería de datos. Mstro. Gerardo Salazar Salazar.</p>
+<h1 id="arquitectura-y-alcance">Arquitectura y alcance</h1>
+<p><strong>De la idea a la arquitectura</strong></p>
+<p>El diseño inicial contempló una API REST en Python, una aplicación
+Flutter para móvil, web y escritorio y datos distribuidos. La primera
+entrega menciona MySQL en el presupuesto; la solución posterior utiliza
+PostgreSQL.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Componente</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Flutter / Dart</td>
+<td>Pantallas y solicitudes HTTP.</td>
+</tr>
+<tr class="even">
+<td>FastAPI / Python</td>
+<td>Validación, reglas de negocio y respuestas JSON.</td>
+</tr>
+<tr class="odd">
+<td>PostgreSQL</td>
+<td>Usuarios, catálogo y datos operativos distribuidos.</td>
+</tr>
+<tr class="even">
+<td>MongoDB</td>
+<td>Estadísticas y datos analíticos.</td>
+</tr>
+<tr class="odd">
+<td>Docker / Azure</td>
+<td>Contenedores e infraestructura de despliegue.</td>
+</tr>
+<tr class="even">
+<td>WireGuard / HTTPS</td>
+<td>Acceso protegido y transporte cifrado.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recorrido de una solicitud</strong></p>
+<ol type="1">
+<li><p>Flutter</p></li>
+<li><p>API REST</p></li>
+<li><p>Servicio Python</p></li>
+<li><p>Router (conexión de datos)</p></li>
+<li><p>PostgreSQL / MongoDB</p></li>
+<li><p>Respuesta JSON</p></li>
+<li><p>Flutter</p></li>
+</ol>
+<p><strong>Postura CAP</strong></p>
+<p>En la segunda entrega se eligió AP, priorizando disponibilidad y
+tolerancia a particiones, aceptando sincronización eventual. Esto es una
+decisión de diseño, no una garantía de que todas las escrituras puedan
+continuar ante cualquier caída.</p>
+<p><strong>Alcance y recursos</strong></p>
+<p>Se contemplaron visitante, usuaria y administrador. El presupuesto
+inicial fue de 0 MXN para herramientas y recursos propios; no representa
+el costo real final de servicios externos o infraestructura. Las
+funciones y permisos efectivos deben verificarse en los volúmenes
+técnicos.</p>
+<h1 id="organización-en-github">Organización en GitHub</h1>
+<p><strong>Organización y repositorio</strong></p>
+<p>GitHub permite reunir el código, historial y revisiones del equipo.
+El repositorio clue-me-in contiene el proyecto. Git es la herramienta
+local de control de versiones, mientras GitHub aloja y facilita la
+colaboración.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/organizacion/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/organizacion/captura-1.png" alt="Evidencia 1 de organizacion" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>Creación y acceso</strong></p>
+<p>El primer commit conservado es f7d7f44, del 6 de noviembre, realizado
+por Georgina. Esto acredita el inicio del historial disponible, no la
+fecha exacta de creación de la organización. La primera entrega
+identifica a David Montoya, Gerardo Salazar e Irving Cardona como
+profesores administradores.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/organizacion/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/organizacion/captura-2.png" alt="Evidencia 2 de organizacion" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>Ramas y convenciones</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rama</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Main</td>
+<td>Versión integrada o principal.</td>
+</tr>
+<tr class="even">
+<td>feature/</td>
+<td>Nueva funcionalidad.</td>
+</tr>
+<tr class="odd">
+<td>fix/</td>
+<td>Corrección de un problema.</td>
+</tr>
+<tr class="even">
+<td>docs/</td>
+<td>Documentación.</td>
+</tr>
+<tr class="odd">
+<td>test/</td>
+<td>Pruebas.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="flujo-de-trabajo-y-trazabilidad">Flujo de trabajo y
+trazabilidad</h1>
+<p><strong>Como se desarrolla una tarea</strong></p>
+<ol type="1">
+<li><p>Definir un issue con objetivo, responsable y criterio de
+aceptación.</p></li>
+<li><p>Crear una rama desde una base actualizada.</p></li>
+<li><p>Implementar y probar.</p></li>
+<li><p>Registrar cambios mediante commits.</p></li>
+<li><p>Abrir un pull request.</p></li>
+<li><p>Revisar y fusionar cuando corresponda.</p></li>
+</ol>
+<h1 id="cronología-del-desarrollo">Cronología del desarrollo</h1>
+<p>La siguiente cronología utiliza fechas de autor registradas en el
+historial. Los hashes permiten localizar los cambios y no sustituyen la
+revisión del contenido del commit.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fecha</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>06–09 nov.</td>
+<td><p>Inicio f7d7f44.</p>
+<p>bitácora IA ae707b1 y 607b6f0.</p></td>
+</tr>
+<tr class="even">
+<td>14–15 nov.</td>
+<td><p>VM 69e9880.</p>
+<p>backend a5cabce.</p>
+<p>cuatro nodos c5f89c6.</p>
+<p>datos 2677954.</p>
+<p>excepciones 2f89f2d.</p></td>
+</tr>
+<tr class="odd">
+<td>18–24 nov.</td>
+<td><p>Flutter bfb748.</p>
+<p>tema 32c5cb8.</p>
+<p>reorganización backend efbda40.</p>
+<p>validaciones 6fe90c7.</p>
+<p>bcrypt b3ebbed.</p></td>
+</tr>
+<tr class="even">
+<td>25–26 nov.</td>
+<td><p>Catálogo 88ed94f.</p>
+<p>Liverpool 6383e7a.</p>
+<p>MongoDB 48d1adc.</p>
+<p>modelos 78aebfe.</p>
+<p>gráficas be6198a.</p>
+<p>API 0c84e67.</p>
+<p>JWT d066f24.</p></td>
+</tr>
+<tr class="odd">
+<td>29 nov.</td>
+<td><p>Integración de segunda entrega PR #18.</p>
+<p>router y Mongo PR #45.</p>
+<p>tercera entrega PR #41.</p>
+<p>CORS 0f5cb07.</p></td>
+</tr>
+<tr class="even">
+<td>30 nov.–01 dic.</td>
+<td><p>Multitienda dc67e5d.</p>
+<p>recomendaciones b7dc81e.</p>
+<p>cuarta entrega PR #48.</p>
+<p>Flutter conectado e68becd.</p></td>
+</tr>
+<tr class="odd">
+<td>02 dic.</td>
+<td><p>Azure a5a41f0.</p>
+<p>automatización 41ffa82.</p>
+<p>CI c6e2cd1.</p>
+<p>Bandit 3d807c5.</p>
+<p>Docker 36eff4e.</p></td>
+</tr>
+<tr class="even">
+<td>03–04 dic.</td>
+<td>PR #57, #59, #61, #66, #54, #64, #52 y #67 integrados; correcciones
+de tallas y disponibilidad.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Entregas del proyecto</strong></p>
+<ol type="1">
+<li><p>Primera: propuesta y diseño.</p></li>
+<li><p>Segunda: estructura, datos sintéticos y limpieza.</p></li>
+<li><p>Tercera: modelos, catálogos, servicios, analítica y API.</p></li>
+<li><p>Etapa final: integración, despliegue, pruebas y
+documentación.</p></li>
+</ol>
+<h1 id="participación-individual">Participación individual</h1>
+<p><strong>Mi participación en Python</strong></p>
+<p>Mi primera aportación registrada fue a5cabce, el 14 de noviembre. A
+partir de ella organicé el backend, implementé procesamiento de datos,
+modelos, servicios y API, y colaboré en la integración y despliegue.</p>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema</th>
+<th>Commits de referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Estructura y datos</td>
+<td>a5cabce, 2677954, efbda40</td>
+</tr>
+<tr class="even">
+<td>Archivos y excepciones</td>
+<td>2f89f2d, cc16f3c, 8c437f2</td>
+</tr>
+<tr class="odd">
+<td>Validaciones y seguridad</td>
+<td>6fe90c7, b3ebbed, d066f24</td>
+</tr>
+<tr class="even">
+<td>Modelos y catálogos</td>
+<td>78aebfe, 88ed94f, 6383e7a</td>
+</tr>
+<tr class="odd">
+<td>Bases de datos y API</td>
+<td>48d1adc, 30ff7fb, 0c84e67</td>
+</tr>
+<tr class="even">
+<td>Análisis y recomendaciones</td>
+<td>be6198a, b7dc81e, 50cb692</td>
+</tr>
+<tr class="odd">
+<td>Despliegue y calidad</td>
+<td>a5a41f0, c6e2cd1, 36eff4e, 0add2af</td>
+</tr>
+</tbody>
+</table>
+<h1 id="documentación-y-decisiones">Documentación y decisiones</h1>
+<table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>README.md</td>
+<td>Entrada al proyecto, instalación y ejecución.</td>
+</tr>
+<tr class="even">
+<td>docs/BITACORA_IA.md</td>
+<td>Registrar uso de IA, revisión y resultados.</td>
+</tr>
+<tr class="odd">
+<td>docs/REGISTRO_DECISIONES.md</td>
+<td>Explicar decisiones de diseño y consecuencias.</td>
+</tr>
+<tr class="even">
+<td>docs/DESPLIEGUE_BACKEND.md</td>
+<td>Describir el despliegue del backend en Azure.</td>
+</tr>
+</tbody>
+</table>
+<p>El registro de decisiones tiene aportaciones del equipo. La bitácora
+y los commits deben permitir identificar el uso de IA.</p>
+<p><strong>Página de documentación</strong></p>
+<p>Contiene index.html, contexto.html, equipo.html, modelo.html,
+nodos.html y seguridad.html. Se conserva esta estructura como punto de
+partida; el manual de Python se adaptará posteriormente a páginas
+navegables. No se ha verificado aquí el sitio publicado.</p>
+<p><a href="https://github.com/DelgadoLia/Documentacion_Proyecto_Integrador.git">https://github.com/DelgadoLia/Documentacion_Proyecto_Integrador.git</a></p>
+<p><strong>Organización de los materiales</strong></p>
+<p>Los Word individuales explicarán el desarrollo; el informe final
+sintetizará los requisitos académicos y la página web permitirá navegar
+por los componentes. Los originales se conservan separados. No deben
+publicarse archivos .env, contraseñas, tokens, llaves privadas ni
+configuraciones sensibles.</p>
+<h1 id="conclusión">Conclusión</h1>
+<p>La organización permitió dividir el proyecto en áreas y reunir
+avances mediante Git. El historial demuestra una evolución desde la
+estructura inicial hasta la integración de servicios y despliegue.
+Quedan por incorporar las capturas actuales y verificar permisos; el
+detalle de funcionamiento se desarrollará en los siguientes
+volúmenes.</p>
+<footer class="python-nav"><a href="python-entorno.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

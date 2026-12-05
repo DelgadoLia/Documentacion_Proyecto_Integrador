@@ -1,0 +1,808 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estructura del proyecto · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Estructura del proyecto</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>El proyecto Clue-me-in se organizó en diferentes carpetas y archivos
+con la finalidad de separar las responsabilidades de cada parte del
+sistema. De esta manera, el código es más fácil de entender, modificar,
+probar y mantener.</p>
+<p>Se utilizaron principalmente nombres en español para facilitar la
+comprensión del código entre las integrantes del equipo. También se
+separó la lógica del backend, las bases de datos, las pruebas, el
+procesamiento de datos y las configuraciones necesarias para el
+despliegue.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/estructura/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/estructura/captura-1.png" alt="Evidencia 1 de estructura" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="carpeta-backend">Carpeta backend</h1>
+<p>Es la carpeta principal de la parte desarrollada en Python. Aquí se
+encuentra la lógica del sistema, la API REST, el algoritmo de
+recomendaciones, la recolección y procesamiento de datos, las pruebas
+automatizadas y las configuraciones necesarias para ejecutar el
+backend.</p>
+<p><strong>Carpetas que se generaron automáticamente</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 74%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Carpeta</th>
+<th>¿Qué contiene y para qué sirve?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>.pytest_cache</td>
+<td>Información temporal generada al ejecutar las pruebas con
+Pytest.</td>
+</tr>
+<tr class="even">
+<td>.ruff_cache</td>
+<td>Información temporal generada por Ruff al revisar y corregir el
+código.</td>
+</tr>
+<tr class="odd">
+<td>.venv</td>
+<td>Entorno virtual de Python donde se instalan las librerías necesarias
+del proyecto sin afectar otros proyectos.</td>
+</tr>
+<tr class="even">
+<td>clue_me_in.egg-info</td>
+<td>Información generada al instalar el proyecto como un paquete de
+Python.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="carpeta-clue_me_in">Carpeta clue_me_in</h1>
+<p>Es la carpeta más importante del backend, ya que contiene el código
+principal que permite el funcionamiento de la aplicación.</p>
+<p>Se dividió en diferentes módulos para evitar tener todo el código en
+un solo archivo y para que cada módulo tenga una responsabilidad
+específica.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/estructura/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/estructura/captura-2.png" alt="Evidencia 2 de estructura" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>analisis</strong></p>
+<p>Contiene el código encargado de analizar la información recopilada
+por el sistema y generar estadísticas y gráficas.</p>
+<p>Por ejemplo, permite conocer cuántos productos tiene cada tienda,
+cuáles son los precios promedio, cuántos productos tienen descuentos y
+generar estadísticas sobre búsquedas y favoritos.</p>
+<p>Sus archivos principales son:</p>
+<ul>
+<li><p>estadisticas.py: realiza los cálculos y genera
+estadísticas.</p></li>
+<li><p>graficas.py: transforma las estadísticas en gráficas.</p></li>
+<li><p>graficas_multitienda.py: permite comparar la información de
+diferentes tiendas.</p></li>
+</ul>
+<p>Se creó esta carpeta para separar el análisis de datos del
+funcionamiento principal de la aplicación.</p>
+<p><strong>api</strong></p>
+<p>Contiene la API REST, que permite la comunicación entre la aplicación
+desarrollada en Flutter y el backend desarrollado en Python.</p>
+<p>Dentro de esta carpeta se encuentra rutas, donde se separaron las
+funcionalidades de la aplicación.</p>
+<table>
+<colgroup>
+<col style="width: 28%"/>
+<col style="width: 71%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>catalogo.py</td>
+<td>Consultar productos, tiendas, categorías, colores y tallas.</td>
+</tr>
+<tr class="even">
+<td>usuarios.py</td>
+<td>Registrar usuarios, iniciar sesión y consultar el perfil.</td>
+</tr>
+<tr class="odd">
+<td>personal.py</td>
+<td>Administrar outfits, favoritos, perfil corporal y calendario.</td>
+</tr>
+<tr class="even">
+<td>recomendaciones.py</td>
+<td>Solicitar recomendaciones de outfits.</td>
+</tr>
+<tr class="odd">
+<td>analitica.py</td>
+<td>Consultar estadísticas y reportes.</td>
+</tr>
+<tr class="even">
+<td>estado.py</td>
+<td>Comprobar que el backend está funcionando.</td>
+</tr>
+</tbody>
+</table>
+<p>Además, contiene los archivos principal.py, donde se configura la
+aplicación; seguridad.py, encargado de la autenticación mediante tokens;
+configuracion.py, donde se configura CORS, y dependencias.py, que
+permite utilizar los servicios desde la API.</p>
+<p>Se organizó de esta manera para que cada funcionalidad tenga sus
+propias rutas y sea más sencillo agregar nuevas funciones.</p>
+<p><strong>base_datos</strong></p>
+<p>Contiene los archivos necesarios para establecer la comunicación con
+las bases de datos.</p>
+<table>
+<colgroup>
+<col style="width: 19%"/>
+<col style="width: 80%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>postgresql.py</td>
+<td>Permite realizar consultas a la base de datos relacional.</td>
+</tr>
+<tr class="even">
+<td>mongodb.py</td>
+<td>Permite establecer y cerrar conexiones con MongoDB, utilizado para
+la parte de analítica.</td>
+</tr>
+</tbody>
+</table>
+<p>Se separaron las conexiones para evitar repetir el mismo código cada
+vez que se necesita consultar una base de datos.</p>
+<p><strong>modelos</strong></p>
+<p>Contiene las clases desarrolladas mediante programación orientada a
+objetos (POO), las cuales representan los diferentes elementos del
+sistema.</p>
+<p>Por ejemplo:</p>
+<table>
+<colgroup>
+<col style="width: 32%"/>
+<col style="width: 67%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modelo</th>
+<th>¿Qué representa?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>usuario.py</td>
+<td>Los usuarios de la aplicación.</td>
+</tr>
+<tr class="even">
+<td>producto.py</td>
+<td>Las prendas, precios y disponibilidad.</td>
+</tr>
+<tr class="odd">
+<td>tienda.py</td>
+<td>Las tiendas de ropa.</td>
+</tr>
+<tr class="even">
+<td>categoria.py</td>
+<td>Los tipos de prendas.</td>
+</tr>
+<tr class="odd">
+<td>color.py</td>
+<td>Los colores disponibles.</td>
+</tr>
+<tr class="even">
+<td>talla.py</td>
+<td>Las tallas de las prendas.</td>
+</tr>
+<tr class="odd">
+<td>outfit.py</td>
+<td>Las combinaciones de ropa.</td>
+</tr>
+<tr class="even">
+<td>favoritos.py</td>
+<td>Los elementos guardados como favoritos.</td>
+</tr>
+<tr class="odd">
+<td>calendario.py</td>
+<td>La programación de outfits por fecha.</td>
+</tr>
+<tr class="even">
+<td>perfil_corporal.py</td>
+<td>La altura, peso y medidas corporales.</td>
+</tr>
+<tr class="odd">
+<td>guia_talla.py</td>
+<td>Las medidas correspondientes a las tallas.</td>
+</tr>
+<tr class="even">
+<td>preferencias.py</td>
+<td>Las preferencias del usuario.</td>
+</tr>
+<tr class="odd">
+<td>recomendacion.py</td>
+<td>Las recomendaciones generadas.</td>
+</tr>
+<tr class="even">
+<td>busqueda.py</td>
+<td>Las búsquedas y filtros utilizados.</td>
+</tr>
+</tbody>
+</table>
+<p>Se utilizaron clases para organizar los atributos y métodos de cada
+elemento, además de aplicar conceptos como encapsulamiento, herencia y
+polimorfismo.</p>
+<p><strong>procesamiento_datos</strong></p>
+<p>Contiene la lógica necesaria para obtener, limpiar, transformar y
+preparar los datos antes de utilizarlos en la aplicación.</p>
+<p>Aquí se trabajó con archivos CSV, JSON y la librería Pandas.</p>
+<table>
+<colgroup>
+<col style="width: 37%"/>
+<col style="width: 62%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>limpieza.py</td>
+<td>Eliminar duplicados, espacios innecesarios y tratar valores
+vacíos.</td>
+</tr>
+<tr class="even">
+<td>manejo_archivos.py</td>
+<td>Leer y guardar archivos CSV y JSON.</td>
+</tr>
+<tr class="odd">
+<td>catalogos.py</td>
+<td>Importar, validar y normalizar catálogos.</td>
+</tr>
+<tr class="even">
+<td>recolector.py</td>
+<td>Organizar la recolección de productos de las diferentes
+tiendas.</td>
+</tr>
+<tr class="odd">
+<td>control_catalogos.py</td>
+<td>Llevar un control de las recolecciones realizadas.</td>
+</tr>
+<tr class="even">
+<td>moneda.py</td>
+<td>Realizar conversiones de dólares a pesos mexicanos.</td>
+</tr>
+<tr class="odd">
+<td>presupuesto.py</td>
+<td>Controlar el presupuesto utilizado en las consultas a
+proveedores.</td>
+</tr>
+<tr class="even">
+<td>presupuesto_persistente.py</td>
+<td>Conservar el control del presupuesto entre ejecuciones.</td>
+</tr>
+</tbody>
+</table>
+<p>También contiene un archivo independiente para cada tienda:</p>
+<ul>
+<li><p>liverpool.py</p></li>
+<li><p>coppel.py</p></li>
+<li><p>zara.py</p></li>
+<li><p>shein.py</p></li>
+<li><p>hm.py</p></li>
+<li><p>suburbia.py</p></li>
+</ul>
+<p>Esto se hizo porque cada tienda proporciona su información de manera
+diferente. Por lo tanto, fue necesario crear un procesamiento específico
+para cada una y posteriormente convertir los datos a un formato que
+todas compartan.</p>
+<p>Liverpool</p>
+<p>Coppel</p>
+<p>Zara</p>
+<p>Suburbia</p>
+<p>H&amp;M</p>
+<p>Shein</p>
+<p>Recolección de productos</p>
+<p>Limpieza y normalización</p>
+<p>Catálogo</p>
+<p><strong>recomendaciones</strong></p>
+<p>Contiene el algoritmo encargado de generar combinaciones de ropa
+tomando en cuenta las preferencias del usuario.</p>
+<p>Está compuesto principalmente por tres archivos:</p>
+<table>
+<colgroup>
+<col style="width: 18%"/>
+<col style="width: 81%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>algoritmo.py</td>
+<td>Filtra los productos, genera combinaciones y evalúa cuáles son las
+mejores opciones.</td>
+</tr>
+<tr class="even">
+<td>colores.py</td>
+<td>Evalúa la compatibilidad entre los colores de las prendas.</td>
+</tr>
+<tr class="odd">
+<td>estilos.py</td>
+<td>Evalúa si las prendas corresponden al estilo solicitado.</td>
+</tr>
+</tbody>
+</table>
+<p>El algoritmo considera el presupuesto, las tallas, los colores, los
+estilos, las tiendas y la disponibilidad de los productos.</p>
+<p>Se separó esta lógica porque es una de las funcionalidades
+principales de Clue-me-in y puede mejorarse sin tener que modificar toda
+la API.</p>
+<p><strong>servicios</strong></p>
+<p>Contiene la lógica que conecta las solicitudes de la API con las
+diferentes funcionalidades del sistema y las bases de datos.</p>
+<table>
+<colgroup>
+<col style="width: 39%"/>
+<col style="width: 60%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>servicio_usuario.py</td>
+<td>Administra el registro, inicio de sesión y consulta de
+usuarios.</td>
+</tr>
+<tr class="even">
+<td>servicio_catalogo.py</td>
+<td>Obtiene la información de los productos y tiendas.</td>
+</tr>
+<tr class="odd">
+<td>servicio_personal.py</td>
+<td>Administra outfits, favoritos, calendario y perfil corporal.</td>
+</tr>
+<tr class="even">
+<td>servicio_recomendaciones.py</td>
+<td>Utiliza el algoritmo para generar recomendaciones.</td>
+</tr>
+<tr class="odd">
+<td>servicio_analitica.py</td>
+<td>Guarda y consulta estadísticas en MongoDB.</td>
+</tr>
+</tbody>
+</table>
+<p>La finalidad de esta carpeta es evitar que las rutas de la API
+contengan toda la lógica del sistema, permitiendo que cada parte realice
+únicamente el trabajo que le corresponde.</p>
+<p><strong>Archivos generales de clue_me_in</strong></p>
+<table>
+<colgroup>
+<col style="width: 21%"/>
+<col style="width: 78%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>__init__.py</td>
+<td>Permite organizar la carpeta como un paquete de Python.</td>
+</tr>
+<tr class="even">
+<td>contrasenas.py</td>
+<td>Genera hashes de las contraseñas y permite verificarlas sin
+almacenarlas en texto plano.</td>
+</tr>
+<tr class="odd">
+<td>excepciones.py</td>
+<td>Contiene errores personalizados para controlar situaciones
+inesperadas.</td>
+</tr>
+<tr class="even">
+<td>validaciones.py</td>
+<td>Comprueba que los datos ingresados sean correctos, como correos,
+precios, fechas y medidas corporales.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="carpeta-despliegue">Carpeta despliegue</h1>
+<p>Está destinada a los archivos relacionados con la instalación,
+configuración y ejecución del backend en el servidor.</p>
+<p>Su finalidad es separar las configuraciones del ambiente de
+producción del código que contiene las funcionalidades de la
+aplicación.</p>
+<p>En el proyecto se utilizó Azure como ambiente de despliegue, junto
+con tecnologías como Nginx, HTTPS y WireGuard para la comunicación
+segura.</p>
+<h1 id="carpeta-pruebas">Carpeta pruebas</h1>
+<p>Contiene las pruebas automatizadas desarrolladas utilizando
+Pytest.</p>
+<p>Estas pruebas permiten comprobar que las funcionalidades del sistema
+se comporten correctamente y detectar errores cuando se realizan
+modificaciones en el código.</p>
+<p>Por ejemplo:</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 66%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>¿Qué comprueba?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>test_limpieza.py</td>
+<td>La limpieza de los datos.</td>
+</tr>
+<tr class="even">
+<td>test_algoritmo.py</td>
+<td>La generación de recomendaciones.</td>
+</tr>
+<tr class="odd">
+<td>test_api.py</td>
+<td>El funcionamiento de las rutas de la API.</td>
+</tr>
+<tr class="even">
+<td>test_contrasenas.py</td>
+<td>La protección y verificación de contraseñas.</td>
+</tr>
+<tr class="odd">
+<td>test_seguridad.py</td>
+<td>La autenticación y protección de rutas.</td>
+</tr>
+<tr class="even">
+<td>test_validaciones.py</td>
+<td>La validación de los datos.</td>
+</tr>
+<tr class="odd">
+<td>test_mongodb.py</td>
+<td>La conexión con MongoDB.</td>
+</tr>
+<tr class="even">
+<td>test_postgresql.py</td>
+<td>Las consultas a PostgreSQL.</td>
+</tr>
+<tr class="odd">
+<td>test_modelos_usuario.py</td>
+<td>El funcionamiento de las clases relacionadas con usuarios.</td>
+</tr>
+</tbody>
+</table>
+<p>También se realizaron pruebas para los recolectores de cada tienda,
+las estadísticas, las gráficas y los servicios.</p>
+<p>Se creó una carpeta independiente para que las pruebas no estén
+mezcladas con el código principal y puedan ejecutarse tanto de manera
+local como mediante integración continua.</p>
+<h1 id="carpeta-scripts">Carpeta scripts</h1>
+<p>Contiene programas que se pueden ejecutar de manera independiente
+para realizar tareas específicas, sin necesidad de utilizar la
+aplicación de Flutter.</p>
+<table>
+<colgroup>
+<col style="width: 38%"/>
+<col style="width: 61%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>generar_datos.py</td>
+<td>Generar datos sintéticos.</td>
+</tr>
+<tr class="even">
+<td>procesar_datos.py</td>
+<td>Limpiar y procesar los datos.</td>
+</tr>
+<tr class="odd">
+<td>validar_datos.py</td>
+<td>Comprobar las cantidades, claves y relaciones de los datos.</td>
+</tr>
+<tr class="even">
+<td>recolectar_catalogos.py</td>
+<td>Obtener productos de las diferentes tiendas.</td>
+</tr>
+<tr class="odd">
+<td>preparar_catalogos.py</td>
+<td>Preparar los catálogos recolectados.</td>
+</tr>
+<tr class="even">
+<td>importar_catalogos.py</td>
+<td>Importar catálogos.</td>
+</tr>
+<tr class="odd">
+<td>cargar_postgresql.py</td>
+<td>Cargar información en PostgreSQL.</td>
+</tr>
+<tr class="even">
+<td>cargar_multitienda.py</td>
+<td>Cargar productos de diferentes tiendas.</td>
+</tr>
+<tr class="odd">
+<td>cargar_analitica.py</td>
+<td>Cargar información de analítica.</td>
+</tr>
+<tr class="even">
+<td>cargar_analitica_sintetica.py</td>
+<td>Cargar estadísticas de datos sintéticos.</td>
+</tr>
+<tr class="odd">
+<td>generar_graficas.py</td>
+<td>Generar gráficas a partir de las estadísticas.</td>
+</tr>
+<tr class="even">
+<td>actualizar_catalogos.py</td>
+<td>Actualizar la información de los catálogos.</td>
+</tr>
+<tr class="odd">
+<td>actualizar_analitica.py</td>
+<td>Actualizar las estadísticas.</td>
+</tr>
+<tr class="even">
+<td>automatizar_catalogos.py</td>
+<td>Automatizar procesos relacionados con los catálogos.</td>
+</tr>
+<tr class="odd">
+<td>continuar_recoleccion.py</td>
+<td>Recuperar recolecciones que quedaron incompletas.</td>
+</tr>
+</tbody>
+</table>
+<p>Se decidió utilizar scripts porque existen procesos que no necesitan
+ejecutarse cada vez que un usuario utiliza la aplicación, como la
+generación de datos sintéticos o la actualización de los catálogos.</p>
+<h1 id="carpeta-src">Carpeta src</h1>
+<p>Esta carpeta formaba parte de la estructura inicial del backend,
+donde se almacenaba el código fuente del proyecto.</p>
+<p>Conforme avanzó el desarrollo, se reorganizó el código en la carpeta
+backend/clue_me_in para facilitar la organización e importación de los
+módulos.</p>
+<p>En la estructura actual todavía aparece src, aunque sería necesario
+revisar su contenido para determinar si conserva archivos utilizados por
+el proyecto o si es únicamente parte de la estructura anterior.</p>
+<h1 id="archivos-de-configuración-del-backend">Archivos de configuración
+del backend</h1>
+<table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 76%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>.coverage</td>
+<td>Almacena los resultados de la cobertura de las pruebas, es decir,
+qué partes del código fueron ejecutadas durante las pruebas.</td>
+</tr>
+<tr class="even">
+<td>Dockerfile</td>
+<td>Contiene las instrucciones para construir una imagen de Docker con
+el backend y sus dependencias.</td>
+</tr>
+<tr class="odd">
+<td>pyproject.toml</td>
+<td>Contiene configuraciones generales del proyecto Python y de las
+herramientas de desarrollo.</td>
+</tr>
+<tr class="even">
+<td>requirements.txt</td>
+<td>Contiene las librerías necesarias para ejecutar el backend.</td>
+</tr>
+</tbody>
+</table>
+<p>Estos archivos permiten que las integrantes del equipo puedan
+trabajar con las mismas dependencias y configuraciones, reduciendo los
+problemas de compatibilidad entre computadoras.</p>
+<h1 id="carpeta-data">Carpeta data</h1>
+<p>Está destinada al almacenamiento de los datos utilizados durante el
+desarrollo del proyecto.</p>
+<p>Aquí se manejan los datos sintéticos, los catálogos recolectados de
+las tiendas y los resultados del procesamiento de datos.</p>
+<p>Durante el desarrollo se generaron más de 100,000 registros
+sintéticos para simular información de usuarios, productos, tiendas,
+outfits, favoritos, búsquedas y otros elementos del sistema.</p>
+<p>Se separaron los datos del código para facilitar su procesamiento,
+validación y carga en las bases de datos.</p>
+<h1 id="carpeta-database">Carpeta database</h1>
+<p>Contiene la parte relacionada con la implementación de la base de
+datos distribuida.</p>
+<p>Dentro de esta carpeta se encuentra router, que permite determinar a
+qué fragmento o nodo se deben dirigir las operaciones de la base de
+datos.</p>
+<table>
+<colgroup>
+<col style="width: 30%"/>
+<col style="width: 69%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo de router</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>conexion.py</td>
+<td>Establecer conexiones.</td>
+</tr>
+<tr class="even">
+<td>config_nodos.py</td>
+<td>Definir los nodos y fragmentos.</td>
+</tr>
+<tr class="odd">
+<td>router.py</td>
+<td>Determinar el fragmento correspondiente.</td>
+</tr>
+<tr class="even">
+<td>lecturas.py</td>
+<td>Realizar operaciones de lectura.</td>
+</tr>
+<tr class="odd">
+<td>escrituras.py</td>
+<td>Realizar operaciones de escritura.</td>
+</tr>
+<tr class="even">
+<td>generar_id.py</td>
+<td>Administrar la generación de identificadores.</td>
+</tr>
+<tr class="odd">
+<td>cola_pendiente.py</td>
+<td>Administrar operaciones pendientes de reenvío.</td>
+</tr>
+</tbody>
+</table>
+<p>Esta carpeta se separó del backend porque la administración de la
+base de datos distribuida tiene sus propias responsabilidades, como la
+fragmentación, la comunicación entre nodos y el manejo de operaciones
+pendientes.</p>
+<h1 id="carpeta-docs">Carpeta docs</h1>
+<p>Contiene la documentación del proyecto.</p>
+<p>Su finalidad es llevar un registro del desarrollo, las decisiones
+tomadas, las configuraciones realizadas, las instrucciones de uso y la
+bitácora del uso de inteligencia artificial.</p>
+<p>Esto permite que las integrantes del equipo puedan consultar cómo se
+realizó cada parte del proyecto y facilita su mantenimiento.</p>
+<h1 id="archivos-generales-del-proyecto">Archivos generales del
+proyecto</h1>
+<p>Estos archivos se encuentran en la raíz del repositorio porque sus
+configuraciones pueden involucrar diferentes partes del sistema.</p>
+<table>
+<colgroup>
+<col style="width: 35%"/>
+<col style="width: 64%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>.coverage</td>
+<td>Guarda información sobre la cobertura de las pruebas
+ejecutadas.</td>
+</tr>
+<tr class="even">
+<td>.dockerignore</td>
+<td>Indica qué archivos y carpetas no deben incluirse al construir una
+imagen de Docker.</td>
+</tr>
+<tr class="odd">
+<td>.env</td>
+<td>Contiene las variables de entorno, como credenciales, claves y
+configuraciones de conexión.</td>
+</tr>
+<tr class="even">
+<td>.env.example</td>
+<td>Sirve como ejemplo de las variables de entorno necesarias, sin
+incluir credenciales reales.</td>
+</tr>
+<tr class="odd">
+<td>.gitignore</td>
+<td>Indica qué archivos no deben subirse al repositorio de GitHub.</td>
+</tr>
+<tr class="even">
+<td>docker-compose.azure.yml</td>
+<td>Archivo de configuración de Docker Compose destinado al ambiente de
+Azure.</td>
+</tr>
+<tr class="odd">
+<td>docker-compose.backend.yml</td>
+<td>Archivo de configuración de Docker Compose destinado a la ejecución
+de los servicios del backend.</td>
+</tr>
+<tr class="even">
+<td>README.md</td>
+<td>Contiene la información general del proyecto y las instrucciones
+para utilizarlo.</td>
+</tr>
+</tbody>
+</table>
+<p>El uso de Docker permite preparar ambientes de ejecución más
+consistentes, mientras que las variables de entorno permiten cambiar
+configuraciones sin modificar directamente el código.</p>
+<h1 id="funcionamiento-general-de-la-estructura">Funcionamiento general
+de la estructura</h1>
+<p>Todas las carpetas trabajan en conjunto, pero cada una tiene una
+responsabilidad diferente.</p>
+<p>Flutter</p>
+<p>API</p>
+<p>Lógica del sistema</p>
+<p>Recomendaciones<strong>3.12. ¿Por qué se eligió esta
+estructura?</strong></p>
+<p>Se eligió una estructura modular porque el proyecto cuenta con
+diferentes funcionalidades y tecnologías. Si todo el código estuviera
+dentro de un solo archivo, sería más complicado encontrar errores,
+realizar modificaciones y trabajar en equipo.</p>
+<p>Al separar el proyecto por responsabilidades, es posible modificar el
+algoritmo de recomendaciones, agregar nuevas tiendas, actualizar los
+catálogos o realizar pruebas sin tener que modificar todo el sistema.
+Además, esta organización facilita la integración continua, el control
+de versiones mediante GitHub y el despliegue en los diferentes ambientes
+del proyecto: local, CI y Azure.</p>
+<p>Modelos<strong>3.12. ¿Por qué se eligió esta estructura?</strong></p>
+<p>Se eligió una estructura modular porque el proyecto cuenta con
+diferentes funcionalidades y tecnologías. Si todo el código estuviera
+dentro de un solo archivo, sería más complicado encontrar errores,
+realizar modificaciones y trabajar en equipo.</p>
+<p>Al separar el proyecto por responsabilidades, es posible modificar el
+algoritmo de recomendaciones, agregar nuevas tiendas, actualizar los
+catálogos o realizar pruebas sin tener que modificar todo el sistema.
+Además, esta organización facilita la integración continua, el control
+de versiones mediante GitHub y el despliegue en los diferentes ambientes
+del proyecto: local, CI y Azure.</p>
+<p>Base de datos</p>
+<p>PostgresSQL / MongoDB</p>
+<h1 id="por-qué-se-eligió-esta-estructura">¿Por qué se eligió esta
+estructura?</h1>
+<p>Se eligió una estructura modular porque el proyecto cuenta con
+diferentes funcionalidades y tecnologías. Si todo el código estuviera
+dentro de un solo archivo, sería más complicado encontrar errores,
+realizar modificaciones y trabajar en equipo.</p>
+<p>Al separar el proyecto por responsabilidades, se puede modificar el
+algoritmo de recomendaciones, agregar nuevas tiendas, actualizar los
+catálogos o realizar pruebas sin tener que modificar todo el sistema.
+Además, esta organización facilita la integración continua, el control
+de versiones mediante GitHub y el despliegue en los diferentes ambientes
+del proyecto: local, CI y Azure.</p>
+<p>Catálogo</p>
+<footer class="python-nav"><a href="python-entorno.html">← Anterior</a><a href="python-datos-sinteticos.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+
