@@ -36,6 +36,14 @@ const materias = [
   ]},
   { id: 'seguridad', label: 'SEGURIDAD', items: [
     ['Cubo de McCumber', 'seguridad.html'],
+    ['VM y MODELO DE DEFENSA', 'defensa.html'],
+    ['FASE 1', 'fase1.html'],
+    ['FASE 2', 'fase2.html'],
+    ['FASE 3', 'fase3.html'],
+    ['FASE 4', 'fase4.html'],
+    ['BRECHA', 'brecha.html'],
+    ['FASE 6', 'fase6.html'],
+    ['ZAP', 'zap.html'],
     ['RIESGOS CIA', S.docs.riesgos, 1]
   ]},
   { id: 'flutter', label: 'FLUTTER', items: [] },

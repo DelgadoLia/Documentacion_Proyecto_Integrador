@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 4 · Detección y monitoreo · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<style>
+html{min-height:100%;overflow-y:auto!important;scroll-behavior:smooth}
+body.inner{min-height:100vh;height:auto!important;overflow-x:hidden;overflow-y:auto!important}
+body.inner main{min-height:100vh;height:auto!important;overflow:visible!important}
+.mc-container{max-width:1200px;margin:auto;padding:20px 30px 65px}
+.mc-poster{min-height:380px;padding:28px 35px;margin-bottom:55px;border-radius:5px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(145deg,#493c9d,#963b9c 38%,#e743a0 72%,#ffb28b)}
+.mc-poster-top,.mc-poster-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;font:700 10px Quicksand,sans-serif;letter-spacing:1.5px}
+.mc-poster-title{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,115px);font-weight:700;line-height:.85;letter-spacing:-3px}
+.mc-poster-title span{display:block}
+.mc-poster-title span:last-child{color:#ffd5a0;font-style:italic}
+.mc-poster-bottom a{color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px}
+.mc-section{margin:55px 0 25px}
+.mc-heading{margin-bottom:22px}
+.mc-heading small{display:block;color:#b15b91;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px}
+.mc-heading h2{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;margin:0 0 12px}
+.mc-heading p{max-width:800px;font-size:13px;line-height:1.9;opacity:.85}
+.mc-intro{padding:28px;border-radius:18px;background:linear-gradient(120deg,#f5e4f1,#eee3fa);color:#17122b;margin-bottom:20px}
+.mc-intro h3,.mc-axis h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 10px}
+.mc-intro p{font-size:13px;line-height:1.95;margin:0}
+.mc-instructions{padding:22px 25px;margin:18px 0;border-left:5px solid #e743a0;background:#fff0f7;color:#17122b;border-radius:0 14px 14px 0;font-size:12px;line-height:1.9}
+.mc-axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.mc-axis{padding:18px;background:#e7dafa;color:#17122b;border-radius:14px}
+.mc-axis:nth-child(2){background:#f8e1b9}
+.mc-axis:nth-child(3){background:#cceee7}
+.mc-axis p{font-size:12px;line-height:1.8;margin:0}
+.mc-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;background:#fff8fc;color:#17122b}
+.mc-table th,.mc-table td{border:1px solid #e8b6d1;padding:10px 12px;text-align:left;vertical-align:top}
+.mc-table th{background:#f7d5e9}
+.mc-scroll{overflow-x:auto}
+.mc-final{padding:32px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#f4d9e9,#e8def7);color:#17122b;margin-top:40px}
+.mc-final h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0 0 10px}
+.mc-final p{max-width:700px;margin:auto;font-size:12px;line-height:1.9}
+.mc-poster-title span{animation:ad-up .8s both}
+.mc-poster-title span:nth-child(2){animation-delay:.15s}.mc-poster-title span:nth-child(3){animation-delay:.3s}
+@keyframes ad-up{from{opacity:0;transform:translateY(35px)}}
+
+/* puesto de control */
+#ad{background:#2b2144;color:#fff;border:3px solid #17122b;border-radius:18px;overflow:hidden;font-family:Quicksand,sans-serif;text-align:left}
+#ad *{box-sizing:border-box}
+.ad-barra{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 18px;background:#17122b;font:700 12px Quicksand,sans-serif;letter-spacing:1px}
+.ad-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.ad-ventana{position:relative;background:#17122b}
+.ad-ventana svg{display:block;width:100%;height:auto}
+#ad-persona{transition:transform .7s ease,opacity .5s}
+#ad-persona.fuera-izq{transform:translateX(-330px);opacity:0}
+#ad-persona.fuera-der{transform:translateX(330px);opacity:0}
+.ad-ojos{animation:ad-parpadeo 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ad-parpadeo{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.ad-respira{animation:ad-respira 3.2s ease-in-out infinite}
+@keyframes ad-respira{50%{transform:translateY(-3px)}}
+#ad-reja{transition:transform .6s}
+#ad-reja.cerrada{transform:translateY(300px)}
+.ad-globo{margin:0;padding:14px 18px;min-height:76px;background:#fff8e7;color:#17122b;font-size:13px;line-height:1.6;font-weight:700;border-top:3px solid #17122b}
+.ad-mesa{padding:18px;background:linear-gradient(#8a5a3b,#6d442c);display:flex;flex-direction:column;gap:12px}
+.ad-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ad-tabs button{font:700 12px Quicksand,sans-serif;padding:9px 14px;border:2px solid #17122b;border-radius:10px 10px 0 0;background:#d9c3a0;color:#17122b;cursor:pointer}
+.ad-tabs button[aria-selected="true"]{background:#fffaf0}
+.ad-papel{position:relative;background:#fffaf0;color:#17122b;border:2px solid #17122b;border-radius:4px 12px 12px 12px;padding:18px;min-height:270px;margin-top:-12px;box-shadow:6px 7px 0 rgba(0,0,0,.25);animation:ad-papel .35s}
+@keyframes ad-papel{from{opacity:0;transform:translateY(14px) rotate(-1.5deg)}}
+.ad-papel h4{margin:0 0 12px;font:700 15px Comfortaa,sans-serif;letter-spacing:1px;text-transform:uppercase;border-bottom:2px dashed #b9a27c;padding-bottom:8px}
+.ad-papel dl{display:grid;grid-template-columns:105px minmax(0,1fr);gap:9px 10px;margin:0;font-size:13px;line-height:1.5}
+.ad-papel dt{font-weight:700;color:#8a5a3b}
+.ad-papel dd{margin:0;overflow-wrap:anywhere}
+.ad-papel pre{margin:0;padding:14px;background:#17122b;color:#c8f560;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7}
+.ad-papel ul{margin:0;padding-left:18px;font-size:13px;line-height:1.7}
+.ad-sello{position:absolute;right:14px;bottom:14px;padding:8px 14px;border:5px double currentColor;border-radius:8px;font:700 20px Comfortaa,sans-serif;text-transform:uppercase;transform:rotate(-12deg);background:rgba(255,250,240,.85);animation:ad-golpe .35s}
+@keyframes ad-golpe{from{transform:scale(2.4) rotate(-12deg);opacity:0}}
+.ad-sellos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ad-sellos button{font:700 13px Comfortaa,sans-serif;padding:14px 6px;border:2px solid #17122b;border-radius:12px;color:#17122b;cursor:pointer;box-shadow:0 5px 0 #17122b}
+.ad-sellos button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #17122b}
+.ad-sellos button:disabled{opacity:.45;cursor:default}
+.ad-res{background:#fff8e7;color:#17122b;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.7}
+.ad-res p{margin:0 0 8px}
+.ad-sig{font:700 12px Quicksand,sans-serif;padding:10px 18px;border:2px solid #17122b;border-radius:20px;background:#e743a0;color:#fff;cursor:pointer}
+#ad button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ad [hidden]{display:none!important}
+.ad-nota{font-size:11px;opacity:.7;line-height:1.7}
+@media(max-width:900px){.ad-grid{grid-template-columns:1fr}.ad-ventana svg{max-height:320px;margin:auto}}
+@media(max-width:480px){.ad-sellos{grid-template-columns:1fr}.ad-papel dl{grid-template-columns:1fr;gap:2px}.ad-papel dd{margin-bottom:8px}.ad-sello{position:static;display:inline-block;margin-top:14px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="inner"><aside id="side"></aside><main>
+<header class="hdr"><div class="crumb">Clue-me-in / Seguridad en Sistemas de Cómputo I</div><h1>Detección y monitoreo</h1><p>Fase 4: avisar cuando alguien intenta algo.</p></header>
+<div class="mc-container">
+<section class="mc-poster"><svg aria-hidden="true" viewBox="0 0 200 200" style="position:absolute;right:20px;top:30px;width:260px;opacity:.16" fill="none" stroke="#fff" stroke-width="12"><circle cx="80" cy="80" r="60"/><path d="M124 124l60 60"/></svg><div class="mc-poster-top"><span>CLUE-ME-IN</span><span>FASE 4 · PASOS 13, 14 Y EXTRA</span></div>
+<div class="mc-poster-title"><span>¿DÓNDE</span><span>ESTÁ EL</span><span>INTRUSO?</span></div>
+<div class="mc-poster-bottom"><span>SURICATA · TCPDUMP · WIRESHARK · AUDITD</span><a href="#juego">ABRIR LA GARITA</a></div></section>
+<div id="juego"></div><section class="mc-section"><div class="mc-heading"><small>01 / EL JUEGO</small><h2>La garita: ¿normal o infiltrado?</h2><p>Los controles preventivos bloquean, pero no avisan. Cada visitante es un registro: revisa sus papeles, compáralos con el manual y decide qué es en realidad.</p></div>
+<div class="mc-instructions">Revisa el <strong>pase</strong>, el <strong>registro</strong> y el <strong>manual</strong>. Después usa un sello. Los ejemplos son ilustrativos, basados en los hallazgos; las IP desconocidas son ficticias.</div>
+<div id="ad">
+<div class="ad-barra"><span id="ad-turno"></span><span id="ad-puntos" aria-live="polite"></span></div>
+<div class="ad-grid">
+<div><div class="ad-ventana"><svg viewBox="0 0 320 330" role="img" aria-label="Visitante en la ventanilla">
+<rect width="320" height="330" fill="#9fc9ef"/><circle cx="260" cy="60" r="26" fill="#fff1b8"/><path d="M0 230q60-50 120-10t200-20v130H0z" fill="#6a5a9c"/>
+<g id="ad-persona" class="fuera-izq"></g>
+<g id="ad-reja"><g transform="translate(0 -300)"><rect width="320" height="300" fill="#17122b" opacity=".25"/><path d="M30 0v300M80 0v300M130 0v300M180 0v300M230 0v300M280 0v300" stroke="#4a4560" stroke-width="9"/><path d="M0 150h320M0 292h320" stroke="#4a4560" stroke-width="12"/></g></g>
+<path d="M0 0h320v330H0zM18 18v262h284V18z" fill="#493c9d" fill-rule="evenodd"/><rect x="0" y="280" width="320" height="50" fill="#8a5a3b"/><rect y="276" width="320" height="10" fill="#c48a58"/>
+<rect x="95" y="292" width="130" height="28" rx="6" fill="#fff8e7"/><text x="160" y="311" text-anchor="middle" font-family="Quicksand,sans-serif" font-size="13" font-weight="700" fill="#17122b">CONTROL SSH</text>
+</svg></div><p class="ad-globo" id="ad-globo" aria-live="polite"></p></div>
+<div class="ad-mesa">
+<div id="ad-caso">
+<div class="ad-tabs" role="tablist"><button type="button" role="tab" data-t="0">Pase de entrada</button><button type="button" role="tab" data-t="1">Registro</button><button type="button" role="tab" data-t="2">Manual</button></div>
+</div>
+<div class="ad-papel" id="ad-papel" role="tabpanel"></div>
+<div class="ad-sellos" id="ad-sellos"></div>
+<div class="ad-res" id="ad-res" aria-live="polite" hidden></div>
+</div></div></div></section><section class="mc-section"><div class="mc-heading"><small>02 / LAS HERRAMIENTAS</small><h2>Quién ve qué</h2></div><div class="mc-axes"><article class="mc-axis"><h3>Suricata (IDS)</h3><p>Vigila eth0 y wg0 con 53,541 reglas de Emerging Threats Open. Solo observa y registra; no bloquea ni abre puertos.</p></article><article class="mc-axis"><h3>tcpdump + Wireshark</h3><p>Capturan y muestran los paquetes tal como viajaron. Las ráfagas de SYN coincidieron con la hora de las alertas.</p></article><article class="mc-axis"><h3>Auditd</h3><p>Vigila /etc/suricata/ para saber quién cambia reglas o configuración, incluso usando sudo.</p></article></div><div class="mc-scroll"><table class="mc-table"><tr><th>Reto</th><th>Qué pasó</th></tr><tr><td>Suricata se reiniciaba cada ~83 s</td><td>wg0 no admite el modo fanout: se quitaron cluster-id y cluster-type de ese bloque</td></tr><tr><td>Limitación conocida</td><td>eth0 trabaja con un solo hilo; con poco tráfico no afecta la detección</td></tr><tr><td>Integridad de la captura</td><td>El hash SHA-256 en la VM y en el equipo local coincidió</td></tr><tr><td>Privacidad</td><td>El .pcap no se sube al repositorio y se borra con shred -u tras analizarlo</td></tr><tr><td>Persistencia</td><td>Tras reiniciar volvieron Suricata, UFW, Fail2Ban, Auditd y WireGuard</td></tr></table></div></section><section class="mc-section"><div class="mc-heading"><small>03 / EXTRA</small><h2>Cinco horas expuestas a internet</h2><p>El puerto SSH (22/TCP) se expuso en el NSG para observar actividad real.</p></div><div class="mc-axes"><article class="mc-axis"><h3>19</h3><p>direcciones IP hostiles</p></article><article class="mc-axis"><h3>27</h3><p>eventos SSH</p></article><article class="mc-axis"><h3>17</h3><p>alertas de Suricata</p></article><article class="mc-axis"><h3>3</h3><p>direcciones bloqueadas por Fail2Ban</p></article><article class="mc-axis"><h3>95</h3><p>paquetes descartados por UFW de infraestructura Azure: falsos positivos, fuera de las estadísticas</p></article><article class="mc-axis"><h3>Panel</h3><p>Mapa, línea de tiempo, estadísticas y expediente por IP, generado con scripts de Python y DB-IP Lite.</p></article></div><div class="btns"><a class="more" href="brecha.html">Ver la investigación completa »</a></div></section><section class="mc-final"><h2>Una alerta es una pista, no una sentencia.</h2><p>Antes de concluir hay que revisar origen, destino, frecuencia y contexto.</p></section>
+<p style="margin-top:25px"><a class="more" href="fase3.html">« Fase 3</a> &nbsp; <a class="more" href="infraestructura.html">Infraestructura y seguridad</a></p></div></main>
+<script src="js/config.js"></script><script src="js/shared.js"></script>
+<script>
+(function(){
+/* tipo: 0 infiltrado, 1 falsa alarma, 2 de la tripulación */
+const T=[['Infiltrado','Amenaza real','#ff8f8f','#c62f2f'],['Falsa alarma','Falso positivo','#ffd166','#a86b00'],['Tripulación','Prueba propia','#c8f560','#3f7a1f']];
+const C=[
+{n:'Visitante sin nombre',dice:'Solo vengo a probar la puerta... unas cuantas veces más.',color:'#2f9c8f',gorro:0,tipo:0,origen:'203.0.113.45 (IP desconocida)',destino:'SSH, puerto 22/TCP',visto:'Fail2Ban',log:'SSH: intentos repetidos desde 203.0.113.45\nFail2Ban: Ban',por:'Origen desconocido que insiste contra SSH hasta ser bloqueado.'},
+{n:'Mensajero con paquete',dice:'Llevo un archivo comprimido. Es parte de mi trabajo en la nube.',color:'#3a7bd5',gorro:1,tipo:1,origen:'La máquina virtual',destino:'168.63.129.16',visto:'Suricata',log:'ET HUNTING ZIP file exfiltration over raw TCP\n-> 168.63.129.16',por:'Es la IP virtual de Azure (WireServer), usada por waagent. Alerta informativa: la regla se dejó activa y se documentó.'},
+{n:'Grumete con herramientas',dice:'Estoy revisando las cerraduras con Nmap. Pregunten a la tripulación.',color:'#e743a0',gorro:2,tipo:2,origen:'Equipo de pruebas de la tripulación',destino:'172.16.0.4:22',visto:'Suricata',log:'ET SCAN Potential SSH Scan\n-> 172.16.0.4:22',por:'La regla funcionó bien: el escaneo existió, pero lo lanzamos nosotras con Nmap.'},
+{n:'Operario de uniforme',dice:'Soy del mantenimiento del edificio, aunque me hayan cerrado el paso.',color:'#d6a21e',gorro:1,tipo:1,origen:'Infraestructura de Microsoft Azure',destino:'La máquina virtual',visto:'UFW',log:'UFW BLOCK: paquete de infraestructura de Microsoft Azure',por:'Los 95 paquetes de este tipo se investigaron y se excluyeron de las estadísticas hostiles.'},
+{n:'Curioso encapuchado',dice:'Yo hago lo mismo que el grumete. ¿Por qué a mí me miran distinto?',color:'#4a4560',gorro:0,tipo:0,origen:'198.51.100.23 (IP desconocida)',destino:'SSH, puerto 22/TCP, durante la exposición',visto:'Suricata',log:'ET SCAN Potential SSH Scan\ndesde 198.51.100.23 durante la exposición',por:'Misma regla que en la prueba, pero el origen no es nuestro: hay que investigarlo.'}];
+const MANUAL='<h4>Manual de inspección</h4><ul><li><b>Infiltrado:</b> origen desconocido que escanea o insiste contra SSH.</li><li><b>Falsa alarma:</b> tráfico propio de la plataforma Azure. 168.63.129.16 es su IP virtual (WireServer), usada por waagent.</li><li><b>Tripulación:</b> pruebas que lanzamos nosotras, por ejemplo con Nmap desde el equipo de pruebas.</li><li>La misma alerta puede significar cosas distintas: revisa quién la originó y hacia dónde iba.</li></ul>';
+
+const $=id=>document.getElementById(id),persona=$('ad-persona'),reja=$('ad-reja'),papel=$('ad-papel'),res=$('ad-res'),globo=$('ad-globo');
+const tabs=[...document.querySelectorAll('.ad-tabs button')];
+let i=0,aciertos=0,sellado=null,fallos=[];
+
+/* personajes: cada uno con piel, cabello, ropa y accesorios propios */
+const L='#3a2440';
+const P=(d,f,w=2.5,s=L)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const E=(x,y,rx,ry,f,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" '+extra+'/>';
+function ojos(iris,m){
+  const ojo=x=>E(x,150,10,m?8:12,'#fff')+E(x,151,7.5,m?7:9.5,iris)+E(x,152,4,m?4:5,'#1d1030')+E(x+3,147,3,3,'#fff')+E(x-3,155,1.5,1.5,'#fff')+P('M'+(x-12)+' '+(m?145:141)+'Q'+x+' '+(m?139:133)+' '+(x+12)+' '+(m?145:141),'none',3.5);
+  return '<g class="ad-ojos">'+ojo(137)+ojo(183)+'</g>';
+}
+function cara(piel,sombra,iris,boca,m){
+  return P('M142 190v30q18 14 36 0v-30z',sombra)+E(106,152,10,13,piel,'stroke="'+L+'" stroke-width="2.5"')+E(214,152,10,13,piel,'stroke="'+L+'" stroke-width="2.5"')
+  +P('M108 138C108 92 132 80 160 80s52 12 52 58c0 42-24 68-52 68s-52-26-52-68z',piel)
+  +ojos(iris,m)+E(125,170,11,6,'#ff6f91','opacity=".4"')+E(195,170,11,6,'#ff6f91','opacity=".4"')
+  +P('M158 163q-3 7 4 7','none',2)+boca
+  +P('M124 130q12-7 25-1M171 129q13-6 25 1','none',3);
+}
+const cuerpo=(c,s)=>P('M70 290C70 232 106 212 142 208q18 12 36 0c36 4 72 24 72 82z',c)+P('M92 290q-2-34 14-52M228 290q2-34-14-52','none',3,s);
+const SONRISA=P('M147 181q13 11 26 0','none',3);
+const PERSONAS=[
+ /* visitante con capa y capucha */
+ P('M160 52c-62 0-88 52-80 120l8 62h144l8-62c8-68-18-120-80-120z','#1f7a70')
+ +cuerpo('#2f9c8f','#1f7a70')
+ +cara('#f2c29b','#d9a27c','#3c8d6e',P('M148 184q14 6 27-5','none',3),true)
+ +P('M108 135c0-36 20-52 52-52s52 16 52 52c-14-6-24-18-28-30-14 20-46 32-76 30z','#2b2038')
+ +P('M160 64c-48 0-70 38-66 90 8-40 26-66 66-66s58 26 66 66c4-52-18-90-66-90z','#37ad9e')
+ +P('M138 212l22 22 22-22','none',4,'#ffd166')+E(160,238,9,9,'#ffd166','stroke="'+L+'" stroke-width="2.5"'),
+ /* mensajera con gorra, coletas y paquete */
+ E(100,176,20,38,'#8a4b2a','stroke="'+L+'" stroke-width="2.5"')+E(220,176,20,38,'#8a4b2a','stroke="'+L+'" stroke-width="2.5"')
+ +cuerpo('#4a8be0','#2f66b0')+P('M142 208l18 26 18-26','#fff')
+ +cara('#ffd9bd','#eab795','#7a4a2a',P('M146 179q14 20 28 0z','#a8325a'))
+ +P('M108 140c-2-36 20-52 52-52s54 16 52 52c-16-4-30-14-36-28-14 18-40 28-68 28z','#a65c33')
+ +P('M106 112c0-34 24-50 54-50s54 16 54 50z','#4a8be0')+P('M100 108q60-14 120 0q4 14-8 14q-52-12-104 0q-12 0-8-14z','#2f66b0')+E(160,86,11,11,'#ffd166','stroke="'+L+'" stroke-width="2.5"')
+ +E(105,150,5,5,'#ffd166')+P('M92 236h62v38H92z','#d9a066')+P('M92 252h62M123 236v38','none',4,'#e743a0'),
+ /* grumete con pañuelo, pecas y lupa */
+ cuerpo('#fff','#c9c4dd')+P('M88 246h144M80 266h160','none',9,'#e743a0')+P('M136 210l24 30 24-30-12-4h-24z','#493c9d')
+ +cara('#e0a57e','#c4855f','#5a3a8e',P('M145 179q15 21 30 0z','#a8325a')+P('M153 180h14','none',4,'#fff'))
+ +P('M106 142c-6-40 18-60 54-60s62 22 54 62c-8-12-14-18-18-30-20 16-48 8-62 22-6-6-14-2-28 6z','#3b2418')
+ +P('M106 112c8-52 100-54 108 0q-54-20-108 0z','#e743a0')+P('M212 108l30 6-18 10 14 20-30-22z','#e743a0')
+ +E(136,95,3,3,'#fff')+E(160,88,3,3,'#fff')+E(185,95,3,3,'#fff')
+ +'<g fill="#9a5a3a"><circle cx="123" cy="166" r="1.8"/><circle cx="130" cy="171" r="1.8"/><circle cx="197" cy="166" r="1.8"/><circle cx="190" cy="171" r="1.8"/></g>'
+ +P('M226 260l20 22','none',9,'#8a5a3b')+E(214,246,20,20,'#bfeaff','stroke="'+L+'" stroke-width="5" fill-opacity=".8"'),
+ /* operario con casco, bigote y chaleco */
+ cuerpo('#596079','#414760')+P('M104 226l34-14 8 78h-52zM216 226l-34-14-8 78h52z','#ffb627')+P('M97 258h47M176 258h47','none',7,'#fff4c2')
+ +cara('#c98f68','#ad744f','#4a2f20',SONRISA)
+ +P('M160 174c-8-6-24-2-28 10 10 4 22 2 28-4 6 6 18 8 28 4-4-12-20-16-28-10z','#4a2f20',2)
+ +P('M108 136q2-22 10-28h84q8 6 10 28-8-10-14-14h-76q-6 4-14 14z','#4a2f20')
+ +P('M104 112c0-36 24-54 56-54s56 18 56 54z','#ffd23f')+P('M150 60h20v52h-20z','#ffe58a')+P('M94 108h132q6 14-6 14H100q-12 0-6-14z','#f0b400'),
+ /* curioso encapuchado con flequillo */
+ P('M160 50c-64 0-90 54-80 126l10 58h140l10-58c10-72-16-126-80-126z','#2f2a48')
+ +cuerpo('#4a4468','#2f2a48')
+ +cara('#e9bfa6','#cc9c84','#c0398f',P('M150 184q10-5 22 1','none',3),true)
+ +P('M106 148c-4-44 18-66 54-66s58 20 54 64l-16-28-6 22-14-30c-10 22-34 34-50 34l2-14z','#5b2a6e')
+ +P('M160 62c-50 0-72 40-66 94 6-46 26-70 66-70s60 24 66 70c6-54-16-94-66-94z','#5d567f')
+ +P('M144 218v40M176 218v40','none',3,'#fff')+E(144,262,4,6,'#fff')+E(176,262,4,6,'#fff')
+];
+
+const dibujo=c=>'<g class="ad-respira">'+PERSONAS[C.indexOf(c)]+'</g>';
+
+function ver(t){
+  const c=C[i];
+  tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===t));
+  papel.innerHTML=(t===0?'<h4>Pase de entrada</h4><dl><dt>Visitante</dt><dd>'+c.n+'</dd><dt>Origen</dt><dd>'+c.origen+'</dd><dt>Destino</dt><dd>'+c.destino+'</dd><dt>Detectado por</dt><dd>'+c.visto+'</dd></dl>':t===1?'<h4>Registro</h4><pre></pre>':MANUAL);
+  if(t===1)papel.querySelector('pre').textContent=c.log;
+  if(sellado!==null&&t===0)papel.insertAdjacentHTML('beforeend','<span class="ad-sello" style="color:'+T[sellado][3]+'">'+T[sellado][0]+'</span>');
+}
+function marcador(){$('ad-puntos').textContent='ACIERTOS: '+aciertos+' DE '+C.length;}
+function llegar(){
+  sellado=null;const c=C[i];
+  $('ad-turno').textContent='VISITANTE '+(i+1)+' DE '+C.length;
+  persona.style.transition='none';persona.setAttribute('class','fuera-izq');persona.innerHTML=dibujo(c);
+  persona.getBoundingClientRect();persona.style.transition='';persona.removeAttribute('class');
+  reja.removeAttribute('class');globo.textContent='"'+c.dice+'"';
+  res.hidden=true;$('ad-caso').hidden=$('ad-sellos').hidden=papel.hidden=false;
+  sellos.forEach(b=>b.disabled=false);marcador();ver(0);
+}
+function sellar(k){
+  if(sellado!==null)return;
+  const c=C[i],bien=k===c.tipo;sellado=k;
+  if(bien)aciertos++;else fallos.push(c.n);
+  sellos.forEach(b=>b.disabled=true);marcador();ver(0);
+  /* la puerta responde al sello elegido */
+  if(k===0)reja.setAttribute('class','cerrada');else persona.setAttribute('class','fuera-der');
+  res.innerHTML='<p><b>'+(bien?'Correcto.':'Te engañó.')+' Era: '+T[c.tipo][0]+' ('+T[c.tipo][1].toLowerCase()+').</b></p><p>'+c.por+'</p><button type="button" class="ad-sig">'+(i<C.length-1?'Siguiente visitante':'Ver informe del turno')+'</button>';
+  res.hidden=false;
+  res.querySelector('button').onclick=()=>{if(i<C.length-1){i++;llegar();tabs[0].focus({preventScroll:true});}else informe();};
+}
+function informe(){
+  $('ad-turno').textContent='FIN DEL TURNO';
+  $('ad-caso').hidden=$('ad-sellos').hidden=papel.hidden=true;
+  persona.setAttribute('class','fuera-izq');reja.removeAttribute('class');
+  globo.textContent=aciertos===C.length?'Turno perfecto: nadie te engañó.':'Una alerta es una pista: revisa origen y destino antes de sellar.';
+  res.innerHTML='<p><b>Informe del turno: '+aciertos+' de '+C.length+' aciertos.</b></p><p>'+(fallos.length?'Para revisar: '+fallos.join(', ')+'.':'Investigación completa.')+'</p><button type="button" class="ad-sig">Jugar otra vez</button>';
+  res.hidden=false;
+  res.querySelector('button').onclick=()=>{i=0;aciertos=0;fallos=[];llegar();};
+}
+const sellos=T.map((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t[0];b.style.background=t[2];b.onclick=()=>sellar(k);$('ad-sellos').appendChild(b);return b;});
+tabs.forEach((b,k)=>b.onclick=()=>ver(k));
+llegar();
+})();
+</script></body></html>

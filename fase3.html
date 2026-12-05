@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 3 · Conectividad segura · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<style>
+html{min-height:100%;overflow-y:auto!important;scroll-behavior:smooth}
+body.inner{min-height:100vh;height:auto!important;overflow-x:hidden;overflow-y:auto!important}
+body.inner main{min-height:100vh;height:auto!important;overflow:visible!important}
+.mc-container{max-width:1200px;margin:auto;padding:20px 30px 65px}
+.mc-poster{min-height:380px;padding:28px 35px;margin-bottom:55px;border-radius:5px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(145deg,#493c9d,#963b9c 38%,#e743a0 72%,#ffb28b)}
+.rosa-fondo{position:absolute;right:-40px;top:-30px;width:330px;height:330px;opacity:.18;animation:giro 60s linear infinite;pointer-events:none}
+@keyframes giro{to{transform:rotate(360deg)}}
+.mc-poster-top,.mc-poster-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;font:700 10px Quicksand,sans-serif;letter-spacing:1.5px}
+.mc-poster-title{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,115px);font-weight:700;line-height:.85;letter-spacing:-3px}
+.mc-poster-title span{display:block;animation:up .8s both}
+.mc-poster-title span:nth-child(2){animation-delay:.15s}
+.mc-poster-title span:nth-child(3){animation-delay:.3s;color:#ffd5a0;font-style:italic}
+@keyframes up{from{opacity:0;transform:translateY(35px)}}
+.mc-poster-bottom a{color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px}
+.mc-section{margin:55px 0 25px;scroll-margin-top:20px}
+.mc-heading{margin-bottom:22px}
+.mc-heading small{display:block;color:#b15b91;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px}
+.mc-heading h2{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;margin:0 0 12px}
+.mc-heading p{max-width:800px;font-size:13px;line-height:1.9;opacity:.85}
+.mc-instructions{padding:22px 25px;margin:18px 0;border-left:5px solid #e743a0;background:#fff0f7;color:#17122b;border-radius:0 14px 14px 0;font-size:12px;line-height:1.9}
+.mc-axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.mc-axis{padding:18px;background:#e7dafa;color:#17122b;border-radius:14px;transition:transform .25s,box-shadow .25s}
+.mc-axis:nth-child(2){background:#f8e1b9}
+.mc-axis:nth-child(3){background:#cceee7}
+.mc-axis:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:5px 6px 0 #e9b4d5}
+.mc-axis h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 10px}
+.mc-axis p{font-size:12px;line-height:1.8;margin:0}
+.mc-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;background:#fff8fc;color:#17122b}
+.mc-table th,.mc-table td{border:1px solid #e8b6d1;padding:10px 12px;text-align:left;vertical-align:top}
+.mc-table th{background:#f7d5e9}
+.mc-table tr:hover td{background:#ffeaf5}
+.mc-scroll{overflow-x:auto}
+
+.castle{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:#fff8fc;color:#17122b;border:1.5px solid #dcb4d2;border-radius:15px;box-shadow:5px 5px 0 #e9b4d5;font-family:Quicksand,sans-serif}
+.stage{overflow:hidden;border-radius:15px;background:#1b6f9f}
+.stage svg{display:block;width:100%;height:auto}
+.panel{padding:20px;font-size:12px;line-height:1.8}
+.panel h3{font:700 18px Comfortaa,sans-serif;margin:0 0 8px}
+.panel a{color:#a8246f;font-weight:700}
+.panel>*{animation:entra .45s both}
+@keyframes entra{from{opacity:0;transform:translateX(16px)}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.btns button{font:700 12px Quicksand,sans-serif;background:#f8d9eb;color:#17122b;border:1px solid #d79abf;border-radius:20px;padding:8px 14px;cursor:pointer}
+.btns button:hover,.btns button.on{background:#e743a0;color:#fff;border-color:#17122b}
+.btns button:focus-visible{outline:3px solid #e743a0;outline-offset:2px}
+
+/* mar */
+.ola{animation:ola linear infinite}
+.o1{animation-duration:9s}.o2{animation-duration:6s;animation-direction:reverse}.o3{animation-duration:12s}
+@keyframes ola{to{transform:translateX(-120px)}}
+.brillo{animation:brillo 3s ease-in-out infinite}
+.brillo:nth-child(2n){animation-delay:1s}.brillo:nth-child(3n){animation-delay:1.9s}
+@keyframes brillo{0%,100%{opacity:.1}50%{opacity:.9}}
+.nube{animation:nube 14s ease-in-out infinite alternate}
+@keyframes nube{to{transform:translateX(40px)}}
+.pez{animation:pez 11s ease-in-out infinite alternate}
+@keyframes pez{to{transform:translateX(60px)}}
+.espuma{fill:none;stroke:#e9fdff;stroke-width:3;stroke-linecap:round;stroke-dasharray:14 12;animation:espuma 5s linear infinite}
+@keyframes espuma{to{stroke-dashoffset:-104}}
+.isla{cursor:pointer;outline:none}
+.isla .cuerpo{transition:transform .25s}
+.isla:hover .cuerpo,.isla.on .cuerpo{transform:translateY(-6px)}
+.isla .aro{fill:none;stroke:transparent;stroke-width:4}
+.isla.on .aro{stroke:#ff5db1;stroke-dasharray:10 8;animation:espuma 4s linear infinite}
+.isla:focus-visible .aro{stroke:#fff}
+.isla .placa{fill:#fff8e7;stroke:#7a5426;stroke-width:1.5}
+.isla.visto .placa{fill:#d9f99d}
+.isla.on .placa{fill:#ffd1e8}
+.isla text{font:700 14px Quicksand,sans-serif;fill:#17122b;text-anchor:middle}
+.vaiven{animation:vaiven 1.6s ease-in-out infinite alternate}
+@keyframes vaiven{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(2px)}}
+#boat{pointer-events:none}
+
+/* pasos 10 y 11 */
+.paso-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.paso-card{padding:22px;font-size:13px;line-height:1.9}
+.paso-card h3{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1;margin:0 0 10px}
+.paso-card p{margin:0 0 10px}
+.objetivo{padding:22px 25px;border-radius:18px;background:linear-gradient(120deg,#f5e4f1,#eee3fa);color:#17122b;margin-bottom:20px;font-size:13px;line-height:1.9}
+.flow{padding:20px;margin-top:20px}
+.flow .btns{margin:0 0 16px}
+.chain{display:flex;align-items:center;gap:8px}
+.node{flex:1;text-align:center;padding:14px 8px;border:1.5px solid #17122b;border-radius:12px;background:#fff;font:700 12px Quicksand,sans-serif;transition:background .3s,transform .3s}
+.node.hit{background:#c8f560;transform:translateY(-3px)}
+.node.stop{background:#ff9a9a;transform:translateY(-3px)}
+.arr{font-weight:700}
+.res{font:700 13px Quicksand,sans-serif;min-height:44px;line-height:1.7;margin:14px 0 0}
+.nota{font-size:11px;opacity:.7;margin:6px 0 0}
+
+.mc-final{padding:32px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#f4d9e9,#e8def7);color:#17122b;margin-top:40px}
+.mc-final h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0 0 10px}
+.mc-final p{max-width:700px;margin:auto;font-size:12px;line-height:1.9}
+@media(max-width:980px){.castle{grid-template-columns:1fr}}
+@media(max-width:700px){.mc-axes,.paso-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.chain{flex-direction:column}.node{width:100%;box-sizing:border-box}.arr{transform:rotate(90deg)}.isla text{font-size:18px}.isla .placa{x:-70px;width:140px}}
+@media(max-width:550px){.mc-container{padding:12px 15px 45px}.mc-poster{min-height:320px;padding:22px}.mc-poster-title{font-size:54px}.mc-poster-top,.mc-poster-bottom{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="inner"><aside id="side"></aside><main>
+<header class="hdr"><div class="crumb">Clue-me-in / Seguridad en Sistemas de Cómputo I</div><h1>Conectividad segura entre nodos</h1><p>Fase 3: la travesía de la VPN.</p></header>
+<div class="mc-container">
+<section class="mc-poster">
+<svg class="rosa-fondo" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="#fff"><circle r="90" stroke-width="2"/><circle r="70" stroke-dasharray="3 7"/><path fill="#fff" stroke="none" d="M0-98L13-13L98 0L13 13L0 98L-13 13L-98 0L-13-13Z"/><path d="M-60-60L60 60M60-60L-60 60"/></svg>
+<div class="mc-poster-top"><span>CLUE-ME-IN</span><span>FASE 3 · PASOS 9 A 11</span></div>
+<div class="mc-poster-title"><span>EN BUSCA</span><span>DEL</span><span>TÚNEL.</span></div>
+<div class="mc-poster-bottom"><span>WIREGUARD · NAT · ACL</span><a href="#mapa">ZARPAR</a></div></section>
+
+<section class="mc-section" id="mapa"><div class="mc-heading"><small>01 / LA BITÁCORA DE VIAJE</small><h2>Nuestra ruta al tesoro</h2><p>Inspirada en la búsqueda del One Piece: cada isla es una decisión o un paso de la conectividad.</p></div>
+<div class="mc-instructions">Toca una isla o pulsa "Navegar toda la ruta".</div>
+<div class="castle"><div><div class="box"><div class="stage">
+<svg viewBox="0 0 800 500" aria-label="Mapa de la travesía de conectividad">
+<defs>
+<linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd8e0"/><stop offset=".45" stop-color="#2fa3c4"/><stop offset="1" stop-color="#17497e"/></linearGradient>
+<radialGradient id="sol"><stop offset="0" stop-color="#fff6c9" stop-opacity=".95"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></radialGradient>
+<radialGradient id="laguna"><stop offset=".4" stop-color="#9ff3e4" stop-opacity=".85"/><stop offset="1" stop-color="#9ff3e4" stop-opacity="0"/></radialGradient>
+<pattern id="olas1" width="120" height="70" patternUnits="userSpaceOnUse"><path d="M10 20q15-10 30 0t30 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/></pattern>
+<pattern id="olas2" width="120" height="90" patternUnits="userSpaceOnUse"><path d="M60 60q12-8 24 0t24 0" fill="none" stroke="#bff4ff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/></pattern>
+</defs>
+<rect width="800" height="500" fill="url(#mar)"/>
+<circle cx="90" cy="40" r="190" fill="url(#sol)"/>
+<g class="ola o1"><rect width="940" height="500" fill="url(#olas1)"/></g>
+<g class="ola o2"><rect width="940" height="500" fill="url(#olas2)"/></g>
+<g class="ola o3" opacity=".6"><rect x="40" y="33" width="940" height="467" fill="url(#olas1)"/></g>
+<g fill="#fff"><path class="brillo" d="M160 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="brillo" d="M350 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="brillo" d="M600 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="brillo" d="M730 330l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="brillo" d="M50 240l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="brillo" d="M420 450l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+<g fill="#0d3a63" opacity=".28"><path class="pez" d="M280 420q18-12 36 0q-18 12-36 0l-12-8v16z"/><path class="pez" d="M310 440q14-9 28 0q-14 9-28 0l-9-6v12z"/><path class="pez" d="M640 460q20-13 40 0q-20 13-40 0l-13-9v18z"/></g>
+
+<path id="ruta" d="M90 400C100 330 170 300 220 280S210 140 270 110S380 170 420 220S450 380 530 390S610 320 640 270S660 130 705 110" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+<path id="hecho" d="M90 400C100 330 170 300 220 280S210 140 270 110S380 170 420 220S450 380 530 390S610 320 640 270S660 130 705 110" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+
+<!-- rosa de los vientos -->
+<g transform="translate(735 430)" aria-hidden="true"><circle r="38" fill="#fff8e7" opacity=".9" stroke="#7a5426" stroke-width="2"/><path d="M0-32L7-7L32 0L7 7L0 32L-7 7L-32 0L-7-7Z" fill="#7a5426"/><path d="M0-32L7-7L0 0Z" fill="#e743a0"/><text y="-42" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">N</text></g>
+<g class="nube" fill="#fff" opacity=".8"><path d="M450 55a18 18 0 0 1 30-12a24 24 0 0 1 42 6a15 15 0 0 1 4 29h-66a12 12 0 0 1-10-23z"/></g>
+<g class="nube" fill="#fff" opacity=".55" style="animation-duration:19s"><path d="M30 130a12 12 0 0 1 20-8a17 17 0 0 1 30 4a11 11 0 0 1 3 21H34a9 9 0 0 1-4-17z"/></g>
+<g id="islas"></g>
+<g id="boat"><g id="giroBarco"><path class="espuma" d="M-58 4q12-6 24 0M-66 14q16-7 32 0"/><g class="vaiven"><path d="M-30-12h62q-6 22-18 22h-30q-10-4-14-22z" fill="#9a5a2e" stroke="#17122b" stroke-width="2"/><path d="M-24-3h50" stroke="#ffd166" stroke-width="3"/><path d="M0-12v-56" stroke="#17122b" stroke-width="3"/><path d="M3-64q34 22 0 44z" fill="#fff" stroke="#17122b" stroke-width="2"/><path d="M-3-56L-27-20H-3z" fill="#ffd1e8" stroke="#17122b" stroke-width="2"/><path d="M0-68h17l-17-9z" fill="#e743a0"/></g></g></g>
+</svg></div></div>
+<div class="btns"><button type="button" id="prev">Anterior</button><button type="button" id="next">Siguiente</button><button type="button" id="auto">Navegar toda la ruta</button></div></div>
+<aside class="box panel" id="panel" aria-live="polite"></aside></div></section>
+
+<section class="mc-section"><div class="mc-heading"><small>02 / ¿POR QUÉ WIREGUARD?</small><h2>Una VPN con hub y peers</h2><p>La máquina virtual de Azure es el hub: tiene IP pública y recibe las conexiones. Ya se tenía experiencia previa con esta tecnología.</p></div><div class="mc-axes"><article class="mc-axis"><h3>Sencillo y rápido</h3><p>Código base reducido, más fácil de revisar y mantener.</p></article><article class="mc-axis"><h3>Criptografía moderna</h3><p>ChaCha20, Poly1305, Curve25519, BLAKE2s, HKDF y SipHash24.</p></article><article class="mc-axis"><h3>Configuración explícita</h3><p>Llaves, direcciones, puertos, endpoints y AllowedIPs bajo nuestro control.</p></article></div></section>
+
+<section class="mc-section"><div class="mc-heading"><small>03 / LA TRIPULACIÓN</small><h2>Nodos de la red 10.8.0.0/24</h2></div><div class="mc-scroll"><table class="mc-table"><tr><th>Participante</th><th>Equipo</th><th>IP en la VPN</th></tr><tr><td>Hub</td><td>VM de Azure</td><td>—</td></tr><tr><td>Nodo 0</td><td>PC física de Valeria</td><td>10.8.0.2</td></tr><tr><td>Nodo 1</td><td>VM dentro de la PC de Valeria</td><td>10.8.0.4</td></tr><tr><td>Nodo 2</td><td>PC física de Gina</td><td>10.8.0.3</td></tr><tr><td>Administración</td><td>Computadora de Elia</td><td>Asignada en el túnel</td></tr><tr><td>API</td><td>Computadora de Dulce</td><td>Acceso a la VM</td></tr></table></div><div class="mc-instructions">Cada integrante compartió <strong>solo su llave pública</strong>; las privadas no se comparten. WireGuard no rota llaves automáticamente: se revisarán periódicamente y se renovarán ante compromiso, pérdida de un equipo o cambio de integrantes o permisos.</div></section>
+
+<section class="mc-section" id="paso10"><div class="mc-heading"><small>04 / PASO 10</small><h2>Puertos por túnel + NAT</h2></div>
+<div class="objetivo"><strong>Objetivo:</strong> restringir la exposición de los servicios y las bases de datos, permitiendo su acceso mediante las direcciones y puertos establecidos para la red privada del proyecto.</div>
+<div class="paso-grid">
+<article class="box paso-card"><h3>Publicación de servicios</h3><p>Se configuró la publicación de los servicios mediante los puertos necesarios para su funcionamiento dentro de la infraestructura distribuida.</p><p>Se procuró que las bases de datos fueran accesibles únicamente a través de las direcciones correspondientes al túnel VPN, evitando exponerlas directamente a Internet mediante interfaces públicas.</p></article>
+<article class="box paso-card"><h3>NAT con Docker</h3><p>Docker administra las reglas NAT necesarias para dirigir el tráfico recibido en los puertos publicados hacia los contenedores correspondientes.</p></article>
+</div>
+<div class="mc-instructions"><strong>Resultado:</strong> se mantuvo la publicación de los servicios necesarios y se limitaron los puntos de acceso de las bases de datos para que la comunicación se realizara a través de la red privada.</div></section>
+
+<section class="mc-section" id="paso11"><div class="mc-heading"><small>05 / PASO 11</small><h2>ACL (reglas FORWARD)</h2></div>
+<div class="objetivo"><strong>Objetivo:</strong> controlar la comunicación entre los nodos y contenedores mediante reglas de reenvío, estableciendo qué conexiones están permitidas y evitando comunicaciones innecesarias entre servicios.</div>
+<div class="paso-grid">
+<article class="box paso-card"><h3>DOCKER-USER</h3><p>Se establecieron políticas de reenvío para controlar el tráfico que atraviesa el servidor y llega a las redes de los contenedores.</p><p>Para complementar las reglas de UFW, se utilizaron las cadenas de iptables administradas por Docker, particularmente DOCKER-USER, donde se pueden aplicar restricciones al tráfico reenviado antes de que llegue a las reglas propias de los contenedores.</p></article>
+<article class="box paso-card"><h3>ufw-user-forward</h3><p>También se utilizaron las reglas de ufw-user-forward para controlar el tráfico que UFW permite reenviar.</p><p>Con esta configuración se buscó limitar la comunicación entre los servicios a las conexiones necesarias para el funcionamiento de la aplicación, evitando que todos los nodos y contenedores pudieran comunicarse libremente.</p></article>
+</div>
+<div class="mc-instructions"><strong>Persistencia:</strong> se configuró un servicio de systemd relacionado con las reglas de DOCKER-USER, para conservar las restricciones establecidas cuando se reinicia el sistema o los servicios correspondientes.</div>
+
+<div class="box flow"><div class="btns" role="group" aria-label="Escenarios de tráfico">
+<button type="button" data-e="0">Nodo VPN a un servicio permitido</button>
+<button type="button" data-e="1">Internet a la base de datos</button>
+<button type="button" data-e="2">Conexión no necesaria</button></div>
+<div class="chain"><div class="node">Origen</div><span class="arr">→</span><div class="node">Punto de acceso publicado</div><span class="arr">→</span><div class="node">Reglas de reenvío</div><span class="arr">→</span><div class="node">Contenedor</div></div>
+<p class="res" id="res" aria-live="polite">Elige un escenario para seguir el recorrido del tráfico.</p>
+<p class="nota">Esquema ilustrativo y simplificado; no ejecuta ni muestra las reglas reales del servidor.</p></div></section>
+
+<section class="mc-final"><h2>El verdadero tesoro: llegar sin exponer los servicios.</h2><p>El obstáculo de la red universitaria se resolvió manteniendo WireGuard y cambiando su puerto a UDP 443.</p></section>
+<p style="margin-top:25px"><a class="more" href="fase2.html">« Fase 2</a> &nbsp; <a class="more" href="infraestructura.html">Infraestructura y seguridad</a></p></div></main>
+<script src="js/config.js"></script><script src="js/shared.js"></script>
+<script>
+const I=[
+["Loguetown","WireGuard en UDP 51820","Zarpamos: se instaló WireGuard, se generaron las llaves, se configuró el hub y se sumaron los peers. En redes domésticas el túnel respondió al ping, pero en la red de la universidad no hubo comunicación.",90,400],
+["Alabasta","La alternativa: Tailscale","Se retomó Tailscale, porque ya se había comprobado que conectaba en la universidad. Después se vio que el problema eran las restricciones de la red a las conexiones VPN, y se descartó para conservar WireGuard independiente.",220,280],
+["Skypiea","Puertos UDP alternativos","Se abrieron reglas de prueba en el NSG para UDP 53, 123 y 443. Desde la universidad, UDP 443 resultó viable.",270,110],
+["Water 7","Migración a UDP 443","Respaldo, nueva regla en NSG y UFW, cambio del puerto de escucha y de todos los peers. Los handshakes confirmaron la conexión. No choca con la API, que usa TCP 443.",420,220],
+["Sabaody","Puertos por túnel + NAT","Las bases de datos se limitaron a las direcciones del túnel, sin exponerlas a internet. Docker administra las reglas NAT hacia los contenedores.",530,390,"#paso10"],
+["Enies Lobby","ACL (reglas FORWARD)","Reglas en DOCKER-USER y ufw-user-forward para limitar las conexiones a las necesarias. Un servicio de systemd conserva las de DOCKER-USER tras reiniciar.",640,270,"#paso11"],
+["Laugh Tale","El tesoro: conectividad segura","Peers conectados por un canal cifrado, Dulce incorporada para implementar la API y un script que vigila los handshakes y avisa si falla la conexión.",705,110]];
+
+/* detalle propio de cada isla */
+const palmera=(x)=>'<g transform="translate('+x+' -6)"><path d="M0 0q6-18 0-34" stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0-34q-18-10-26 6q14-8 26-6M0-34q18-12 28 4q-16-7-28-4M0-34q-6-20-22-16q16 2 22 16M0-34q8-20 24-14q-17 0-24 14" fill="#2f8f55" stroke="#1f6b3d"/></g>';
+const DETALLE=[
+ palmera(14)+'<path d="M-30-4v-18l12-10 12 10v18z" fill="#fff1d6" stroke="#7a5426"/><path d="M-33-21l15-13 15 13" fill="none" stroke="#c4473a" stroke-width="4"/>',
+ '<path d="M-34-4l22-34 22 34z" fill="#e8b45a" stroke="#8a6224"/><path d="M-12-38l22 34h-14z" fill="#c9903c"/>'+palmera(22),
+ '<g fill="#fff" stroke="#bcd9ee"><circle cx="-20" cy="-12" r="13"/><circle cx="2" cy="-20" r="18"/><circle cx="23" cy="-11" r="12"/></g><path d="M-6-34v-20h5v-6h6v6h5v20z" fill="#ffe08a" stroke="#8a6224"/>',
+ '<path d="M-30-4v-22h14v-14h12v-14l6-8 6 8v22h12v-8h12v36z" fill="#f3d3c0" stroke="#7a3f35" stroke-width="1.5"/><path d="M-20-4v-8a5 5 0 0 1 10 0v8M6-4v-8a5 5 0 0 1 10 0v8" fill="#2fa3c4"/>',
+ palmera(0)+'<g fill="#d8fbff" fill-opacity=".45" stroke="#fff" stroke-width="1.5"><circle class="brillo" cx="-26" cy="-24" r="10"/><circle cx="26" cy="-38" r="7"/><circle class="brillo" cx="30" cy="-14" r="5"/><circle cx="-18" cy="-46" r="5"/></g>',
+ '<path d="M-30-4v-38h16v38M14-4v-38h16v38" fill="#d9dce8" stroke="#4b4f6b" stroke-width="1.5"/><path d="M-14-4v-26q14-14 28 0v26z" fill="#6b6f8f" stroke="#4b4f6b"/><path d="M-34-42l12-14 12 14M10-42l12-14 12 14" fill="#8e5ac8" stroke="#4b4f6b"/>',
+ palmera(-24)+'<path d="M-6-6v-18h34v18z" fill="#b8722f" stroke="#5a3510" stroke-width="2"/><path d="M-6-24q0-14 17-14t17 14z" fill="#d68f3c" stroke="#5a3510" stroke-width="2"/><path d="M-6-24h34" stroke="#ffd166" stroke-width="4"/><rect x="7" y="-27" width="8" height="10" rx="2" fill="#ffd166" stroke="#5a3510"/>'
+];
+
+document.getElementById('islas').innerHTML=I.map((d,k)=>'<g class="isla" tabindex="0" role="button" aria-label="'+d[0]+': '+d[1]+'" transform="translate('+d[3]+' '+d[4]+')"><ellipse rx="76" ry="38" fill="url(#laguna)"/><ellipse class="espuma" rx="55" ry="21"/><ellipse class="aro" rx="64" ry="29"/><g class="cuerpo"><path d="M-50 0q4-17 30-17q18-8 36 0q30 0 34 17q-12 17-50 17t-50-17z" fill="#f6d891" stroke="#a9783a" stroke-width="2"/><path d="M-36-3q8-13 25-10q14-8 30 0q16 0 18 10q-36 10-73 0z" fill="#69bd6a"/>'+DETALLE[k]+'</g><rect class="placa" x="-58" y="24" width="116" height="22" rx="11"/><text y="40">'+(k+1)+'. '+d[0]+'</text></g>').join('');
+
+const islas=[...document.querySelectorAll('.isla')],ruta=document.getElementById('ruta'),hecho=document.getElementById('hecho'),boat=document.getElementById('boat'),giro=document.getElementById('giroBarco'),panel=document.getElementById('panel');
+const total=ruta.getTotalLength(),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* distancia sobre la ruta más cercana a cada isla */
+const D=I.map(d=>{let mejor=0,min=1e9;for(let s=0;s<=total;s+=2){const p=ruta.getPointAtLength(s),h=Math.hypot(p.x-d[3],p.y-d[4]);if(h<min){min=h;mejor=s;}}return mejor;});
+let actual=0,pos=0,anim,turno;
+function poner(d){
+  const p=ruta.getPointAtLength(d);
+  boat.setAttribute('transform','translate('+(p.x-40)+' '+(p.y+6)+')');
+  hecho.style.strokeDasharray=d+' '+(total+10);
+  hecho.style.opacity=d>1?1:0;
+}
+function ir(i){
+  actual=(i+I.length)%I.length;
+  islas.forEach((g,k)=>{g.classList.toggle('on',k===actual);g.classList.toggle('visto',k<actual);});
+  const d=I[actual];
+  panel.innerHTML='<h3>'+(actual+1)+'. '+d[0]+'</h3><p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>'+(d[5]?'<p><a href="'+d[5]+'">Ver el paso completo</a></p>':'');
+  const ini=pos,fin=D[actual],t0=performance.now(),dur=quieto?1:1300;
+  giro.setAttribute('transform',fin<ini?'scale(-1 1)':'');
+  cancelAnimationFrame(anim);
+  const paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur)),s=k*k*(3-2*k);pos=ini+(fin-ini)*s;poner(pos);if(k<1)anim=requestAnimationFrame(paso);else giro.setAttribute('transform','');};
+  anim=requestAnimationFrame(paso);
+}
+const auto=document.getElementById('auto');
+const detener=()=>{clearInterval(turno);auto.classList.remove('on');};
+const manual=i=>{detener();ir(i);};
+islas.forEach((g,k)=>{g.addEventListener('click',()=>manual(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();manual(k);}});});
+document.getElementById('prev').onclick=()=>manual(actual-1);
+document.getElementById('next').onclick=()=>manual(actual+1);
+auto.onclick=()=>{manual(0);auto.classList.add('on');turno=setInterval(()=>{ir(actual+1);if(actual===I.length-1)detener();},4500);};
+poner(0);ir(0);
+
+/* escenarios de tráfico: [nodos recorridos, nodo que bloquea o -1, explicación] */
+const E=[
+[4,-1,"Permitido: el tráfico llega al puerto publicado, Docker lo dirige con NAT y las reglas de reenvío permiten la conexión necesaria."],
+[1,1,"Sin acceso: la base de datos no se publica en la interfaz pública, solo en las direcciones del túnel."],
+[2,2,"Restringido: la conexión no es necesaria para la aplicación y las reglas de reenvío la limitan."]];
+const nodos=[...document.querySelectorAll('.node')],res=document.getElementById('res'),esc=[...document.querySelectorAll('[data-e]')];
+let relojes=[];
+esc.forEach(b=>b.onclick=()=>{
+  relojes.forEach(clearTimeout);relojes=[];
+  esc.forEach(x=>x.classList.toggle('on',x===b));
+  nodos.forEach(n=>n.classList.remove('hit','stop'));
+  const [llega,bloqueo,texto]=E[b.dataset.e],fin=bloqueo<0?llega-1:bloqueo;
+  res.textContent='Siguiendo el tráfico...';
+  for(let k=0;k<=fin;k++)relojes.push(setTimeout(()=>{nodos[k].classList.add(k===bloqueo?'stop':'hit');if(k===fin)res.textContent=texto;},quieto?0:k*450));
+});
+</script></body></html>

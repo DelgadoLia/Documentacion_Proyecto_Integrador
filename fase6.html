@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 6 · Auditoría final · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<style>
+html{min-height:100%;overflow-y:auto!important;scroll-behavior:smooth}
+body.inner{min-height:100vh;height:auto!important;overflow-x:hidden;overflow-y:auto!important}
+body.inner main{min-height:100vh;height:auto!important;overflow:visible!important}
+.mc-container{max-width:1200px;margin:auto;padding:20px 30px 65px}
+.mc-poster{min-height:380px;padding:28px 35px;margin-bottom:55px;border-radius:5px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(145deg,#493c9d,#963b9c 38%,#e743a0 72%,#ffb28b)}
+.mc-poster::after{content:"✳";position:absolute;right:20px;top:5px;font-size:260px;line-height:1;color:rgba(255,255,255,.13);transform:rotate(-15deg);pointer-events:none}
+.mc-poster-top,.mc-poster-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;font:700 10px Quicksand,sans-serif;letter-spacing:1.5px}
+.mc-poster-title{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,115px);font-weight:700;line-height:.85;letter-spacing:-3px}
+.mc-poster-title span{display:block}
+.mc-poster-title span:last-child{color:#ffd5a0;font-style:italic}
+.mc-poster-bottom a{color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px}
+.mc-section{margin:55px 0 25px}
+.mc-heading{margin-bottom:22px}
+.mc-heading small{display:block;color:#b15b91;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px}
+.mc-heading h2{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;margin:0 0 12px}
+.mc-heading p{max-width:800px;font-size:13px;line-height:1.9;opacity:.85}
+.mc-intro{padding:28px;border-radius:18px;background:linear-gradient(120deg,#f5e4f1,#eee3fa);color:#17122b;margin-bottom:20px}
+.mc-intro h3,.mc-axis h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 10px}
+.mc-intro p{font-size:13px;line-height:1.95;margin:0}
+.mc-instructions{padding:22px 25px;margin:18px 0;border-left:5px solid #e743a0;background:#fff0f7;color:#17122b;border-radius:0 14px 14px 0;font-size:12px;line-height:1.9}
+.mc-axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.mc-axis{padding:18px;background:#e7dafa;color:#17122b;border-radius:14px}
+.mc-axis:nth-child(2){background:#f8e1b9}
+.mc-axis:nth-child(3){background:#cceee7}
+.mc-axis p{font-size:12px;line-height:1.8;margin:0}
+.mc-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;background:#fff8fc;color:#17122b}
+.mc-table th,.mc-table td{border:1px solid #e8b6d1;padding:10px 12px;text-align:left;vertical-align:top}
+.mc-table th{background:#f7d5e9}
+.mc-scroll{overflow-x:auto}
+.castle{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:#fff8fc;color:#17122b;border:1.5px solid #dcb4d2;border-radius:15px;box-shadow:5px 5px 0 #e9b4d5;font-family:Quicksand,sans-serif}
+.stage{position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#c9d8ff,#f3c8ff 60%,#ffd1e8)}
+.stage svg{display:block;width:100%;height:auto}
+.layer{cursor:pointer;outline:none;transition:opacity .25s,filter .25s}
+.stage.focus .layer{opacity:.38}
+.stage.focus .layer.on{opacity:1;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #e743a0)}
+.tip{position:absolute;z-index:3;width:250px;padding:12px 14px;border:1.5px solid #17122b;border-radius:12px;background:#fff;font-size:11px;line-height:1.6;pointer-events:none;display:none}
+.tip b{display:block;font:700 13px Comfortaa,sans-serif;margin-bottom:5px}
+.tip ul,.panel ul{margin:0;padding-left:17px}
+.panel{padding:18px;font-size:12px;line-height:1.7}
+.panel h3{font:700 17px Comfortaa,sans-serif;margin:0 0 10px}
+.panel li{margin-bottom:6px}
+.done{display:inline-block;background:#c8f560;border-radius:99px;padding:0 7px;font-size:10px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.btns button{font:700 12px Quicksand,sans-serif;background:#f8d9eb;color:#17122b;border:1px solid #d79abf;border-radius:20px;padding:8px 14px;cursor:pointer}
+.btns button.on{background:#e743a0;color:#fff;border-color:#17122b}
+.btns button:focus-visible,.layer:focus-visible{outline:3px solid #e743a0}
+.mc-final{padding:32px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#f4d9e9,#e8def7);color:#17122b;margin-top:40px}
+.mc-final h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0 0 10px}
+.mc-final p{max-width:700px;margin:auto;font-size:12px;line-height:1.9}
+@media(max-width:980px){.castle{grid-template-columns:1fr}}
+@media(max-width:700px){.mc-axes{grid-template-columns:1fr}.tip{display:none!important}}
+@media(max-width:550px){.mc-container{padding:12px 15px 45px}.mc-poster{min-height:320px;padding:22px}.mc-poster-title{font-size:54px}.mc-poster-top,.mc-poster-bottom{font-size:8px}}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.visible{opacity:1;transform:none}
+.mc-poster::after{animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(345deg)}}
+.mc-poster-title span{animation:up .8s both}
+.mc-poster-title span:nth-child(2){animation-delay:.15s}
+.mc-poster-title span:nth-child(3){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(35px)}}
+.mc-axis{transition:transform .25s,box-shadow .25s}
+.mc-axis:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:5px 6px 0 #e9b4d5}
+.mc-table tr:hover td{background:#ffeaf5}
+.js .castle .layer{translate:0 -40px;scale:1;visibility:hidden}
+.js .castle.built .layer{translate:0 0;visibility:visible;animation:drop .7s backwards}
+.layer[data-i="0"]{animation-delay:0s!important}.layer[data-i="1"]{animation-delay:.25s!important}.layer[data-i="2"]{animation-delay:.5s!important}.layer[data-i="3"]{animation-delay:.75s!important}.layer[data-i="4"]{animation-delay:1s!important}
+@keyframes drop{from{opacity:0;translate:0 -60px}}
+.flag{animation:wave 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes wave{to{transform:skewY(9deg) scaleX(.85)}}
+.water{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:22 30;animation:flow 3s linear infinite;pointer-events:none}
+@keyframes flow{to{stroke-dashoffset:-104}}
+.panel ul li{animation:in .4s both}
+.panel li:nth-child(2){animation-delay:.07s}.panel li:nth-child(3){animation-delay:.14s}.panel li:nth-child(4){animation-delay:.21s}.panel li:nth-child(n+5){animation-delay:.28s}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+#attack{background:#17122b;color:#fff}
+#msg{font:700 13px Quicksand,sans-serif;min-height:20px}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+
+.flow{display:grid;grid-template-columns:1fr;gap:14px;padding:20px}
+.chain{display:flex;align-items:center;gap:6px}
+.node{flex:1;text-align:center;padding:14px 6px;border:1.5px solid #17122b;border-radius:12px;background:#fff;font:700 12px Quicksand,sans-serif}
+.node.fw{background:#ffd1e8}
+.node.hit{background:#c8f560}.node.stop{background:#ff8f8f}
+.arr{font-weight:700}
+#res{font:700 13px Quicksand,sans-serif;min-height:44px;line-height:1.6;margin:0}
+pre{background:#17122b;color:#c8f560;padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:12px;line-height:1.8}
+@media(max-width:600px){.chain{flex-direction:column}.node{width:100%;box-sizing:border-box}.arr{transform:rotate(90deg)}}
+
+.gauge{display:block;width:100%;max-width:420px;margin:auto;font-family:Comfortaa,sans-serif}
+#arc{transition:stroke-dasharray 1.2s}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.door{padding:26px 6px;text-align:center;border:3px solid #17122b;border-radius:60px 60px 8px 8px;font:700 13px Quicksand,sans-serif;color:#17122b;transition:background .4s,transform .4s}
+.door b{display:block;font-size:26px}
+.door.open{background:#ffc247;transform:translateY(-8px)}
+.door.closed{background:#cceee7}
+.door.unk{background:#ff8f8f;transform:translateY(-8px)}
+@media(max-width:600px){.doors{grid-template-columns:1fr 1fr}}
+</style></head><body class="inner"><aside id="side"></aside><main>
+<header class="hdr"><div class="crumb">Clue-me-in / Seguridad en Sistemas de Cómputo I</div><h1>Auditoría final</h1><p>Fase 6: probar, comparar y documentar.</p></header>
+<div class="mc-container">
+<section class="mc-poster"><div class="mc-poster-top"><span>CLUE-ME-IN</span><span>FASE 6 · EVALUACIÓN</span></div>
+<div class="mc-poster-title"><span>EL</span><span>CHEQUEO</span><span>FINAL.</span></div>
+<div class="mc-poster-bottom"><span>NGINX · ZAP · NMAP · LYNIS · AIDE</span><a href="#nota">REVISAR ↓</a></div></section>
+<div id="nota"></div><section class="mc-section"><div class="mc-heading"><small>01 / LA CALIFICACIÓN</small><h2>Índice de Lynis: 81</h2></div><div class="box" style="padding:20px"><svg class="gauge" viewBox="0 0 200 120" role="img" aria-label="Índice de Lynis"><path d="M20 105A80 80 0 0 1 180 105" fill="none" stroke="#f2dce9" stroke-width="18" pathLength="100"/><path id="arc" d="M20 105A80 80 0 0 1 180 105" fill="none" stroke="#e743a0" stroke-width="18" pathLength="100" stroke-dasharray="81 100"/><text id="num" x="100" y="102" text-anchor="middle" font-size="34" font-weight="700" fill="#17122b">81</text></svg><div class="btns" id="lyn" style="justify-content:center"></div></div><div class="mc-instructions">El índice subió un punto respecto a la medición anterior, aun con servicios nuevos. Es una referencia de las comprobaciones de Lynis: <strong>no es un porcentaje de seguridad</strong> ni garantiza que no haya vulnerabilidades.</div></section><section class="mc-section"><div class="mc-heading"><small>02 / LAS PUERTAS</small><h2>Escaneo de Nmap: antes y después</h2></div><div class="btns" id="scan"></div><div class="doors" id="doors" aria-live="polite"></div><div class="mc-instructions">En el escaneo final, Nmap identificó Nginx en 80 y 443. El puerto 21 apareció como <strong>ftp?</strong>: no se pudo confirmar qué responde y queda como seguimiento.</div></section><section class="mc-section"><div class="mc-heading"><small>03 / ACCIONES</small><h2>Lo que se aplicó</h2></div><div class="mc-axes"><article class="mc-axis"><h3>Documentación cerrada</h3><p>/docs, /redoc y /openapi.json responden 404 desde Nginx; /estado sigue respondiendo 200.</p></article><article class="mc-axis"><h3>Dominios desconocidos</h3><p>Por IP o dominio no autorizado se rechaza la negociación TLS y no se entrega el certificado.</p></article><article class="mc-axis"><h3>Nginx endurecido</h3><p>Solo TLS 1.2 y 1.3 (cifrados con calificación A), tiempos, límites y cabeceras de seguridad.</p></article><article class="mc-axis"><h3>Parches</h3><p>Actualización de paquetes con APT y verificación posterior.</p></article><article class="mc-axis"><h3>Sin Tailscale</h3><p>Se detuvo, deshabilitó y desinstaló: ya no forma parte de la arquitectura.</p></article><article class="mc-axis"><h3>OWASP ZAP</h3><p>Las alertas de inyección SQL se revisaron en el código: falsos positivos por consultas parametrizadas, listas permitidas y validaciones. Las demás quedan como mejoras.</p></article><article class="mc-axis"><h3>rkhunter</h3><p>Los elementos señalados se revisaron uno a uno y resultaron legítimos.</p></article><article class="mc-axis"><h3>AIDE</h3><p>Nueva línea base tras los cambios; debe protegerse y, de ser posible, guardarse fuera de la VM.</p></article></div></section><section class="mc-section"><div class="mc-heading"><small>04 / RECOMENDACIONES</small><h2>¿Qué decidimos con cada una?</h2></div><div class="btns" id="filtros"></div><div class="mc-scroll"><table class="mc-table"><thead><tr><th>ID</th><th>Recomendación</th><th>Decisión</th><th>Justificación</th></tr></thead><tbody id="recs"></tbody></table></div></section><section class="mc-final"><h2>La seguridad no termina con la auditoría.</h2><p>Queda identificar el servicio del puerto 21, evaluar las recomendaciones pendientes y mejorar el monitoreo con registros externos.</p></section>
+<p style="margin-top:25px"><a class="more" href="fase4.html">« Fase 4</a> &nbsp; <a class="more" href="infraestructura.html">Infraestructura y seguridad</a></p></div></main>
+<script src="js/config.js"></script><script src="js/shared.js"></script>
+<script>
+const R=[["LYNIS", "Versión con más de cuatro meses", "Descartada", "Se conservó para comparar con la misma medida; actualizar después."], ["DEB-0810", "Instalar apt-listbugs", "Descartada", "Orientada a Debian; el sistema es Ubuntu."], ["BOOT-5122", "Contraseña en GRUB", "Descartada", "VM en la nube, sin acceso físico directo."], ["BOOT-5264", "Endurecer servicios systemd", "A futuro o seguimiento", "Evaluar servicio por servicio."], ["AUTH-9230", "Rondas de hash de contraseñas", "A futuro o seguimiento", "Evaluar según las cuentas locales."], ["AUTH-9262", "Módulo PAM de fortaleza", "Descartada", "El acceso administrativo es con llaves."], ["AUTH-9282", "Expiración de cuentas", "Descartada", "No aplica a las cuentas con llave."], ["AUTH-9284", "Cuentas bloqueadas", "Revisada o atendida", "Revisadas; se conservan las del sistema."], ["AUTH-9286", "Edad de contraseñas", "Descartada", "Aplicará si hay cuentas con contraseña."], ["FILE-6310", "Particiones separadas", "Descartada", "Requiere recrear la VM; mejora futura."], ["NAME-4028", "Dominio DNS del sistema", "Revisada o atendida", "Se conservó la convención de Ubuntu."], ["PKGS-7388", "Sin repositorios de seguridad", "Falso positivo", "Ubuntu usa el formato deb822 (ubuntu.sources)."], ["NETW-3015", "Interfaces en modo promiscuo", "Revisada o atendida", "Esperado: Suricata vigila eth0 y wg0."], ["NETW-3200", "Protocolos DCCP, SCTP, RDS, TIPC", "Revisada o atendida", "Carga de módulos restringida."], ["FIRE-4513", "Reglas iptables sin uso", "A futuro o seguimiento", "Mantenimiento periódico."], ["SSH-7408", "Endurecer SSH y puerto", "Descartada", "No se cambió el puerto: filtrado desde internet; se administra por VPN."], ["LOGG-2154", "Registros a servidor externo", "A futuro o seguimiento", "Requiere infraestructura adicional."], ["LOGG-2190", "Archivos eliminados en uso", "Revisada o atendida", "Revisados; sin problema pendiente."], ["BANN-7126", "Aviso en /etc/issue", "Revisada o atendida", "Presente y verificado."], ["BANN-7130", "Aviso en /etc/issue.net", "Revisada o atendida", "Presente y verificado."], ["FINT-4402", "SHA-256/512 en AIDE", "Falso positivo", "Ya se usan; Lynis no lo reconoció."], ["TOOL-5002", "Herramientas de automatización", "Revisada o atendida", "Revisado; no es vulnerabilidad."], ["FILE-7524", "Permisos de archivos", "Revisada o atendida", "Verificados en archivos sensibles."], ["KRNL-6000", "Parámetros sysctl distintos", "Revisada o atendida", "Se conservaron los compatibles."], ["HRDN-7222", "Restringir compiladores", "A futuro o seguimiento", "Evaluar sin afectar la construcción con Docker."]];
+const $=id=>document.getElementById(id);
+function grupo(caja,nombres,fn,ini){
+  nombres.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;caja.appendChild(b);
+    b.onclick=()=>{[...caja.children].forEach(x=>x.classList.toggle('on',x===b));fn(i,n);};});
+  caja.children[ini].click();
+}
+const L=[60,80,81];
+grupo($('lyn'),['Inicial','Anterior','Final'],i=>{$('arc').style.strokeDasharray=L[i]+' 100';$('num').textContent=L[i];},2);
+const P=[21,22,80,443];
+grupo($('scan'),['Escaneo inicial','Escaneo final'],i=>{
+  const E=i?['unk','closed','open','open']:['closed','open','closed','closed'];
+  const T={open:'Abierto',closed:'Filtrado',unk:'Abierto: ftp?'};
+  $('doors').innerHTML=P.map((p,k)=>'<div class="door '+E[k]+'"><b>'+p+'</b>'+T[E[k]]+'</div>').join('');
+},0);
+const cats=['Todas',...new Set(R.map(r=>r[2]))];
+grupo($('filtros'),cats,(i,n)=>{$('recs').innerHTML=R.filter(r=>!i||r[2]===n).map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('');},0);
+</script></body></html>
