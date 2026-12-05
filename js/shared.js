@@ -12,10 +12,28 @@ const materias = [
     ['EQUIPO', 'equipo.html'],
     ['PRIMERA ENTREGA', S.docs.entrega1, 1],
     ['BITÁCORA DE IA', S.docs.bitacora, 1],
-    ['CARTA DE ACUERDO', S.docs.carta, 1]
+    ['CARTA DE ACUERDO', S.docs.carta, 1],
+    ['ESTIMACIÓN DE COSTOS', 'presupuesto.html']
   ]},
   { id: 'python', label: 'PYTHON', items: [
-]},
+    ['ORGANIZACIÓN Y PLANEACIÓN', 'python-organizacion.html'],
+    ['ENTORNO DE DESARROLLO', 'python-entorno.html'],
+    ['ESTRUCTURA DEL PROYECTO', 'python-estructura.html'],
+    ['DATOS SINTÉTICOS', 'python-datos-sinteticos.html'],
+    ['LIMPIEZA DE DATOS', 'python-limpieza.html'],
+    ['POO', 'python-poo.html'],
+    ['PRINCIPIOS SOLID', 'python-solid.html'],
+    ['CATÁLOGOS', 'python-catalogos.html'],
+    ['ANÁLISIS DE DATOS', 'python-analisis.html'],
+    ['LÓGICA DE LAS GRÁFICAS', 'python-graficas.html'],
+    ['ALGORITMO DE OUTFITS', 'python-algoritmo.html'],
+    ['BASES DE DATOS EN PYTHON', 'python-bases-datos.html'],
+    ['API REST', 'python-api.html'],
+    ['CORS', 'python-cors.html'],
+    ['DESPLIEGUE EN AZURE', 'python-azure.html'],
+    ['DOCKER Y AUTOMATIZACIÓN', 'python-docker.html'],
+    ['INTEGRACIÓN Y PRUEBAS', 'python-integracion.html']
+  ]},
   { id: 'seguridad', label: 'SEGURIDAD', items: [
     ['Cubo de McCumber', 'seguridad.html'],
     ['RIESGOS CIA', S.docs.riesgos, 1]
