@@ -1,0 +1,476 @@
+/* DOCUMENTACIÓN CLUE-ME-IN */
+
+.python-doc {
+    --rosa: #a64c83;
+    --morado: #78558e;
+    --texto: #342b36;
+    --borde: #ead6e4;
+
+    max-width: 1150px;
+    margin: 25px auto 60px;
+    padding: clamp(15px, 3vw, 35px);
+    color: var(--texto);
+    font-family: Quicksand, sans-serif;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    background: transparent;
+}
+
+/* Encabezado principal */
+
+body:has(.python-doc) .hdr {
+    margin: 25px 4%;
+    padding: 40px;
+    border-radius: 28px;
+    background: linear-gradient(120deg, #f9d9e9, #e9dafa, #f8e8d5);
+    color: #342b36;
+    box-shadow: 0 12px 30px #0002;
+}
+
+body:has(.python-doc) .hdr h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 65px);
+    color: #89436f;
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+body:has(.python-doc) .hdr p,
+body:has(.python-doc) .hdr .crumb {
+    color: #78556d;
+}
+
+/* Tarjetas de introducción */
+
+.doc-intro {
+    padding: 30px;
+    background: #fffafc;
+    border-radius: 22px;
+    border-left: 5px solid #d88bb9;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 24px #0002;
+}
+
+/* Secciones */
+
+.doc-section {
+    background: #fffafc;
+    padding: clamp(20px, 4vw, 35px);
+    border-radius: 22px;
+    border: 1px solid #ead6e4;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px #0002;
+}
+
+.python-doc h1,
+.python-doc h2,
+.python-doc h3 {
+    font-family: Comfortaa, sans-serif;
+    color: #89436f;
+    line-height: 1.5;
+    scroll-margin-top: 25px;
+}
+
+.python-doc h1 {
+    font-size: 1.6rem;
+}
+
+.python-doc h2 {
+    font-size: 1.3rem;
+}
+
+.python-doc h3 {
+    font-size: 1.1rem;
+}
+
+.doc-section > h1,
+.doc-section > h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f1deeb;
+}
+
+.python-doc p {
+    margin: 12px 0;
+}
+
+.python-doc strong {
+    color: #86456f;
+}
+
+/* Número de sección */
+
+.doc-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    margin-right: 12px;
+    background: linear-gradient(135deg, #f5c7e2, #ded0f2);
+    color: #794568;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+/* Índice interactivo */
+
+.doc-index {
+    background: #fffafc;
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px #0002;
+}
+
+.doc-index h2 {
+    margin-top: 0;
+}
+
+.doc-index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+}
+
+.doc-index a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #f8edf5;
+    border: 1px solid #ecd8e7;
+    border-radius: 12px;
+    color: #794568;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .2s, background .2s;
+}
+
+.doc-index a:hover {
+    background: #f0d8ea;
+    transform: translateY(-3px);
+}
+
+.doc-index a span {
+    color: #a64c83;
+    font-size: 12px;
+}
+
+/* Tablas */
+
+.python-doc table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: .9rem;
+    margin: 20px 0;
+}
+
+.doc-table {
+    overflow-x: auto;
+    border-radius: 14px;
+}
+
+.python-doc th,
+.python-doc td {
+    border-bottom: 1px solid #ead6e4;
+    padding: 14px;
+    vertical-align: top;
+}
+
+.python-doc th {
+    background: #80516f;
+    color: white;
+    text-align: left;
+}
+
+.python-doc tbody tr:nth-child(even) {
+    background: #f8edf5;
+}
+
+.python-doc tbody tr:hover {
+    background: #f2deed;
+}
+
+/* Terminal y código */
+
+.doc-terminal {
+    background: #25212e;
+    color: #f9e7f4;
+    border-radius: 15px;
+    margin: 22px 0;
+    overflow: hidden;
+}
+
+.doc-terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 16px;
+    background: #393044;
+    font-size: 12px;
+}
+
+.doc-terminal-bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e69bbd;
+}
+
+.doc-terminal-bar i:nth-child(2) {
+    background: #e7cb93;
+}
+
+.doc-terminal-bar i:nth-child(3) {
+    background: #a9c9b5;
+}
+
+.doc-terminal-bar span {
+    margin-left: 8px;
+}
+
+.python-doc pre {
+    background: #25212e;
+    color: #f9e7f4;
+    padding: 20px;
+    margin: 0;
+    overflow: auto;
+    white-space: pre-wrap;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+/* Evidencias */
+
+.python-doc img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid #ead6e4;
+}
+
+.evidence-note {
+    display: block;
+    background: #f5eaf3;
+    border: 1px dashed #ca9fbe;
+    border-radius: 12px;
+    padding: 18px;
+    color: #78556d;
+    font-size: 13px;
+}
+
+/* Listas */
+
+.python-doc li {
+    padding: 5px 0;
+}
+
+.python-doc li::marker {
+    color: #a64c83;
+    font-weight: bold;
+}
+
+/* Navegación */
+
+.python-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.python-nav a {
+    background: #f2d9e9;
+    color: #754463;
+    padding: 12px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.python-doc a {
+    color: #89436f;
+}
+
+@media (max-width: 700px) {
+    .python-doc {
+        padding: 12px;
+    }
+
+    body:has(.python-doc) .hdr {
+        padding: 25px;
+    }
+
+    .doc-section,
+    .doc-index {
+        padding: 20px;
+    }
+}
+
+
+/* =========================================
+   CORRECCIONES VISUALES
+   ========================================= */
+
+/* Garantizar un fondo legible en todas las páginas */
+.python-doc {
+    background: #fffafc;
+    border-radius: 24px;
+    color: #342b36;
+    box-shadow: 0 10px 30px #0002;
+}
+
+/* Mantener las tarjetas diferenciadas */
+.python-doc .doc-section,
+.python-doc .doc-intro,
+.python-doc .doc-index {
+    background: #ffffff;
+    border: 1px solid #ead6e4;
+    box-shadow: 0 4px 15px #89436f0a;
+}
+
+/* Eliminar la sombra excesiva del título */
+body:has(.python-doc) .hdr h1 {
+    text-shadow: none !important;
+    color: #89436f;
+    font-style: normal;
+}
+
+/* Mejorar el subtítulo */
+body:has(.python-doc) .hdr p {
+    background: transparent !important;
+    color: #78556d !important;
+    padding: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* Evitar que los números del índice se dividan */
+.doc-index a span {
+    flex-shrink: 0;
+    min-width: 25px;
+    white-space: nowrap;
+}
+
+/* Reducir el espacio entre elementos de listas */
+.python-doc ul,
+.python-doc ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.python-doc li {
+    padding: 3px 0;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.python-doc li p {
+    margin: 4px 0;
+}
+
+/* Garantizar la legibilidad de las tablas */
+.python-doc table {
+    background: #ffffff;
+}
+
+.python-doc tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+.python-doc tbody tr:nth-child(even) {
+    background: #f8edf5;
+}
+
+.python-doc td {
+    color: #342b36;
+}
+
+/* Mejorar la lectura del contenido */
+.python-doc p {
+    line-height: 1.8;
+    color: #403540;
+}
+
+.python-doc h1,
+.python-doc h2,
+.python-doc h3 {
+    text-shadow: none;
+}
+
+.python-doc .doc-terminal pre {
+    color: #f9e7f4;
+}
+
+/* CAPTURAS Y EVIDENCIAS */
+
+.doc-evidence {
+    margin: 25px 0;
+    padding: 18px;
+    background: #f8edf5;
+    border: 1px solid #ead6e4;
+    border-radius: 18px;
+}
+
+.doc-evidence img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px #0002;
+    cursor: zoom-in;
+    transition: transform .2s;
+}
+
+.doc-evidence img:hover {
+    transform: scale(1.01);
+}
+
+.doc-evidence figcaption {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #89436f;
+}
+
+.doc-evidence a {
+    display: block;
+    text-decoration: none;
+}
+
+.doc-evidence-label {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 15px;
+    background: #ead0e5;
+    color: #794568;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Resúmenes visuales */
+.doc-summary { background:#fff; border:1px solid #ead6e4; border-radius:22px; padding:clamp(18px,3vw,30px); margin-bottom:25px; }
+.doc-summary h2 { margin-top:0; }
+.doc-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:14px; }
+.doc-metrics > div { background:#f8edf5; border:1px solid #ead6e4; border-radius:15px; padding:18px; }
+.doc-metrics strong { display:block; font-size:clamp(20px,3vw,29px); color:#89436f; line-height:1.3; }
+.doc-metrics span { display:block; color:#68475d; font-size:14px; margin-top:6px; }
+.doc-chart-row { margin:12px 0; }
+.doc-chart-row > div:first-child { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:13px; }
+.doc-track { height:12px; background:#efdfeb; border-radius:8px; overflow:hidden; }
+.doc-track > div { height:100%; background:#a65f90; border-radius:8px; }
+.doc-flow { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
+.doc-flow > div:not(.doc-flow-branches), .doc-flow-branches > div { background:#f8edf5; border:1px solid #d9b4ce; border-radius:14px; padding:14px; width:min(100%,290px); color:#794568; font-weight:700; box-sizing:border-box; }
+.doc-flow small { display:block; font-weight:400; color:#68475d; }
+.doc-flow > span { color:#89436f; font-size:22px; }
+.doc-flow-branches { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; width:100%; }
+.doc-summary-note { font-size:13px; }
+
