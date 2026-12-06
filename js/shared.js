@@ -11,6 +11,9 @@ const materias = [
     ['CONTEXTO', 'contexto.html'],
     ['EQUIPO', 'equipo.html'],
     ['PRIMERA ENTREGA', S.docs.entrega1, 1],
+    ['SEGUNDA ENTREGA', S.docs.entrega2, 1],
+    ['TERCERA ENTREGA', S.docs.entrega3, 1],
+    ['ENTREGA FINAL', S.docs.entrega4, 1],
     ['BITÁCORA DE IA', S.docs.bitacora, 1],
     ['CARTA DE ACUERDO', S.docs.carta, 1]
   ]},

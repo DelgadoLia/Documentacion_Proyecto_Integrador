@@ -115,9 +115,9 @@ body.inner main{background-color:#d9b9ea;background-attachment:fixed;
 .win.dark{background:var(--win-dark);color:var(--win-dark-txt)}
 
 /* si no quieres añadir clases en el HTML, se alternan solas */
-.desk .win:nth-of-type(3n+1){background:var(--win-pink)}
-.desk .win:nth-of-type(3n+2){background:var(--win-purple)}
-.desk .win:nth-of-type(3n){background:var(--win-dark);color:var(--win-dark-txt)}
+.desk .win:not(.news):nth-of-type(3n+1){background:var(--win-pink)}
+.desk .win:not(.news):nth-of-type(3n+2){background:var(--win-purple)}
+.desk .win:not(.news):nth-of-type(3n){background:var(--win-dark);color:var(--win-dark-txt)}
 
 .win .tb{display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,var(--violet),#6a86e6);
   color:#fff;padding:3px 6px;font-size:12px;cursor:grab;user-select:none;touch-action:none;letter-spacing:.5px}
@@ -132,9 +132,9 @@ body.inner main{background-color:#d9b9ea;background-attachment:fixed;
 .btn:active{transform:translate(2px,2px);box-shadow:none}
 
 /* botones en la tarjeta oscura */
-.desk .win:nth-of-type(3n) .btn,
+.desk .win:not(.news):nth-of-type(3n) .btn,
 .win.dark .btn{background:var(--win-dark);border-color:var(--win-dark-txt);color:var(--win-dark-txt);box-shadow:2px 2px 0 #000}
-.desk .win:nth-of-type(3n) .btn:hover,
+.desk .win:not(.news):nth-of-type(3n) .btn:hover,
 .win.dark .btn:hover{background:var(--win-dark-txt);color:var(--win-dark)}
 
 /* ventana de noticias */

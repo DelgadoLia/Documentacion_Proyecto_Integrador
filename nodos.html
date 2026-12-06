@@ -545,7 +545,7 @@ body.inner main {
 <header class="hdr">
   <div class="crumb">Clue-me-in / Ingeniería de Datos I</div>
   <h1>Nodos y fragmentación</h1>
-  <p>Fragmentación mixta: vertical para proteger a las usuarias, horizontal para que las consultas sean rápidas. Diseño preliminar, sujeto a cambios.</p>
+  <p>Fragmentación mixta: vertical para proteger a las usuarias, horizontal para que las consultas sean rápidas. Cuatro nodos PostgreSQL con replicación lógica, conectados por una red privada WireGuard.</p>
 </header>
 
 <div class="dm-container">
@@ -582,13 +582,19 @@ body.inner main {
     </div>
 
     <div class="dm-intro">
-      <h3>Un nodo central, dos nodos de datos y una réplica remota</h3>
+      <h3>Cuatro nodos: primarios repartidos, réplicas cruzadas y una copia completa</h3>
       <p>
-        Las tablas pequeñas y casi estáticas viven en el Nodo 0. La actividad
-        de las usuarias (outfits, favoritos y búsquedas) se reparte entre los
-        Nodos 1 y 2 según el hash de <strong>id_usuario</strong>, y el Nodo 3
-        guarda réplicas de solo lectura. Todos los servicios se despliegan en
-        contenedores: cada nodo es un contenedor.
+        Cada fragmento tiene un único nodo primario, donde se escribe, y
+        réplicas, donde se lee. La actividad de las usuarias (outfits,
+        favoritos, búsquedas y calendario) se reparte horizontalmente según
+        la paridad de <strong>id_usuario</strong>: U0 (pares) tiene su
+        primario en el Nodo 1 y U1 (impares) en el Nodo 2. El usuario se
+        fragmenta en vertical: A (login) en el Nodo 0 y B (perfil) en el
+        Nodo 1. Las tablas de referencia se copian completas en todos los
+        nodos. El Nodo 3 no es primario de nada y guarda una réplica de todos
+        los fragmentos. Los nodos se comunican por replicación lógica
+        asíncrona a través de una red privada WireGuard; el Nodo 0 aloja
+        además MongoDB, Prometheus y Grafana.
       </p>
     </div>
 
@@ -604,10 +610,11 @@ body.inner main {
     <div class="dm-note">
       <div class="dm-note-icon">⚠</div>
       <div>
-        <h3>Diseño preliminar</h3>
+        <h3>Diseño implementado</h3>
         <p>
-          La distribución de nodos y las shard keys son un diseño preliminar
-          y están sujetas a cambios conforme avance el proyecto.
+          La distribución se implementó y se probó con pérdida de nodo.
+          Se priorizó disponibilidad (AP): la consistencia es eventual entre
+          primario y réplicas y fuerte dentro de cada primario.
         </p>
       </div>
     </div>
@@ -622,8 +629,9 @@ body.inner main {
       <small>02 / ARQUITECTURA</small>
       <h2>Nodos</h2>
       <p>
-        Todo el tráfico entra por una sola API REST y de ahí se dirige al nodo
-        que corresponde.
+        Todo el tráfico entra por API REST. Un router en Python decide
+        a qué nodo va cada operación según el fragmento y la paridad del
+        id_usuario.
       </p>
     </div>
 
@@ -638,9 +646,10 @@ body.inner main {
 
     <p class="dm-hint">
       <strong>Cómo leer el esquema:</strong>
-      las etiquetas LOCAL y REMOTO indican dónde está el nodo. Para respetar
-      el principio de solapamiento, al menos un nodo debe ser de lectura y
-      escritura y, por eso, debe ser local.
+      LOCAL y REMOTO indican dónde está el nodo. La escritura de cada
+      fragmento ocurre solo en su primario; las demás copias son de lectura.
+      Si un primario cae, las lecturas continúan desde las réplicas y las
+      escrituras quedan en una cola hasta que el nodo vuelva.
     </p>
 
   </section>
@@ -651,7 +660,7 @@ body.inner main {
 
     <div class="dm-heading">
       <small>03 / DÓNDE VIVE CADA TABLA</small>
-      <h2>Las 12 entidades y su nodo</h2>
+      <h2>Las 17 tablas y su fragmento</h2>
       <p>
         Resumen de cómo se fragmenta cada tabla del modelo de datos.
       </p>
@@ -660,14 +669,14 @@ body.inner main {
     <div class="dm-tablewrap">
     <table class="dm-table">
       <thead>
-        <tr><th>Tabla</th><th>Grupo</th><th>Nodo</th><th>Fragmentación</th></tr>
+        <tr><th>Fragmento</th><th>Tabla</th><th>Grupo</th><th>Nodo (Primario)</th><th>Fragmentación</th></tr>
       </thead>
       <tbody>
-        <tr><td>Tienda · Categoria · Color · Talla</td><td><span class="dm-chip" style="--c:#6f93e8">Referencia</span></td><td>Nodo 0</td><td>Sin fragmentar (casi no cambian)</td></tr>
-        <tr><td>Usuario</td><td><span class="dm-chip" style="--c:#6f93e8">Referencia</span></td><td>Nodo 0 (credenciales)</td><td>Vertical: lo sensible se separa por seguridad</td></tr>
-        <tr><td>Producto · Producto_Color · Producto_Talla</td><td><span class="dm-chip" style="--c:#f8dcae">Catálogo</span></td><td>Por definir</td><td>Horizontal: <code>{id_categoria, id_producto}</code></td></tr>
-        <tr><td>Outfit · Outfit_Favorito · Busqueda</td><td><span class="dm-chip" style="--c:#f4a3d6">Actividad</span></td><td>Nodos 1 y 2</td><td>Horizontal: hash(<code>id_usuario</code>)</td></tr>
-        <tr><td>Outfit_Producto</td><td><span class="dm-chip" style="--c:#d9a9ef">Lista del outfit</span></td><td>Junto a su outfit</td><td>Horizontal: <code>id_outfit</code></td></tr>
+        <tr><td>R (Referencia)</td><td>Tienda · Categoria · Color · Talla · Guia_Talla</td><td><span class="dm-chip" style="--c:#6f93e8">Referencia</span></td><td>Nodo 0 (réplicas en 1, 2 y 3)</td><td>Copia completa (casi no cambian)</td></tr>
+        <tr><td>A (Vertical)</td><td>Usuario: id, correo, contraseña</td><td><span class="dm-chip" style="--c:#d9a9ef">Usuario</span></td><td>Nodo 0 (réplicas en 1 y 3)</td><td><code>(id_usuario)</code>; el login busca por correo (índice único)</td></tr>
+        <tr><td>B (Vertical)</td><td>Usuario: id, nombre, rol, fecha, foto · Perfil_Corporal</td><td><span class="dm-chip" style="--c:#d9a9ef">Usuario</span></td><td>Nodo 1 (réplicas en 0 y 3)</td><td><code>(id_usuario)</code></td></tr>
+        <tr><td>U0 / U1 (Horizontal)</td><td>Outfit · Outfit_Producto · Outfit_Favorito · Producto_Favorito · Tienda_Favorita · Busqueda · Calendario_Outfit</td><td><span class="dm-chip" style="--c:#f4a3d6">Actividad</span></td><td>U0 en Nodo 1 (réplicas en 2 y 3) y U1 en Nodo 2 (réplicas en 0 y 3)</td><td><code>id_usuario</code> % 2</td></tr>
+        <tr><td>P (Un solo fragmento)</td><td>Producto · Producto_Color · Producto_Talla</td><td><span class="dm-chip" style="--c:#f8dcae">Catálogo guardado</span></td><td>Nodo 2 (réplicas en 1 y 3)</td><td>Solo se guardan las prendas favoritas, por eso su volumen es bajo</td></tr>
       </tbody>
     </table>
     </div>
@@ -690,19 +699,24 @@ body.inner main {
       </thead>
       <tbody>
         <tr>
-          <td>Outfit · Outfit_Favorito · Busqueda<br><small>(y el perfil de Usuario)</small></td>
-          <td><code>id_usuario</code> (hash)</td>
-          <td>Cargar rápido el historial de cada usuaria: solo se consulta un servidor.</td>
+          <td>Outfit · Outfit_Producto · Outfit_Favorito · Producto_Favorito · Tienda_Favorita · Busqueda · Calendario_Outfit</td>
+          <td><code>id_usuario</code> % 2</td>
+          <td>Todo lo que pertenece a una usuaria vive junto: si el id es par va a U0 y si es impar a U1. Así un solo nodo resuelve sus consultas y se evitan lecturas entre nodos.</td>
         </tr>
         <tr>
-          <td>Outfit_Producto</td>
-          <td><code>id_outfit</code></td>
-          <td>La lista de productos de un outfit vive cerca del propio outfit.</td>
+          <td>Usuario (A y B)</td>
+          <td><code>id_usuario</code></td>
+          <td>Se separa en vertical: A guarda correo y contraseña (se busca por correo) y B guarda el perfil. Así el hash de la contraseña está en menos nodos y el perfil no viaja en cada inicio de sesión.</td>
         </tr>
         <tr>
           <td>Producto (+ Producto_Color y Producto_Talla)</td>
-          <td><code>{id_categoria:1, id_producto:1}</code></td>
-          <td>Agrupa los productos por categoría principal y dentro de ella por ID. Las tablas hijas heredan la clave con <code>id_producto</code>.</td>
+          <td>Fragmento único</td>
+          <td>Es un catálogo de las prendas guardadas, no un catálogo vivo. Con pocos datos no se justifica partirlo; se evita una distribución que no se necesita.</td>
+        </tr>
+        <tr>
+          <td>Identificadores</td>
+          <td>Bloques por primario</td>
+          <td>El router reserva bloques de 100: en U0 los ids son pares y en U1 impares, así no chocan y la aplicación puede crear registros aunque el primario esté caído.</td>
         </tr>
       </tbody>
     </table>
@@ -741,13 +755,31 @@ body.inner main {
       </article>
 
       <article class="dm-card" style="--gc:#d9a9ef">
-        <h3>Pendiente de documentar</h3>
+        <h3>Disponibilidad sobre consistencia</h3>
         <ul>
-          <li>Propiedad CAP priorizada y tipo de consistencia</li>
-          <li>Directorio de fragmentos</li>
-          <li>Pruebas de pérdida de nodo y partición de red</li>
-          <li>Monitoreo y respaldos</li>
+          <li>Teorema CAP: se prioriza AP</li>
+          <li>Consistencia eventual entre réplicas, fuerte en cada primario</li>
+          <li>Promoción manual de un nuevo primario</li>
+          <li>Monitoreo con Prometheus y Grafana, respaldo verificado</li>
         </ul>
+      </article>
+      <article class="dm-card" style="--gc:#f8dcae">
+        <h3>Un solo primario por fragmento</h3>
+        <p>
+          Se descartó el esquema de varios nodos escribiendo el mismo dato:
+          evita conflictos y reparte la carga, porque cada nodo es primario
+          de fragmentos distintos.
+        </p>
+      </article>
+
+      <article class="dm-card" style="--gc:#f4a3d6">
+        <h3>Prendas que desaparecen</h3>
+        <p>
+          Los outfits y favoritos guardan una copia del nombre, la imagen y
+          el precio de cada prenda, porque la API puede dejar de enviarla y
+          lo guardado debe seguir visible.
+        </p>
+      </article>
       </article>
 
     </div>
@@ -761,8 +793,9 @@ body.inner main {
     <h2>Datos cerca de quien los usa.</h2>
 
     <p>
-      Conoce cómo se protege la información de las usuarias en cada nodo.
-      Recuerda que el diseño es preliminar y está sujeto a cambios.
+      Conoce cómo se protege la información de las usuarias en cada nodo:
+      roles de mínimo privilegio, cifrado en tránsito y enmascaramiento de
+      correos.
     </p>
 
     <a href="seguridad.html" class="dm-btn">Ver cómo se protegen →</a>
@@ -778,14 +811,14 @@ body.inner main {
 <!-- ===== JAVASCRIPT DE LOS NODOS ===== -->
 <script>
 const N = [
- {n:'Nodo 0',tag:'LOCAL · CENTRAL',c:'#6f93e8',li:['Tienda, Categoría, Color, Talla','Usuario (seguridad)','Tablas pequeñas y casi estáticas','Todos los nodos pueden consultarlo'],
-  d:'Nodo central. Guarda las tablas pequeñas que casi no cambian (Tienda, Categoría, Color, Talla) y la parte de seguridad de Usuario (credenciales). Todos los demás nodos pueden consultarlo.'},
- {n:'Nodo 1',tag:'LOCAL',c:'#f8dcae',li:['Fragmentos de actividad','Reparto por hash(id_usuario)','Ej.: usuarias con terminación 1, 4, 5'],
-  d:'Nodo local que no es el principal. Por ser un emprendimiento local se eligieron dos nodos de datos (Nodo 1 y Nodo 2). Recibe una parte de los fragmentos repartidos por hash de id_usuario (por ejemplo, terminaciones 1, 4 y 5).'},
- {n:'Nodo 2',tag:'LOCAL · LECTURA/ESCRITURA',c:'#f8dcae',li:['Outfits, Favoritos, Búsquedas','Datos distribuidos con las shard keys','Nodo de lectura y escritura'],
-  d:'Para seguir el principio de solapamiento, un nodo debe ser de lectura y escritura y por eso debe ser local. Aquí se distribuyen los datos con las shard keys (hash de id_usuario) y viven Outfits, Favoritos y Búsquedas.'},
- {n:'Nodo 3',tag:'REMOTO · RÉPLICA',c:'#d9a9ef',li:['Réplicas de las bases de datos','Solo lectura','Menor costo'],
-  d:'Nodo remoto donde viven más réplicas de las bases de datos. Se usa solo como réplica de lectura, lo que lo hace menos costoso. El acceso a este nodo se hace por túnel/VPN.'}
+ {n:'Nodo 0',tag:'LOCAL · PC DE VALE',c:'#6f93e8',li:['Primario de A (login) y R (referencia)','Réplica de B y U1','MongoDB, Prometheus y Grafana','Puerto 5440'],
+  d:'PC de Valeria. Es el primario del fragmento A (correo y contraseña) y de las tablas de referencia. Replica B y U1. Aloja MongoDB para la analítica, Prometheus y Grafana para el monitoreo.'},
+ {n:'Nodo 1',tag:'LOCAL · MÁQUINA VIRTUAL',c:'#f8dcae',li:['Primario de B (perfil) y U0','Usuarias de id par','Réplica de A, R y P'],
+  d:'Máquina virtual de Valeria. Es el primario del perfil de usuario (B) y de los datos de las usuarias de id par (U0). Mantiene réplica de A, R y P.'},
+ {n:'Nodo 2',tag:'LOCAL · PC DE GINA',c:'#f8dcae',li:['Primario de P y U1','Catálogo guardado y usuarias de id impar','Réplica de R y U0'],
+  d:'Equipo de Georgina. Es el primario del catálogo de prendas guardadas (P) y de los datos de las usuarias de id impar (U1). Mantiene réplica de R y U0.'},
+ {n:'Nodo 3',tag:'REMOTO · RÉPLICA TOTAL',c:'#d9a9ef',li:['No es primario de ningún fragmento','Réplica de A, B, R, P, U0 y U1','Se usa para respaldos','Acceso por túnel WireGuard'],
+  d:'Máquina remota en la nube administrada por Elia. No recibe escrituras directas: solo replica todos los fragmentos, por lo que es la copia completa del sistema y de ahí se toman los respaldos. Se accede por el túnel WireGuard.'}
 ];
 const box=document.getElementById('nodes');
 box.innerHTML=N.map((x,i)=>`<div class="dm-node" style="--c:${x.c}" data-i="${i}" tabindex="0" role="button" aria-label="Abrir detalle de ${x.n}"><span class="tag">${x.tag}</span><div class="num">0${i}</div><h3>${x.n}</h3><ul>${x.li.map(l=>`<li>${l}</li>`).join('')}</ul><span class="more-hint">VER DETALLE +</span></div>`).join('');

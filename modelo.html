@@ -516,7 +516,7 @@ body.inner main {
 <header class="hdr">
   <div class="crumb">Clue-me-in / Ingeniería de Datos I</div>
   <h1>Modelo de datos</h1>
-  <p>12 entidades, un objetivo: combinar prendas de distintas tiendas en un mismo outfit. Modelo preliminar, sujeto a cambios.</p>
+  <p>17 entidades, un objetivo: combinar prendas de distintas tiendas en un mismo outfit. Modelo implementado en cuatro nodos PostgreSQL</p>
 </header>
 
 <div class="dm-container">
@@ -531,7 +531,7 @@ body.inner main {
     </div>
 
     <div class="dm-poster-title">
-      <span>DOCE</span>
+      <span>17</span>
       <span>ENTIDADES</span>
       <span>UN OUTFIT.</span>
     </div>
@@ -555,21 +555,24 @@ body.inner main {
     <div class="dm-intro">
       <h3>Del catálogo de cada tienda al outfit de una usuaria</h3>
       <p>
-        El modelo organiza en 12 entidades la información de tiendas,
-        categorías, productos, colores, tallas, usuarias, búsquedas y
-        outfits. Su objetivo es permitir que prendas de distintas tiendas
-        se combinen dentro de un mismo outfit. El color de cada entidad
-        indica dónde vive esa tabla dentro de la arquitectura distribuida.
+        El modelo organiza en 17 entidades la información de tiendas,
+        categorías, productos, colores, tallas, guías de talla, usuarias,
+        perfil corporal, búsquedas, favoritos, calendario y outfits. Su
+        objetivo es permitir que prendas de distintas tiendas se combinen
+        dentro de un mismo outfit. El color de cada entidad indica el
+        fragmento al que pertenece dentro de la arquitectura distribuida.
       </p>
     </div>
 
     <div class="dm-note">
       <div class="dm-note-icon">⚠</div>
       <div>
-        <h3>Modelo preliminar</h3>
+        <h3>Modelo implementado</h3>
         <p>
-          Este modelo de datos es preliminar y está sujeto a cambios
-          conforme avance el proyecto.
+          Este modelo se implementó con llaves primarias, índices,
+          funciones, un procedimiento y triggers. Las llaves foráneas
+          físicas existen dentro de cada fragmento; las que cruzan nodos
+          las valida el router de la aplicación.
         </p>
       </div>
     </div>
@@ -644,8 +647,10 @@ body.inner main {
       <div>
         <h3>Sobre las imágenes</h3>
         <p>
-          Las imágenes se guardan solo como URL de la tienda;
-          las usuarias no suben fotos propias.
+          Las imágenes de las prendas se guardan solo como URL de la tienda.
+          La foto de perfil de la usuaria se guarda como una referencia
+          (foto_perfil_url) a un archivo privado, nunca como imagen dentro
+          de la base de datos.
         </p>
       </div>
     </div>
@@ -660,47 +665,51 @@ body.inner main {
       <small>04 / DISTRIBUCIÓN</small>
       <h2>Cómo se agrupan las tablas</h2>
       <p>
-        Los colores del diagrama corresponden a cuatro grupos, según
-        dónde vive cada tabla y con qué llave se fragmenta.
+        Los colores del diagrama corresponden a los fragmentos de la base
+        de datos distribuida. Cada fragmento tiene un nodo primario donde
+        se escribe y réplicas donde se lee. El nodo 3 no es primario de
+        ninguno y guarda una copia de todos.
       </p>
     </div>
 
     <div class="dm-groups">
 
-      <article class="dm-group" style="--gc:#6f93e8">
-        <div class="num">01</div>
+    <article class="dm-group" style="--gc:#6f93e8">
+        <div class="num">R</div>
         <h3>Referencia</h3>
         <p>
-          Nodo 0. Tablas pequeñas que casi no cambian: Tienda, Categoría,
-          Color y Talla. Usuario también vive aquí por seguridad,
-          con fragmentación vertical.
+          Tienda, Categoría, Color, Talla y Guía de talla. Son tablas
+          pequeñas que casi no cambian. Primario en el nodo 0 y copia
+          completa en los demás nodos.
         </p>
       </article>
 
       <article class="dm-group" style="--gc:#f8dcae">
-        <div class="num">02</div>
-        <h3>Catálogo</h3>
+        <div class="num">P</div>
+        <h3>Catálogo guardado</h3>
         <p>
-          Producto, Producto_Color y Producto_Talla. Se fragmentan con
-          la llave {id_categoria, id_producto}.
+          Producto, Producto_Color y Producto_Talla. Un solo fragmento con
+          primario en el nodo 2: solo se guardan las prendas que alguna
+          usuaria marca como favorita.
         </p>
       </article>
 
       <article class="dm-group" style="--gc:#f4a3d6">
-        <div class="num">03</div>
-        <h3>Actividad</h3>
+        <div class="num">U0 · U1</div>
+        <h3>Datos de la usuaria</h3>
         <p>
-          Outfit, Outfit_Favorito y Busqueda. Se fragmentan
-          por hash(id_usuario).
+          Outfit, Outfit_Producto, favoritos, búsquedas y calendario. Se
+          fragmentan por la paridad de id_usuario: U0 (pares) en el nodo 1
+          y U1 (impares) en el nodo 2.
         </p>
       </article>
 
       <article class="dm-group" style="--gc:#d9a9ef">
-        <div class="num">04</div>
-        <h3>Lista del outfit</h3>
+        <div class="num">A · B</div>
+        <h3>Usuario</h3>
         <p>
-          Outfit_Producto se fragmenta por id_outfit, de modo que la
-          lista de prendas vive junto al outfit.
+          Fragmentación vertical. A (id, correo, contraseña) en el nodo 0;
+          B (perfil, foto y perfil corporal) en el nodo 1.
         </p>
       </article>
 
@@ -733,35 +742,45 @@ body.inner main {
 <!-- ===== JAVASCRIPT DEL DIAGRAMA (misma lógica) ===== -->
 <script>
 const G = {
-  ref:{n:'Nodo 0 · referencia (tablas pequeñas)', c:'#6f93e8'},
-  cat:{n:'Catálogo · shard {id_categoria, id_producto}', c:'#f8dcae'},
-  usr:{n:'Actividad · shard hash(id_usuario)', c:'#f4a3d6'},
-  out:{n:'Outfit_Producto · shard id_outfit', c:'#d9a9ef'}
+  ref:{n:'R · Referencia (copia en todos los nodos)', c:'#6f93e8'},
+  cat:{n:'P · Catálogo guardado (nodo 2)', c:'#f8dcae'},
+  usr:{n:'U0/U1 · Datos de la usuaria · id_usuario % 2', c:'#f4a3d6'},
+  ver:{n:'A/B · Usuario (fragmentación vertical)', c:'#d9a9ef'}
 };
 /* attrs: 'nombre|PK|FK' */
 const E = [
- {k:'Tienda',g:'ref',c:1,r:1,a:['id_tienda|PK','nombre','descripcion','logo','sitio_web'],nd:'Nodo 0 · casi no cambia'},
- {k:'Categoria',g:'ref',c:3,r:1,a:['id_categoria|PK','nombre','descripcion'],nd:'Nodo 0 · casi no cambia'},
- {k:'Producto',g:'cat',c:2,r:2,a:['id_producto|PK','id_tienda|FK','id_categoria|FK','nombre','descripcion','marca','precio','precio_oferta','imagen_url','producto_url','disponibilidad','fecha_actualizacion'],nd:'Shard key: {id_categoria:1, id_producto:1}'},
- {k:'Producto_Color',g:'cat',c:1,r:3,a:['id_producto_color|PK','id_producto|FK','id_color|FK'],nd:'Hereda la shard key de Producto'},
- {k:'Color',g:'ref',c:1,r:4,a:['id_color|PK','nombre','codigo_hexadecimal'],nd:'Nodo 0 · casi no cambia'},
- {k:'Producto_Talla',g:'cat',c:2,r:3,a:['id_producto_talla|PK','id_producto|FK','id_talla|FK','disponibilidad'],nd:'Hereda la shard key de Producto'},
- {k:'Talla',g:'ref',c:2,r:4,a:['id_talla|PK','nombre','descripcion'],nd:'Nodo 0 · casi no cambia'},
- {k:'Outfit_Producto',g:'out',c:3,r:3,a:['id_outfit_producto|PK','id_outfit|FK','id_producto|FK','orden'],nd:'Shard key: id_outfit (la lista vive junto al outfit)'},
- {k:'Outfit',g:'usr',c:4,r:2,a:['id_outfit|PK','id_usuario|FK','id_producto_origen|FK','nombre','descripcion','estilo','fecha_creacion'],nd:'Shard por hash(id_usuario)'},
- {k:'Usuario',g:'ref',c:5,r:2,a:['id_usuario|PK','nombre','correo','contrasena','rol','fecha_registro'],nd:'Nodo 0 (seguridad) · fragmentación vertical'},
- {k:'Outfit_Favorito',g:'usr',c:4,r:3,a:['id_favorito|PK','id_usuario|FK','id_outfit|FK','fecha_agregado'],nd:'Shard por hash(id_usuario)'},
- {k:'Busqueda',g:'usr',c:5,r:1,a:['id_busqueda|PK','id_usuario|FK','termino_busqueda','filtros_aplicados','fecha_busqueda'],nd:'Shard por hash(id_usuario)'}
+ {k:'Tienda',g:'ref',c:1,r:1,a:['id_tienda|PK','nombre','descripcion','logo','sitio_web'],nd:'Fragmento R · nodo 0 · casi no cambia'},
+ {k:'Guia_Talla',g:'ref',c:2,r:1,a:['id_guia_talla|PK','id_tienda|FK','id_talla|FK','id_categoria|FK','marca','busto_min_cm','busto_max_cm','cintura_min_cm','cintura_max_cm','cadera_min_cm','cadera_max_cm'],nd:'Fragmento R · rangos de medidas por tienda y marca'},
+ {k:'Categoria',g:'ref',c:3,r:1,a:['id_categoria|PK','nombre','descripcion'],nd:'Fragmento R · nodo 0 · casi no cambia'},
+ {k:'Tienda_Favorita',g:'usr',c:4,r:1,a:['id_tienda_favorita|PK','id_usuario|FK','id_tienda|FK','fecha_agregado'],nd:'U0/U1 · id_tienda se valida con el router'},
+ {k:'Busqueda',g:'usr',c:5,r:1,a:['id_busqueda|PK','id_usuario|FK','termino_busqueda','filtros_aplicados','fecha_busqueda'],nd:'U0/U1 · por id_usuario % 2'},
+ {k:'Producto',g:'cat',c:2,r:2,a:['id_producto|PK','id_tienda|FK','id_categoria|FK','id_externo','nombre','descripcion','marca','precio','precio_oferta','imagen_url','producto_url','disponibilidad','activo','fecha_actualizacion'],nd:'Fragmento P · nodo 2 · único (id_tienda, id_externo)'},
+ {k:'Outfit',g:'usr',c:4,r:2,a:['id_outfit|PK','id_usuario|FK','id_producto_origen|FK','nombre','descripcion','estilo','fecha_creacion'],nd:'U0/U1 · por id_usuario % 2'},
+ {k:'Usuario',g:'ver',c:5,r:2,a:['id_usuario|PK','nombre','correo','contrasena','rol','fecha_registro','foto_perfil_url'],nd:'A (id, correo, contraseña) en nodo 0 · B (perfil) en nodo 1'},
+ {k:'Producto_Color',g:'cat',c:1,r:3,a:['id_producto_color|PK','id_producto|FK','id_color|FK'],nd:'Fragmento P · junto a Producto'},
+ {k:'Producto_Talla',g:'cat',c:2,r:3,a:['id_producto_talla|PK','id_producto|FK','id_talla|FK','disponibilidad'],nd:'Fragmento P · junto a Producto'},
+ {k:'Outfit_Producto',g:'usr',c:3,r:3,a:['id_outfit_producto|PK','id_outfit|FK','id_usuario','id_producto|FK','orden','nombre_producto','imagen_url','precio'],nd:'U0/U1 · guarda copia de la prenda (snapshot)'},
+ {k:'Outfit_Favorito',g:'usr',c:4,r:3,a:['id_favorito|PK','id_usuario|FK','id_outfit|FK','fecha_agregado'],nd:'U0/U1 · por id_usuario % 2'},
+ {k:'Perfil_Corporal',g:'ver',c:5,r:3,a:['id_perfil|PK','id_usuario|FK','altura_cm','peso_kg','busto_cm','cintura_cm','cadera_cm','fecha_actualizacion'],nd:'Fragmento B · nodo 1 · relación 1:1 con Usuario · dato sensible'},
+ {k:'Color',g:'ref',c:1,r:4,a:['id_color|PK','nombre','codigo_hexadecimal'],nd:'Fragmento R · nodo 0 · casi no cambia'},
+ {k:'Talla',g:'ref',c:2,r:4,a:['id_talla|PK','nombre','descripcion'],nd:'Fragmento R · nodo 0 · casi no cambia'},
+ {k:'Producto_Favorito',g:'usr',c:3,r:4,a:['id_producto_favorito|PK','id_usuario|FK','id_producto|FK','fecha_agregado','nombre_producto','imagen_url','precio'],nd:'U0/U1 · guarda copia de la prenda (snapshot)'},
+ {k:'Calendario_Outfit',g:'usr',c:4,r:4,a:['id_calendario|PK','id_usuario|FK','id_outfit|FK','fecha','notas'],nd:'U0/U1 · único (id_usuario, fecha)'}
 ];
 /* [desde, hasta, card desde, card hasta, punteada?] */
 const R = [
  ['Tienda','Producto','1','N'],['Categoria','Producto','1','N'],
  ['Producto','Producto_Color','1','N'],['Color','Producto_Color','1','N'],
  ['Producto','Producto_Talla','1','N'],['Talla','Producto_Talla','1','N'],
+ ['Tienda','Guia_Talla','1','N'],['Talla','Guia_Talla','1','N'],['Categoria','Guia_Talla','1','N'],
  ['Usuario','Outfit','1','N'],['Producto','Outfit','1','N',1],
  ['Outfit','Outfit_Producto','1','N'],['Producto','Outfit_Producto','1','N'],
  ['Usuario','Outfit_Favorito','1','N'],['Outfit','Outfit_Favorito','1','N'],
- ['Usuario','Busqueda','1','N']
+ ['Usuario','Busqueda','1','N'],
+ ['Usuario','Perfil_Corporal','1','1'],
+ ['Usuario','Calendario_Outfit','1','N'],['Outfit','Calendario_Outfit','1','N'],
+ ['Usuario','Producto_Favorito','1','N'],['Producto','Producto_Favorito','1','N'],
+ ['Usuario','Tienda_Favorita','1','N'],['Tienda','Tienda_Favorita','1','N']
 ];
 
 const grid = document.getElementById('grid'), svg = document.getElementById('links'), erd = document.getElementById('erd');
