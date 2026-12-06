@@ -15,50 +15,40 @@
 .win.news .bd time,
 .win.news .bd a { color: #34283a; font-weight: 700; text-decoration: none; }
 
-/* Las entregas parciales comparten el mismo diseño. */
-.win.news:not(.final) {
+/* Todas las ventanas News comparten el mismo diseño base. */
+.win.news {
   background: #f9dce9 !important;
   color: #34283a !important;
 }
-.win.news:not(.final) .tb {
+.win.news .tb {
   background: linear-gradient(90deg,#f4a3d6,#e24a9b) !important;
   color: #34283a !important;
 }
-.win.news:not(.final) .btn {
+.win.news .btn {
   background: #fff;
   border-color: #34283a;
   color: #34283a;
   box-shadow: 0 3px 0 #e24a9b;
 }
 
-/* Entrega final: distinta a las demás */
-.win.news.final {
+/* La aplicación destaca con el diseño que antes tenía la entrega final. */
+.win.news.app {
   background: linear-gradient(145deg,#493c9d,#963b9c 40%,#e743a0 75%,#ffb28b) !important;
   color: #6845ba !important;
   border: 2px solid #34283a !important;
   box-shadow: 6px 6px 0 #6a3ec8 !important;
 }
-.win.news.final .tb { background: #34283a !important; color: #ffd7a5 !important; }
-.win.news.final .bd,
-.win.news.final .bd time { color: #b0b1ce !important; }
-.win.news.final .btn { background: #b7bee9; color: #34283a; }
-
-/* Acceso a la aplicación con un acento distinto a las entregas. */
-.win.news.app {
-  background: #d7f5ef !important;
-  color: #245d57 !important;
-  border-color: #245d57 !important;
-  box-shadow: 6px 6px 0 #62d6c6 !important;
-}
 .win.news.app .tb {
-  background: linear-gradient(90deg,#8fe0d1,#4bbfae) !important;
-  color: #173d39 !important;
+  background: #34283a !important;
+  color: #ffd7a5 !important;
 }
-.win.news.app .app-link {
-  background: #f2fffc !important;
-  border-color: #245d57 !important;
-  color: #245d57 !important;
-  box-shadow: 0 3px 0 #62d6c6 !important;
+.win.news.app .bd,
+.win.news.app .bd time { color: #b0b1ce !important; }
+.win.news.app .btn {
+  background: #b7bee9;
+  border-color: #34283a;
+  color: #34283a;
+  box-shadow: 0 3px 0 #6a3ec8;
 }
 </style>
 </head>
@@ -116,16 +106,16 @@
       <div class="btns"><button class="btn ver" data-e="e3">Ver(Y)</button><button class="btn close">Cerrar(N)</button></div>
     </article>
 
-    <article class="win news final" style="left:55%;top:400px;width:270px">
+    <article class="win news final" style="left:55%;top:400px">
       <div class="tb"><span>★ Entrega final</span><span class="x">✕</span></div>
       <div class="bd"><time>2026.12</time> :Proyecto final · sistema integrado</div>
       <div class="btns"><button class="btn ver" data-e="e4">Ver(Y)</button><button class="btn close">Cerrar(N)</button></div>
     </article>
 
-    <article class="win news app" style="left:68%;top:300px;width:260px">
+    <article class="win news app" style="left:68%;top:300px">
       <div class="tb"><span>Aplicación</span><span class="x">✕</span></div>
       <div class="bd"><p>Página de la Aplicación</p></div>
-      <div class="btns"><a class="btn app-link" href="https://clue-me-in.onrender.com" target="_blank" rel="noopener noreferrer">Abrir aplicación ↗</a><button class="btn close">Cerrar(N)</button></div>
+      <div class="btns"><a class="btn" href="https://clue-me-in.onrender.com" target="_blank" rel="noopener noreferrer">Abrir(Y)</a><button class="btn close">Cerrar(N)</button></div>
     </article>
 
     <div class="ticker" aria-hidden="true"><span>CLUE-ME-IN ★ DESCUBRE ★ COMBINA ★ UNA PRENDA, MUCHAS TIENDAS ★ FLUTTER + PYTHON + BASES DISTRIBUIDAS ★ SEGURIDAD POR CAPAS ★</span></div>
