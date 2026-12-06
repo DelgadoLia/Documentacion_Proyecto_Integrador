@@ -1,0 +1,392 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Limpieza de datos · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Limpieza de datos</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><h1 id="objetivo">Objetivo</h1>
+<p>Después de generar los datos sintéticos, se realizó un proceso de
+limpieza y procesamiento con la finalidad de mejorar la calidad de la
+información antes de utilizarla en las bases de datos y en la generación
+de estadísticas.</p>
+<p>Para este proceso se utilizó Pandas, una librería de Python que
+permite manipular, analizar y transformar grandes cantidades de datos de
+manera sencilla.</p>
+<h1 id="archivos-utilizados">Archivos utilizados</h1>
+<p>Para realizar este proceso se desarrollaron los siguientes
+archivos:</p>
+<table>
+<colgroup>
+<col style="width: 55%"/>
+<col style="width: 44%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>scripts/procesar_datos.py</td>
+<td>Ejecuta el proceso de carga, limpieza y almacenamiento de los
+datos.</td>
+</tr>
+<tr class="even">
+<td>procesamiento_datos/limpieza.py</td>
+<td>Contiene las funciones encargadas de limpiar los datos y generar
+reportes de calidad.</td>
+</tr>
+<tr class="odd">
+<td>procesamiento_datos/manejo_archivos.py</td>
+<td>Permite leer y guardar archivos CSV y JSON.</td>
+</tr>
+<tr class="even">
+<td>excepciones.py</td>
+<td>Permite controlar errores relacionados con archivos y datos
+incorrectos.</td>
+</tr>
+<tr class="odd">
+<td>pruebas/test_limpieza.py</td>
+<td>Comprueba que la limpieza funcione correctamente.</td>
+</tr>
+<tr class="even">
+<td>pruebas/test_manejo_archivos.py</td>
+<td>Comprueba la lectura y escritura de archivos.</td>
+</tr>
+</tbody>
+</table>
+<p>Se separaron estos archivos para que las funciones de limpieza y
+manejo de archivos puedan reutilizarse en diferentes partes del
+proyecto.</p>
+<h1 id="proceso-de-carga-y-limpieza-con-pandas">Proceso de carga y
+limpieza con Pandas</h1>
+<p>El proceso comienza leyendo los archivos CSV y convirtiéndolos en un
+DataFrame, que es una estructura de Pandas que permite trabajar con
+información organizada en filas y columnas, de manera similar a una
+tabla de Excel.</p>
+<p>Las principales operaciones realizadas fueron:</p>
+<table>
+<colgroup>
+<col style="width: 68%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operación</th>
+<th>Función utilizada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lectura de archivos CSV</td>
+<td>pd.read_csv()</td>
+</tr>
+<tr class="even">
+<td>Crear una copia de los datos</td>
+<td>copy()</td>
+</tr>
+<tr class="odd">
+<td>Identificar columnas de texto</td>
+<td>select_dtypes()</td>
+</tr>
+<tr class="even">
+<td>Eliminar espacios innecesarios</td>
+<td>str.strip()</td>
+</tr>
+<tr class="odd">
+<td>Representar valores vacíos como nulos</td>
+<td>pd.NA</td>
+</tr>
+<tr class="even">
+<td>Identificar registros duplicados</td>
+<td>duplicated()</td>
+</tr>
+<tr class="odd">
+<td>Eliminar filas duplicadas</td>
+<td>drop_duplicates()</td>
+</tr>
+<tr class="even">
+<td>Reiniciar los índices</td>
+<td>reset_index()</td>
+</tr>
+<tr class="odd">
+<td>Identificar valores nulos</td>
+<td>isna()</td>
+</tr>
+<tr class="even">
+<td>Guardar los datos procesados</td>
+<td>to_csv()</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flujo del procesamiento</strong></p>
+<h1 id="ejemplo-de-limpieza-de-datos">Ejemplo de limpieza de datos</h1>
+<p>El siguiente ejemplo muestra cómo funciona la limpieza de datos.</p>
+<p><strong>Antes de la limpieza</strong></p>
+<table>
+<colgroup>
+<col style="width: 12%"/>
+<col style="width: 38%"/>
+<col style="width: 24%"/>
+<col style="width: 24%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Nombre</th>
+<th>Marca</th>
+<th>Precio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>" Blusa "</td>
+<td>Zara</td>
+<td>350</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>" Blusa "</td>
+<td>Zara</td>
+<td>350</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>" Pantalón "</td>
+<td>" "</td>
+<td>500</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Vestido</td>
+<td>H&amp;M</td>
+<td>700</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Después de la limpieza</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 13%"/>
+<col style="width: 33%"/>
+<col style="width: 26%"/>
+<col style="width: 26%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Nombre</th>
+<th>Marca</th>
+<th>Precio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Blusa</td>
+<td>Zara</td>
+<td>350</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pantalón</td>
+<td>Nulo</td>
+<td>500</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Vestido</td>
+<td>H&amp;M</td>
+<td>700</td>
+</tr>
+</tbody>
+</table>
+<h1 id="ejecución-del-procesamiento-de-datos">Ejecución del
+procesamiento de datos</h1>
+<p>Desde la raíz del proyecto, con el entorno virtual activo, se ejecutó
+el siguiente comando:</p>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/limpieza/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/limpieza/captura-1.png" alt="Evidencia 1 de limpieza" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span>Este programa realiza la
+lectura de los archivos CSV, aplica las funciones de limpieza, genera
+información sobre la calidad de los datos y guarda los archivos
+resultantes en:</p>
+<p>data/processed/</p>
+<p>Para esta versión del programa, los CSV originales deben encontrarse
+directamente en data/.</p>
+<p>Para visualizar los archivos procesados:</p>
+<p>Get-ChildItem data/processed -File</p>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/limpieza/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/limpieza/captura-2.png" alt="Evidencia 2 de limpieza" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span></p>
+<h1 id="reporte-de-calidad-de-datos">Reporte de calidad de datos</h1>
+<p>Dentro del archivo limpieza.py se desarrolló la función
+generar_reporte_calidad(), que permite conocer el estado de los datos
+mediante los siguientes indicadores:</p>
+<ul>
+<li><p>Cantidad de filas y columnas.</p></li>
+<li><p>Cantidad de valores nulos por columna.</p></li>
+<li><p>Cantidad de registros duplicados.</p></li>
+</ul>
+<p>Durante el procesamiento inicial de los datos sintéticos se
+identificaron, entre otros, los siguientes valores nulos:</p>
+<table>
+<colgroup>
+<col style="width: 46%"/>
+<col style="width: 53%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Valores nulos detectados</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Producto.csv</td>
+<td>8,473</td>
+</tr>
+<tr class="even">
+<td>Outfit.csv</td>
+<td>2,372</td>
+</tr>
+<tr class="odd">
+<td>Calendario_Outfit.csv</td>
+<td>487</td>
+</tr>
+</tbody>
+</table>
+<p>La existencia de valores nulos no significa necesariamente que los
+datos sean incorrectos, debido a que existen campos que no son
+obligatorios.</p>
+<h1 id="pruebas-automatizadas">Pruebas automatizadas</h1>
+<p>Para comprobar que las funciones de limpieza y manejo de archivos
+funcionaran correctamente, se desarrollaron pruebas automatizadas
+mediante Pytest.</p>
+<p>El comando para ejecutar estas pruebas en la estructura actual
+es:</p>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/limpieza/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/limpieza/captura-3.png" alt="Evidencia 3 de limpieza" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span></p>
+<p>Las pruebas comprueban la eliminación de espacios y duplicados, la
+conversión de valores vacíos a nulos, la generación de reportes, la
+lectura y escritura de archivos CSV y JSON, así como el manejo de
+archivos inexistentes o incorrectos.</p>
+<h1 id="diferencia-entre-la-limpieza-de-datos-sintéticos-y-los-datos-obtenidos-mediante-api">Diferencia
+entre la limpieza de datos sintéticos y los datos obtenidos mediante
+API</h1>
+<p>Aunque ambos tipos de datos requieren un procesamiento, la
+información obtenida de las tiendas necesita un tratamiento adicional
+debido a que cada tienda maneja formatos diferentes.</p>
+<table>
+<colgroup>
+<col style="width: 22%"/>
+<col style="width: 30%"/>
+<col style="width: 47%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Datos sintéticos</th>
+<th>Datos de API externas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Origen</td>
+<td>Generador de Python.</td>
+<td>Catálogos de tiendas reales.</td>
+</tr>
+<tr class="even">
+<td>Formato inicial</td>
+<td>CSV con estructura definida.</td>
+<td>Respuestas de proveedores externos.</td>
+</tr>
+<tr class="odd">
+<td>Limpieza</td>
+<td>Espacios, nulos y duplicados.</td>
+<td>Limpieza, transformación y normalización.</td>
+</tr>
+<tr class="even">
+<td>Categorías</td>
+<td>Definidas desde la generación.</td>
+<td>Se adaptan a las categorías del proyecto.</td>
+</tr>
+<tr class="odd">
+<td>Precios</td>
+<td>Generados artificialmente.</td>
+<td>Precios reales reportados por los proveedores.</td>
+</tr>
+<tr class="even">
+<td>Colores y tallas</td>
+<td>Generados mediante Python.</td>
+<td>Se extraen y normalizan según la información disponible.</td>
+</tr>
+<tr class="odd">
+<td>Carpeta de salida</td>
+<td>data/processed</td>
+<td>data/procesados</td>
+</tr>
+<tr class="even">
+<td>Finalidad</td>
+<td>Pruebas y análisis.</td>
+<td>Alimentar el catálogo real de la aplicación.</td>
+</tr>
+</tbody>
+</table>
+<p>Los datos sintéticos tienen una estructura conocida desde su
+generación, mientras que los datos reales requieren un procesamiento más
+completo para conseguir que los productos de Liverpool, Coppel, Zara,
+Shein, H&amp;M y Suburbia tengan un formato compatible con el
+sistema.</p>
+<h1 id="diferencia-entre-validación-y-limpieza">Diferencia entre
+validación y limpieza</h1>
+<table>
+<colgroup>
+<col style="width: 49%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Validación</th>
+<th>Limpieza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comprueba que los datos sean correctos.</td>
+<td>Mejora la calidad y presentación de los datos.</td>
+</tr>
+<tr class="even">
+<td>Comprueba claves primarias y foráneas.</td>
+<td>Elimina espacios y filas duplicadas.</td>
+</tr>
+<tr class="odd">
+<td>Detecta relaciones incorrectas.</td>
+<td>Identifica y trata valores vacíos.</td>
+</tr>
+<tr class="even">
+<td>validar_datos.py</td>
+<td>procesar_datos.py</td>
+</tr>
+</tbody>
+</table>
+<footer class="python-nav"><a href="python-datos-sinteticos.html">← Anterior</a><a href="python-poo.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

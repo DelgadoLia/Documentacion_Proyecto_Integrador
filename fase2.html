@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 2 · Hardening · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<style>
+html{min-height:100%;overflow-y:auto!important;scroll-behavior:smooth}
+body.inner{min-height:100vh;height:auto!important;overflow-x:hidden;overflow-y:auto!important}
+body.inner main{min-height:100vh;height:auto!important;overflow:visible!important}
+.mc-container{max-width:1200px;margin:auto;padding:20px 30px 65px}
+.mc-poster{min-height:380px;padding:28px 35px;margin-bottom:55px;border-radius:5px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(145deg,#493c9d,#963b9c 38%,#e743a0 72%,#ffb28b)}
+.mc-poster::after{content:"\2733";position:absolute;right:20px;top:5px;font-size:260px;line-height:1;color:rgba(255,255,255,.13);transform:rotate(-15deg);pointer-events:none}
+.mc-poster-top,.mc-poster-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;font:700 10px Quicksand,sans-serif;letter-spacing:1.5px}
+.mc-poster-title{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,115px);font-weight:700;line-height:.85;letter-spacing:-3px}
+.mc-poster-title span{display:block}
+.mc-poster-title span:last-child{color:#ffd5a0;font-style:italic}
+.mc-poster-bottom a{color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px}
+.mc-section{margin:55px 0 25px}
+.mc-heading{margin-bottom:22px}
+.mc-heading small{display:block;color:#b15b91;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px}
+.mc-heading h2{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;margin:0 0 12px}
+.mc-heading p{max-width:800px;font-size:13px;line-height:1.9;opacity:.85}
+.mc-intro{padding:28px;border-radius:18px;background:linear-gradient(120deg,#f5e4f1,#eee3fa);color:#17122b;margin-bottom:20px}
+.mc-intro h3,.mc-axis h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 10px}
+.mc-intro p{font-size:13px;line-height:1.95;margin:0}
+.mc-instructions{padding:22px 25px;margin:18px 0;border-left:5px solid #e743a0;background:#fff0f7;color:#17122b;border-radius:0 14px 14px 0;font-size:12px;line-height:1.9}
+.mc-axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.mc-axis{padding:18px;background:#e7dafa;color:#17122b;border-radius:14px}
+.mc-axis:nth-child(2){background:#f8e1b9}
+.mc-axis:nth-child(3){background:#cceee7}
+.mc-axis p{font-size:12px;line-height:1.8;margin:0}
+.mc-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;background:#fff8fc;color:#17122b}
+.mc-table th,.mc-table td{border:1px solid #e8b6d1;padding:10px 12px;text-align:left;vertical-align:top}
+.mc-table th{background:#f7d5e9}
+.mc-scroll{overflow-x:auto}
+.castle{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:#fff8fc;color:#17122b;border:1.5px solid #dcb4d2;border-radius:15px;box-shadow:5px 5px 0 #e9b4d5;font-family:Quicksand,sans-serif}
+.stage{position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#c9d8ff,#f3c8ff 60%,#ffd1e8)}
+.stage svg{display:block;width:100%;height:auto}
+.layer{cursor:pointer;outline:none;transition:opacity .25s,filter .25s}
+.stage.focus .layer{opacity:.38}
+.stage.focus .layer.on{opacity:1;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #e743a0)}
+.tip{position:absolute;z-index:3;width:250px;padding:12px 14px;border:1.5px solid #17122b;border-radius:12px;background:#fff;font-size:11px;line-height:1.6;pointer-events:none;display:none}
+.tip b{display:block;font:700 13px Comfortaa,sans-serif;margin-bottom:5px}
+.tip ul,.panel ul{margin:0;padding-left:17px}
+.panel{padding:18px;font-size:12px;line-height:1.7}
+.panel h3{font:700 17px Comfortaa,sans-serif;margin:0 0 10px}
+.panel li{margin-bottom:6px}
+.done{display:inline-block;background:#c8f560;border-radius:99px;padding:0 7px;font-size:10px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.btns button{font:700 12px Quicksand,sans-serif;background:#f8d9eb;color:#17122b;border:1px solid #d79abf;border-radius:20px;padding:8px 14px;cursor:pointer}
+.btns button.on{background:#e743a0;color:#fff;border-color:#17122b}
+.btns button:focus-visible,.layer:focus-visible{outline:3px solid #e743a0}
+.mc-final{padding:32px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#f4d9e9,#e8def7);color:#17122b;margin-top:40px}
+.mc-final h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0 0 10px}
+.mc-final p{max-width:700px;margin:auto;font-size:12px;line-height:1.9}
+@media(max-width:980px){.castle{grid-template-columns:1fr}}
+@media(max-width:700px){.mc-axes{grid-template-columns:1fr}.tip{display:none!important}}
+@media(max-width:550px){.mc-container{padding:12px 15px 45px}.mc-poster{min-height:320px;padding:22px}.mc-poster-title{font-size:54px}.mc-poster-top,.mc-poster-bottom{font-size:8px}}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.visible{opacity:1;transform:none}
+.mc-poster::after{animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(345deg)}}
+.mc-poster-title span{animation:up .8s both}
+.mc-poster-title span:nth-child(2){animation-delay:.15s}
+.mc-poster-title span:nth-child(3){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(35px)}}
+.mc-axis{transition:transform .25s,box-shadow .25s}
+.mc-axis:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:5px 6px 0 #e9b4d5}
+.mc-table tr:hover td{background:#ffeaf5}
+.js .castle .layer{translate:0 -40px;scale:1;visibility:hidden}
+.js .castle.built .layer{translate:0 0;visibility:visible;animation:drop .7s backwards}
+.layer[data-i="0"]{animation-delay:0s!important}.layer[data-i="1"]{animation-delay:.25s!important}.layer[data-i="2"]{animation-delay:.5s!important}.layer[data-i="3"]{animation-delay:.75s!important}.layer[data-i="4"]{animation-delay:1s!important}
+@keyframes drop{from{opacity:0;translate:0 -60px}}
+.flag{animation:wave 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes wave{to{transform:skewY(9deg) scaleX(.85)}}
+.water{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:22 30;animation:flow 3s linear infinite;pointer-events:none}
+@keyframes flow{to{stroke-dashoffset:-104}}
+.panel ul li{animation:in .4s both}
+.panel li:nth-child(2){animation-delay:.07s}.panel li:nth-child(3){animation-delay:.14s}.panel li:nth-child(4){animation-delay:.21s}.panel li:nth-child(n+5){animation-delay:.28s}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+#attack{background:#17122b;color:#fff}
+#msg{font:700 13px Quicksand,sans-serif;min-height:20px}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+
+.flow{display:grid;grid-template-columns:1fr;gap:14px;padding:20px}
+.chain{display:flex;align-items:center;gap:6px}
+.node{flex:1;text-align:center;padding:14px 6px;border:1.5px solid #17122b;border-radius:12px;background:#fff;font:700 12px Quicksand,sans-serif}
+.node.fw{background:#ffd1e8}
+.node.hit{background:#c8f560}.node.stop{background:#ff8f8f}
+.arr{font-weight:700}
+#res{font:700 13px Quicksand,sans-serif;min-height:44px;line-height:1.6;margin:0}
+pre{background:#17122b;color:#c8f560;padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:12px;line-height:1.8}
+@media(max-width:600px){.chain{flex-direction:column}.node{width:100%;box-sizing:border-box}.arr{transform:rotate(90deg)}}
+
+.hs{cursor:pointer;outline:none}
+.hs circle{fill:#fff;stroke:#17122b;stroke-width:2;transition:fill .2s}
+.hs text{pointer-events:none}
+.hs.on circle,.hs:hover circle,.hs:focus-visible circle{fill:#c8f560;stroke:#e743a0;stroke-width:5}
+.zap{stroke-dasharray:8 7;animation:zap .7s linear infinite}
+@keyframes zap{to{stroke-dashoffset:-30}}
+.blink{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.zap,.blink{animation:none}}
+
+.zonas{display:grid;gap:10px;color:#17122b;font-family:Quicksand,sans-serif}
+.zona{padding:18px;border-radius:16px}
+.zona h3{font:700 17px Comfortaa,sans-serif;margin:0}
+.zona>p{margin:4px 0 12px;font-size:13px}
+.piezas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pieza{background:#fff;border-radius:12px;padding:14px;transition:transform .25s}
+.pieza:hover{transform:translateY(-5px)}
+.pieza svg{width:48px;height:48px}
+.pieza h4{margin:8px 0 2px;font:700 14px Comfortaa,sans-serif}
+.pieza b{display:inline-block;background:#17122b;color:#fff;border-radius:99px;padding:2px 10px;font-size:11px}
+.pieza p{font-size:12px;line-height:1.6;margin:8px 0 0}
+@media(max-width:700px){.piezas{grid-template-columns:1fr}}
+
+.casa{display:block;width:100%;height:auto;max-height:62vh;margin:auto;background:linear-gradient(#bfe3ff 55%,#a8dd9b 82%)}
+.obj{cursor:pointer;outline:none;transition:filter .25s}
+.obj:hover,.obj:focus-visible,.obj.on{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 9px #e743a0)}
+.num circle{fill:#17122b;stroke:#fff;stroke-width:2.5}
+.num text{fill:#fff;font:700 14px Comfortaa,sans-serif}
+.obj.on .num circle{fill:#e743a0}
+.ficha{margin-top:18px;padding:22px}
+.ficha h3{font:700 20px Comfortaa,sans-serif;margin:0 0 4px}
+.ficha .tool{display:inline-block;background:#e743a0;color:#fff;border-radius:99px;padding:3px 14px;font-size:12px;font-weight:700}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tres div{padding:14px;border-radius:12px;font-size:13px;line-height:1.7;background:#e7dafa}
+.tres div:nth-child(2){background:#cceee7}.tres div:nth-child(3){background:#ffe0e6}
+.tres b{display:block;font:700 12px Comfortaa,sans-serif;margin-bottom:4px}
+@media(max-width:700px){.tres{grid-template-columns:1fr}}
+</style></head><body class="inner"><aside id="side"></aside><main>
+<header class="hdr"><div class="crumb">Clue-me-in / Seguridad en Sistemas de Cómputo I</div><h1>Endurecimiento del sistema</h1><p>Fase 2: fortalecer y auditar el servidor.</p></header>
+<div class="mc-container">
+<section class="mc-poster"><div class="mc-poster-top"><span>CLUE-ME-IN</span><span>FASE 2 · HARDENING</span></div>
+<div class="mc-poster-title"><span>UNA CASA</span><span>MÁS</span><span>SEGURA.</span></div>
+<div class="mc-poster-bottom"><span>LYNIS · SSH · FAIL2BAN · AIDE · RKHUNTER</span><a href="#casa">EXPLORAR ↓</a></div></section>
+<div id="casa"></div><section class="mc-section"><div class="mc-heading"><small>01 / LA CASA SEGURA</small><h2>¿Cómo ayuda cada herramienta?</h2><p>El servidor es nuestra casa. Hardening es cerrar lo que no se usa, reforzar las entradas y vigilar lo que pasa dentro.</p></div><div class="mc-instructions">Recorre la casa con <strong>Siguiente</strong> o toca cualquier objeto. Cada número muestra qué hace en la casa, qué hace en el servidor y qué pasaría sin él.</div><div class="box" style="overflow:hidden"><svg class="casa" viewBox="0 0 900 600" aria-label="Casa ilustrada con las medidas de hardening"><defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#ffe3ef"/></linearGradient></defs><rect width="900" height="600" fill="url(#cielo)"/><circle cx="820" cy="70" r="38" fill="#ffd97a"/><g fill="#fff"><ellipse cx="120" cy="80" rx="55" ry="20"/><ellipse cx="150" cy="68" rx="32" ry="22"/><ellipse cx="640" cy="55" rx="50" ry="17"/></g><path d="M0 480Q220 450 450 478T900 470V600H0Z" fill="#a8dd9b"/><path d="M420 500h80l50 100H370z" fill="#f3d9b1"/><rect x="220" y="230" width="460" height="280" rx="3" fill="#fff1dc" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="232" y="242" width="214" height="122" rx="0" fill="#e9ddfb" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="454" y="242" width="214" height="122" rx="0" fill="#d7f0ec" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="232" y="374" width="214" height="126" rx="0" fill="#ffe0ec" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="454" y="374" width="214" height="126" rx="0" fill="#fdebc4" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M190 238L450 80L710 238Z" fill="#c9508f" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M250 215h400M300 185h300M350 155h200M400 125h100" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" opacity=".35"/><rect x="590" y="110" width="34" height="70" rx="3" fill="#a85a6a" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="obj" data-i="0" tabindex="0" role="button" aria-label="La cerca eléctrica: Fail2Ban"><rect x="30" y="470" width="12" height="80" rx="3" fill="#8d6bc4" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="75" y="470" width="12" height="80" rx="3" fill="#8d6bc4" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="120" y="470" width="12" height="80" rx="3" fill="#8d6bc4" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="165" y="470" width="12" height="80" rx="3" fill="#8d6bc4" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M20 488h170M20 515h170" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" class="zap" style="stroke:#ffb000;stroke-width:4"/><path d="M105 440l-14 22h12l-8 20 24-29h-12l9-13z" fill="#ffd23f" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="num"><circle cx="60" cy="450" r="15"/><text x="60" y="455" text-anchor="middle">1</text></g></g><g class="obj" data-i="1" tabindex="0" role="button" aria-label="La puerta con cerradura: SSH endurecido"><rect x="418" y="404" width="64" height="106" rx="30" fill="#7a4fa3" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="466" cy="462" r="5" fill="#ffd23f" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="436" y="448" width="22" height="20" rx="3" fill="#ffd23f" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M440 448v-7a7 7 0 0 1 14 0v7" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="num"><circle cx="482" cy="404" r="15"/><text x="482" y="409" text-anchor="middle">2</text></g></g><g class="obj" data-i="2" tabindex="0" role="button" aria-label="El letrero de propiedad privada: Banners legales"><rect x="262" y="520" width="10" height="45" rx="3" fill="#8a5a3b" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="222" y="500" width="92" height="34" rx="5" fill="#fff" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><text x="268" y="522" text-anchor="middle" font-size="14" font-weight="700" fill="#c0265f" font-family="Quicksand,sans-serif">PRIVADO</text><g class="num"><circle cx="222" cy="500" r="15"/><text x="222" y="505" text-anchor="middle">3</text></g></g><g class="obj" data-i="3" tabindex="0" role="button" aria-label="Las ventanas selladas: Módulos deshabilitados"><rect x="250" y="262" width="74" height="74" rx="3" fill="#bfe3ff" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M287 262v74M250 299h74" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M244 274l86 20M244 322l86-20" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" style="stroke:#8a5a3b;stroke-width:11"/><g class="num"><circle cx="250" cy="262" r="15"/><text x="250" y="267" text-anchor="middle">4</text></g></g><g class="obj" data-i="4" tabindex="0" role="button" aria-label="Los casilleros personales: umask 027 y libpam-tmpdir"><rect x="342" y="268" width="30" height="84" rx="3" fill="#9d86d9" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M350 280h14M350 287h14" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="364" cy="315" r="3" fill="#ffd23f" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="374" y="268" width="30" height="84" rx="3" fill="#9d86d9" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M382 280h14M382 287h14" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="396" cy="315" r="3" fill="#ffd23f" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="406" y="268" width="30" height="84" rx="3" fill="#9d86d9" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M414 280h14M414 287h14" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="428" cy="315" r="3" fill="#ffd23f" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="num"><circle cx="343" cy="268" r="15"/><text x="343" y="273" text-anchor="middle">5</text></g></g><g class="obj" data-i="5" tabindex="0" role="button" aria-label="La trituradora de papel: Core dumps deshabilitados"><path d="M580 300h54v-34h-40z" fill="#fff" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M590 278h28M590 288h34" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="570" y="298" width="76" height="22" rx="3" fill="#6f7d99" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="578" y="320" width="60" height="36" rx="3" fill="#aab6cf" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M590 325v22M603 325v28M616 325v18M628 325v26" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="num"><circle cx="645" cy="278" r="15"/><text x="645" y="283" text-anchor="middle">6</text></g></g><g class="obj" data-i="6" tabindex="0" role="button" aria-label="La cámara de seguridad: auditd y acct"><path d="M690 262h-14v-24" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M690 250l48-12 8 28-48 12z" fill="#e8ecf5" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="742" cy="253" r="9" fill="#3b2a52" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle class="blink" cx="704" cy="262" r="4" fill="#ff2d55"/><g class="num"><circle cx="735" cy="230" r="15"/><text x="735" y="235" text-anchor="middle">7</text></g></g><g class="obj" data-i="7" tabindex="0" role="button" aria-label="La alarma antimanipulación: AIDE y debsums"><path d="M522 434v-14a26 26 0 0 1 52 0v14z" fill="#ff5a6e" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="512" y="434" width="72" height="14" rx="3" fill="#6f7d99" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M548 380v-1M515 392l-12-8M581 392l12-8M508 418h-14M588 418h14" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" class="blink" style="stroke:#ff5a6e;stroke-width:5;stroke-linecap:round"/><rect x="530" y="462" width="40" height="28" rx="3" fill="#fff" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M538 476l7 7 16-14" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="num"><circle cx="515" cy="390" r="15"/><text x="515" y="395" text-anchor="middle">8</text></g></g><g class="obj" data-i="8" tabindex="0" role="button" aria-label="El perro guardián: rkhunter"><path d="M770 500h80v40h-80z" fill="#d99a5b" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M780 540v22M840 540v22" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" style="stroke-width:9"/><path d="M850 505q28-8 18-34" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" style="stroke-width:7"/><circle cx="765" cy="482" r="30" fill="#d99a5b" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M742 465q-22 4-14 36l20-14zM786 462q24 0 18 38l-20-16z" fill="#8a5a3b" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="755" cy="478" r="3" fill="#3b2a52" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="775" cy="478" r="3" fill="#3b2a52" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M758 490h14l-7 8z" fill="#3b2a52" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="748" y="510" width="36" height="8" rx="3" fill="#e743a0" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="num"><circle cx="730" cy="455" r="15"/><text x="730" y="460" text-anchor="middle">9</text></g></g><g class="obj" data-i="9" tabindex="0" role="button" aria-label="Las reparaciones del techo: Actualizaciones"><path d="M262 235L320 130M292 240L346 140M274 214l30 5M287 190l30 6M300 166l30 7" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" style="stroke:#8a5a3b;stroke-width:6"/><rect x="352" y="152" width="52" height="30" rx="3" fill="#ffd23f" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M366 152v-9h24v9M352 165h52" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="num"><circle cx="372" cy="135" r="15"/><text x="372" y="140" text-anchor="middle">10</text></g></g><g class="obj" data-i="10" tabindex="0" role="button" aria-label="El inspector de la casa: Lynis"><circle cx="835" cy="345" r="22" fill="#ffd9b8" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M812 337q4-30 46 0z" fill="#493c9d" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M800 430q0-60 35-60t35 60z" fill="#493c9d" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="827" cy="345" r="2" fill="#3b2a52" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><circle cx="843" cy="345" r="2" fill="#3b2a52" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M827 354q8 7 16 0" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><rect x="778" y="380" width="38" height="48" rx="3" fill="#fff" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><path d="M786 392l4 4 8-8M786 410l4 4 8-8" fill="none" stroke="#3b2a52" stroke-width="2.5" stroke-linejoin="round" /><g class="num"><circle cx="862" cy="318" r="15"/><text x="862" y="323" text-anchor="middle">11</text></g></g></svg></div><div class="btns"><button type="button" id="ant">Anterior</button><button type="button" id="sig">Siguiente</button></div><div class="box ficha" id="ficha" aria-live="polite"></div></section><section class="mc-section"><div class="mc-heading"><small>02 / ORIGEN DE LAS MEDIDAS</small><h2>¿Por qué se implementó cada una?</h2></div><div style="text-align:center;font:700 14px Comfortaa,sans-serif">Medidas de la Fase 2</div><div class="mc-axes"><article class="mc-axis"><h3>Recomendación de Lynis</h3><p>• Actualizar paquetes vulnerables<br>• Deshabilitar core dumps (KRNL-5820)<br>• umask 027 (AUTH-9328)<br>• Nombre en /etc/hosts (NAME-4404)<br>• Protocolos y USB sin uso (NETW-3200, USB-1000)<br>• Banners (BANN-7126, 7130)<br>• Escáner rkhunter (HRDN-7230)<br>• Integridad con AIDE (FINT-4350)<br>• Fail2Ban (DEB-0880)*</p></article><article class="mc-axis"><h3>Requisito del plan</h3><p>• Linux Hardening (paso 6): actualizaciones, sin root, servicios mínimos y permisos<br>• Fail2Ban (paso 7)*<br>• Auditoría Lynis antes y después (paso 8)<br>• Registros de SSH (paso 25): nivel VERBOSE</p></article><article class="mc-axis"><h3>Otros factores</h3><p>• Buenas prácticas: ajustes extra de SSH<br>• Herramientas de apoyo: libpam-tmpdir, apt-listchanges, debsums, apt-show-versions, audit, acct<br>• Menor superficie de ataque: se quitó Postfix<br>• Prevención: copias de configuración antes de editar<br>• Operación: tmux para procesos largos</p></article></div><div class="mc-instructions">* Fail2Ban responde a dos motivos: lo recomendó Lynis y también es parte del plan.</div></section><section class="mc-section"><div class="mc-heading"><small>03 / LA PUERTA PRINCIPAL</small><h2>Configuración de SSH</h2><p>Se aplicó en un archivo propio que inicia con 01, se validó la sintaxis y se mantuvo otra terminal abierta por seguridad.</p></div><div class="mc-scroll"><table class="mc-table"><tr><th>Parámetro</th><th>Valor</th><th>Para qué</th></tr><tr><td>PermitRootLogin</td><td>no</td><td>Sin acceso directo de root</td></tr><tr><td>PasswordAuthentication / KbdInteractiveAuthentication</td><td>no</td><td>Sin contraseñas ni retos interactivos</td></tr><tr><td>PubkeyAuthentication</td><td>yes</td><td>Entrada con llave</td></tr><tr><td>AllowUsers</td><td>Usuarias autorizadas</td><td>Primero una; después se agregó a Dulce</td></tr><tr><td>MaxAuthTries</td><td>3 (antes 6)</td><td>Menos intentos</td></tr><tr><td>LoginGraceTime</td><td>30 s</td><td>Límite para autenticarse</td></tr><tr><td>ClientAliveInterval / CountMax</td><td>300 / 2</td><td>Cierra sesiones sin respuesta</td></tr><tr><td>X11, TCP y Agent Forwarding</td><td>no</td><td>Funciones que no se usan</td></tr><tr><td>MaxSessions</td><td>2</td><td>Límite por conexión</td></tr><tr><td>TCPKeepAlive</td><td>no</td><td>Se usa la comprobación propia de SSH</td></tr><tr><td>LogLevel</td><td>VERBOSE</td><td>Registros con más detalle</td></tr></table></div></section><section class="mc-section"><div class="mc-heading"><small>04 / RESULTADOS</small><h2>Antes y después</h2></div><div class="mc-axes"><article class="mc-axis"><h3>Lynis inicial: 60</h3><p>Puntuación de referencia antes del endurecimiento. Se repitió la auditoría al terminar.</p></article><article class="mc-axis"><h3>Falsos positivos</h3><p>Repositorio de seguridad: Lynis 3.0.9 no leía el formato .sources. Acceso root: rkhunter no consideraba la configuración efectiva de SSH.</p></article><article class="mc-axis"><h3>Prueba externa</h3><p>Con ufw limit, el puerto 22 pasó de open a filtered y volvió a open después de aproximadamente un minuto.</p></article></div><div class="mc-instructions"><strong>Por revisar:</strong> algunos parámetros del kernel siguieron marcados como DIFFERENT en la auditoría; no todos implican una vulnerabilidad. Antes de configurar WireGuard se respaldó la configuración y se calculó su hash SHA-256.</div></section><section class="mc-final"><h2>Cerrar, vigilar y volver a medir.</h2><p>AIDE y rkhunter quedaron con un estado de referencia para detectar cambios posteriores.</p></section>
+<p style="margin-top:25px"><a class="more" href="fase1.html">« Fase 1</a> &nbsp; <a class="more" href="infraestructura.html">Infraestructura y seguridad</a> &nbsp; <a class="more" href="fase3.html">Fase 3 »</a></p></div></main>
+<script src="js/config.js"></script><script src="js/shared.js"></script>
+<script>
+const T=[["La cerca eléctrica", "Fail2Ban", "Aleja a quien insiste en saltar.", "Tras 3 intentos fallidos en 10 minutos bloquea la IP durante 1 hora.", "Se podría intentar entrar una y otra vez."], ["La puerta con cerradura", "SSH endurecido", "Solo abre quien tiene la llave.", "Acceso con llave, sin root ni contraseñas, solo usuarias autorizadas.", "Alguien podría adivinar una contraseña."], ["El letrero de propiedad privada", "Banners legales", "Avisa que no se puede pasar.", "Muestra una advertencia antes de iniciar sesión.", "No quedaría claro que el acceso está restringido."], ["Las ventanas selladas", "Módulos deshabilitados", "Se cierran las ventanas que nadie usa.", "No se cargan dccp, sctp, rds, tipc ni el almacenamiento USB.", "Habría entradas abiertas sin necesidad."], ["Los casilleros personales", "umask 027 y libpam-tmpdir", "Cada habitante guarda sus cosas aparte.", "Permisos más estrictos y carpeta temporal propia para cada usuario.", "Un usuario podría ver o alterar archivos de otro."], ["La trituradora de papel", "Core dumps deshabilitados", "No deja papeles con secretos tirados.", "No se guardan copias de la memoria cuando un programa falla.", "Podrían quedar contraseñas o datos en esos archivos."], ["La cámara de seguridad", "auditd y acct", "Graba quién hizo qué.", "Registran actividad de usuarios, procesos y archivos.", "Costaría saber qué pasó y quién lo hizo."], ["La alarma antimanipulación", "AIDE y debsums", "Suena si alguien movió algo.", "Comparan huellas de los archivos para detectar cambios.", "Un archivo alterado pasaría inadvertido."], ["El perro guardián", "rkhunter", "Olfatea intrusos escondidos.", "Busca rootkits conocidos y archivos sospechosos.", "Un programa oculto podría quedarse dentro."], ["Las reparaciones del techo", "Actualizaciones", "Arregla goteras antes de que crezcan.", "Instala parches; apt-listchanges y apt-show-versions ayudan a revisarlos.", "Quedarían fallas ya conocidas."], ["El inspector de la casa", "Lynis", "Revisa todo y entrega una calificación.", "Audita el sistema y recomienda mejoras (inicial: 60).", "No habría forma de medir el avance."]];
+const objs=[...document.querySelectorAll('.obj')],ficha=document.getElementById('ficha');let n=0;
+function ver(i){
+  n=(i+T.length)%T.length;const t=T[n];
+  objs.forEach((o,k)=>o.classList.toggle('on',k===n));
+  ficha.innerHTML='<h3>'+(n+1)+'. '+t[0]+'</h3><span class="tool">'+t[1]+'</span><div class="tres"><div><b>En la casa</b>'+t[2]+'</div><div><b>En nuestro servidor</b>'+t[3]+'</div><div><b>Sin esta medida</b>'+t[4]+'</div></div>';
+}
+objs.forEach((o,k)=>{o.onclick=()=>ver(k);o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ver(k);}};});
+document.getElementById('ant').onclick=()=>ver(n-1);
+document.getElementById('sig').onclick=()=>ver(n+1);
+ver(0);
+</script>
+</body></html>

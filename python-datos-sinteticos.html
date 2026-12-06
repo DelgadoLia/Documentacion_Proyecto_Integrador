@@ -1,0 +1,253 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Datos sintéticos · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Datos sintéticos</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><h1 id="objetivo">Objetivo</h1>
+<p>Durante el desarrollo de Clue-me-in se generaron datos sintéticos
+para realizar pruebas del sistema sin utilizar información personal real
+ni depender inicialmente de los catálogos de las tiendas.</p>
+<p>Se generaron 100,049 registros distribuidos en 14 archivos CSV,
+respetando la estructura y las relaciones de la base de datos.</p>
+<h1 id="generación-de-datos">Generación de datos</h1>
+<p>Para este proceso se desarrolló el archivo
+backend/scripts/generar_datos.py, utilizando las librerías de Python
+random, csv, hashlib y datetime.</p>
+<p>El código se dividió en funciones, donde cada una genera una entidad
+diferente, como usuarios, productos, tiendas y outfits. También se
+utilizó una semilla (seed 42) para poder reproducir los mismos datos
+bajo las mismas condiciones.</p>
+<p>Desde la terminal de Visual Studio Code, con el entorno virtual
+activo, se ejecuta:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/datos-sinteticos/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/datos-sinteticos/captura-1.png" alt="Evidencia 1 de datos-sinteticos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/datos-sinteticos/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/datos-sinteticos/captura-2.png" alt="Evidencia 2 de datos-sinteticos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>4.3. Cantidad de registros generados</strong></p>
+<table>
+<colgroup>
+<col style="width: 63%"/>
+<col style="width: 36%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo CSV</th>
+<th>Registros</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Usuario</td>
+<td>6,000</td>
+</tr>
+<tr class="even">
+<td>Tienda</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Categoria</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Producto</td>
+<td>12,000</td>
+</tr>
+<tr class="odd">
+<td>Color</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Producto_Color</td>
+<td>24,000</td>
+</tr>
+<tr class="odd">
+<td>Talla</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Producto_Talla</td>
+<td>24,000</td>
+</tr>
+<tr class="odd">
+<td>Outfit</td>
+<td>8,000</td>
+</tr>
+<tr class="even">
+<td>Outfit_Producto</td>
+<td>16,000</td>
+</tr>
+<tr class="odd">
+<td>Outfit_Favorito</td>
+<td>3,000</td>
+</tr>
+<tr class="even">
+<td>Busqueda</td>
+<td>3,000</td>
+</tr>
+<tr class="odd">
+<td>Perfil_Corporal</td>
+<td>2,000</td>
+</tr>
+<tr class="even">
+<td>Calendario_Outfit</td>
+<td>2,000</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td><strong>100,049</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Para comprobar la cantidad de registros y el tamaño de cada archivo
+se puede ejecutar:</p>
+<p>Get-ChildItem data/sinteticos -Filter *.csv |</p>
+<p>ForEach-Object {</p>
+<p>[PSCustomObject]@{</p>
+<p>Archivo = $_.Name</p>
+<p>Registros = (Import-Csv $_.FullName).Count</p>
+<p>KB = [math]::Round($_.Length / 1KB, 2)</p>
+<p>}</p>
+<p>} | Format-Table -AutoSize</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/datos-sinteticos/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/datos-sinteticos/captura-3.png" alt="Evidencia 3 de datos-sinteticos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="validación-de-datos">Validación de datos</h1>
+<p>Se desarrolló el archivo backend/scripts/validar_datos.py para
+comprobar que los datos generados fueran correctos antes de
+utilizarlos.</p>
+<p>Las validaciones realizadas fueron:</p>
+<ul>
+<li><p>Cantidad correcta de registros por archivo.</p></li>
+<li><p>Claves primarias sin identificadores repetidos.</p></li>
+<li><p>Claves foráneas que hagan referencia a registros
+existentes.</p></li>
+<li><p>Combinaciones de relaciones sin duplicados.</p></li>
+</ul>
+<p>El comando utilizado fue:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 4</span>
+    <a href="assets/python/imagenes/datos-sinteticos/captura-4.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/datos-sinteticos/captura-4.png" alt="Evidencia 4 de datos-sinteticos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 4 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>Para la versión descrita del script, los CSV deben encontrarse
+directamente en data/. Se recomienda realizar esta comprobación en una
+copia del proyecto para no sobrescribir otros datos.</p>
+<p>Durante la validación inicial se obtuvo el mensaje:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 5</span>
+    <a href="assets/python/imagenes/datos-sinteticos/captura-5.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/datos-sinteticos/captura-5.png" alt="Evidencia 5 de datos-sinteticos" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 5 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="diferencia-entre-los-datos-sintéticos-y-los-datos-obtenidos-mediante-api">Diferencia
+entre los datos sintéticos y los datos obtenidos mediante API</h1>
+<p>En el proyecto se trabajó con dos tipos de datos, los cuales tienen
+diferentes propósitos.</p>
+<table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 31%"/>
+<col style="width: 45%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Datos sintéticos</th>
+<th>Datos obtenidos mediante API</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Origen</td>
+<td>Generados mediante Python.</td>
+<td>Recolectados mediante servicios externos de consulta de
+catálogos.</td>
+</tr>
+<tr class="even">
+<td>Información</td>
+<td>Simulada o ficticia.</td>
+<td>Información de productos reales.</td>
+</tr>
+<tr class="odd">
+<td>Finalidad</td>
+<td>Realizar pruebas y análisis.</td>
+<td>Alimentar el catálogo de la aplicación.</td>
+</tr>
+<tr class="even">
+<td>Usuarios</td>
+<td>Usuarios ficticios.</td>
+<td>No se recolectan usuarios de las tiendas.</td>
+</tr>
+<tr class="odd">
+<td>Productos</td>
+<td>Prendas simuladas.</td>
+<td>Prendas de tiendas reales.</td>
+</tr>
+<tr class="even">
+<td>Precios</td>
+<td>Generados artificialmente.</td>
+<td>Precios reportados por los catálogos.</td>
+</tr>
+<tr class="odd">
+<td>Costo de generación</td>
+<td>No requiere consultas externas.</td>
+<td>Puede consumir créditos o presupuesto de los proveedores.</td>
+</tr>
+<tr class="even">
+<td>Actualización</td>
+<td>Se ejecuta nuevamente el generador.</td>
+<td>Se realizan nuevas consultas a los proveedores.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Datos sintéticos</strong></p>
+<p>Generador de Python</p>
+<p>100,049 registros ficticios</p>
+<p>Pruebas y análisis</p>
+<p><strong>Datos de API externas</strong></p>
+<p>Catálogos de seis tiendas</p>
+<p>Productos, precios e imágenes reales</p>
+<p>Catálogo de la aplicación</p>
+<p>Los datos sintéticos se utilizaron principalmente durante las
+primeras etapas del desarrollo para comprobar el funcionamiento de las
+bases de datos, las relaciones, el procesamiento con Pandas y la
+generación de estadísticas.</p>
+<p>Posteriormente, se implementó la recolección de catálogos de
+Liverpool, Coppel, Zara, Shein, H&amp;M y Suburbia para trabajar con
+productos reales y ofrecer recomendaciones de outfits con prendas que
+las usuarias puedan consultar en las tiendas.</p>
+<p><strong>Es importante aclarar que las API externas se utilizan para
+obtener los productos, mientras que nuestra propia API REST,
+desarrollada en Python, permite que Flutter consulte la información
+almacenada en nuestras bases de datos.</strong></p>
+<p>Por lo tanto, los 100,049 registros sintéticos no representan la
+cantidad de productos reales disponibles en la aplicación.</p>
+<footer class="python-nav"><a href="python-estructura.html">← Anterior</a><a href="python-limpieza.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

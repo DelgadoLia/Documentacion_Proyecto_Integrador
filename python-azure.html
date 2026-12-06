@@ -1,0 +1,309 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Despliegue en Azure · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Despliegue en Azure</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>El backend de Clue-me-in se trasladó a una máquina virtual de Azure
+para que la API REST desarrollada en Python pudiera mantenerse en
+ejecución sin depender de la computadora local. Se utilizó Ubuntu 24.04
+LTS y acceso SSH mediante una clave, en coordinación con la
+configuración de red del equipo.</p>
+<h1 id="acceso-y-revisión-del-servidor">Acceso y revisión del
+servidor</h1>
+<p>Antes de instalar el backend se revisaron el sistema operativo, los
+permisos, Python, Git, la memoria y el espacio disponible. Se identificó
+que faltaba el componente necesario para crear correctamente el entorno
+virtual de Python y que inicialmente no se contaba con permisos
+sudo.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/azure/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-1.png" alt="Evidencia 1 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="preparación-del-entorno-python">Preparación del entorno
+Python</h1>
+<p>Una vez habilitados los permisos necesarios se instaló
+python3.12-venv. Esto permitió crear un entorno virtual independiente
+para instalar las dependencias sin modificar los paquetes de Python del
+sistema.</p>
+<p>sudo apt update<br/>
+sudo apt install -y python3.12-venv</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/azure/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-2.png" alt="Evidencia 2 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="repositorio-y-dependencias">Repositorio y dependencias</h1>
+<p>Se configuró una deploy key de GitHub para que la máquina virtual
+pudiera acceder al repositorio del proyecto. Se clonó el repositorio y
+se revisaron la rama, los archivos y la configuración del backend. Las
+claves no se reproducen en este documento.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/azure/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-3.png" alt="Evidencia 3 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>cd ~/clue-me-in/backend<br/>
+python3 -m venv .venv<br/>
+source .venv/bin/activate<br/>
+python -m pip install -r requirements.txt</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 4</span>
+    <a href="assets/python/imagenes/azure/captura-4.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-4.png" alt="Evidencia 4 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 4 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="section"></h1>
+<h1 id="verificación-y-arranque-de-fastapi">Verificación y arranque de
+FastAPI</h1>
+<p>Las dependencias incluyen FastAPI, Uvicorn, pandas, NumPy, conectores
+de bases de datos y herramientas de pruebas. Se utilizó pip check para
+revisar incompatibilidades y se inició Pytest. La captura muestra la
+recolección de pruebas, no su resultado final.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 5</span>
+    <a href="assets/python/imagenes/azure/captura-5.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-5.png" alt="Evidencia 5 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 5 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>La primera ejecución de Uvicorn se realizó en la interfaz local de la
+máquina virtual, utilizando el puerto 8000.</p>
+<p>cd ~/clue-me-in/backend<br/>
+source .venv/bin/activate<br/>
+PYTHONPATH="$PWD/.." python -m uvicorn clue_me_in.api.principal:app
+--host 127.0.0.1 --port 8000</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 6</span>
+    <a href="assets/python/imagenes/azure/captura-6.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-6.png" alt="Evidencia 6 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 6 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="variables-de-entorno-y-ejecución-permanente">Variables de
+entorno y ejecución permanente</h1>
+<p>Se preparó el archivo .env y se generó una clave JWT mediante el
+módulo secrets de Python, sin imprimir su valor. Se establecieron
+permisos restrictivos y se comprobó que Git ignorara el archivo.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 7</span>
+    <a href="assets/python/imagenes/azure/captura-7.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-7.png" alt="Evidencia 7 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 7 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>Para evitar que la API se detuviera al cerrar la terminal SSH, se
+configuró cluemein-api.service mediante systemd. El servicio permite
+gestionar el inicio, reinicio y registros del proceso de Python.</p>
+<p>sudo systemctl daemon-reload<br/>
+sudo systemctl enable --now cluemein-api<br/>
+sudo systemctl status cluemein-api --no-pager</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 8</span>
+    <a href="assets/python/imagenes/azure/captura-8.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-8.png" alt="Evidencia 8 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 8 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="nginx-como-proxy-inverso">15.6 Nginx como proxy inverso</h1>
+<p>Nginx se instaló para recibir las solicitudes y reenviarlas a
+Uvicorn. En la configuración inicial, proxy_pass apuntaba a
+127.0.0.1:8000. De esta forma el proceso Python no necesitaba escuchar
+directamente en una interfaz pública.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 9</span>
+    <a href="assets/python/imagenes/azure/captura-9.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-9.png" alt="Evidencia 9 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 9 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>sudo nginx -t<br/>
+sudo systemctl reload nginx</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 10</span>
+    <a href="assets/python/imagenes/azure/captura-10.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-10.png" alt="Evidencia 10 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 10 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="configuración-de-https-y-tls">Configuración de HTTPS y TLS</h1>
+<p>Se instaló Certbot para obtener un certificado de Let’s Encrypt. Se
+utilizó la validación HTTP-01 mediante webroot, preparando
+/var/www/letsencrypt para responder al desafío de validación. Durante
+esta etapa se restringieron las demás solicitudes HTTP.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 11</span>
+    <a href="assets/python/imagenes/azure/captura-11.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-11.png" alt="Evidencia 11 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 11 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 12</span>
+    <a href="assets/python/imagenes/azure/captura-12.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-12.png" alt="Evidencia 12 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 12 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>La configuración de los puertos 80/TCP para validación y 443/TCP para
+HTTPS se coordinó con el equipo de seguridad. WireGuard proporciona el
+acceso privado previsto; la política efectiva de red debe verificarse
+por separado.</p>
+<h1 id="certificado-y-acceso-mediante-vpn">Certificado y acceso mediante
+VPN</h1>
+<p>El certificado TLS se emitió para el dominio de Azure, con
+vencimiento registrado el 2 de marzo de 2027. HTTPS protege los datos en
+tránsito entre el cliente y Nginx; posteriormente Nginx reenvía la
+solicitud al backend Python.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 13</span>
+    <a href="assets/python/imagenes/azure/captura-13.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-13.png" alt="Evidencia 13 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 13 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 14</span>
+    <a href="assets/python/imagenes/azure/captura-14.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-14.png" alt="Evidencia 14 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 14 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="comprobación-desde-windows">Comprobación desde Windows</h1>
+<p>Se realizaron pruebas desde PowerShell para comprobar que el endpoint
+/estado respondiera mediante HTTPS. La evidencia muestra un intento
+fallido y una respuesta posterior satisfactoria al restablecer la
+conectividad. Se reportaron dificultades desde la red universitaria.</p>
+<p>curl.exe -i
+"https://cluemein.northcentralus.cloudapp.azure.com/estado"</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 15</span>
+    <a href="assets/python/imagenes/azure/captura-15.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-15.png" alt="Evidencia 15 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 15 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>La documentación interactiva estuvo disponible durante las pruebas
+iniciales, pero el corte del 4 de diciembre registra el bloqueo de
+/docs, /redoc y /openapi.json en producción. La captura siguiente
+corresponde únicamente a la etapa anterior al bloqueo.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 16</span>
+    <a href="assets/python/imagenes/azure/captura-16.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-16.png" alt="Evidencia 16 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 16 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><em>Swagger durante la etapa inicial, antes de restringir la
+documentación.</em></p>
+<h1 id="renovación-automática-y-orden-de-arranque">Renovación automática
+y orden de arranque</h1>
+<p>Se comprobó el temporizador certbot.timer y se preparó un hook de
+renovación que valida la configuración de Nginx antes de recargarlo.
+Esto permite utilizar el certificado renovado sin tener que realizar
+manualmente la recarga.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 17</span>
+    <a href="assets/python/imagenes/azure/captura-17.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-17.png" alt="Evidencia 17 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 17 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>También se configuró una dependencia de systemd para que Nginx
+arranque después de WireGuard.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 18</span>
+    <a href="assets/python/imagenes/azure/captura-18.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/azure/captura-18.png" alt="Evidencia 18 de azure" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 18 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="transición-del-backend-a-docker">Transición del backend a
+Docker</h1>
+<p>En una etapa posterior, el backend se trasladó a un contenedor Docker
+y el proxy inverso pasó a utilizar 127.0.0.1:8001. El entorno virtual y
+el repositorio se conservaron para tareas de automatización. El servicio
+anterior puede desactivarse después de verificar el funcionamiento del
+contenedor y HTTPS; no se confirmó su desactivación definitiva en los
+documentos proporcionados.</p>
+<p>Flujo inicial: cliente HTTPS -&gt; Nginx -&gt; Uvicorn (8000) -&gt;
+API Python.<br/>
+Flujo posterior: cliente HTTPS -&gt; Nginx -&gt; backend Docker (8001)
+-&gt; API Python.</p>
+<h2 id="comprobaciones-pendientes-o-reproducibles">Comprobaciones
+pendientes o reproducibles</h2>
+<p>Los siguientes comandos son de consulta y se ejecutan en Ubuntu
+mediante SSH. No modifican el despliegue.</p>
+<p>sudo systemctl is-active nginx certbot.timer<br/>
+sudo nginx -t<br/>
+sudo docker ps --filter name=cluemein-backend<br/>
+curl -i http://127.0.0.1:8001/estado<br/>
+sudo systemctl is-active cluemein-api.service</p>
+<p>Desde Windows PowerShell, con la conectividad autorizada, se puede
+verificar el estado HTTPS y el bloqueo de la documentación:</p>
+<p>curl.exe -i
+"https://cluemein.northcentralus.cloudapp.azure.com/estado"<br/>
+curl.exe -i
+"https://cluemein.northcentralus.cloudapp.azure.com/docs"</p>
+<p>Se espera una respuesta 200 en /estado y que la documentación no esté
+disponible en producción. No se incluyen capturas nuevas de estas
+comprobaciones porque no se ejecutaron durante la elaboración de este
+documento.</p>
+<footer class="python-nav"><a href="python-cors.html">← Anterior</a><a href="python-docker.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

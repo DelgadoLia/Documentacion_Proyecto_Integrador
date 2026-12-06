@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase 1 · Infraestructura segura · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<style>
+html{min-height:100%;overflow-y:auto!important;scroll-behavior:smooth}
+body.inner{min-height:100vh;height:auto!important;overflow-x:hidden;overflow-y:auto!important}
+body.inner main{min-height:100vh;height:auto!important;overflow:visible!important}
+.mc-container{max-width:1200px;margin:auto;padding:20px 30px 65px}
+.mc-poster{min-height:380px;padding:28px 35px;margin-bottom:55px;border-radius:5px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(145deg,#493c9d,#963b9c 38%,#e743a0 72%,#ffb28b)}
+.mc-poster::after{content:"✳";position:absolute;right:20px;top:5px;font-size:260px;line-height:1;color:rgba(255,255,255,.13);transform:rotate(-15deg);pointer-events:none}
+.mc-poster-top,.mc-poster-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;font:700 10px Quicksand,sans-serif;letter-spacing:1.5px}
+.mc-poster-title{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,115px);font-weight:700;line-height:.85;letter-spacing:-3px}
+.mc-poster-title span{display:block}
+.mc-poster-title span:last-child{color:#ffd5a0;font-style:italic}
+.mc-poster-bottom a{color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px}
+.mc-section{margin:55px 0 25px}
+.mc-heading{margin-bottom:22px}
+.mc-heading small{display:block;color:#b15b91;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px}
+.mc-heading h2{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;margin:0 0 12px}
+.mc-heading p{max-width:800px;font-size:13px;line-height:1.9;opacity:.85}
+.mc-intro{padding:28px;border-radius:18px;background:linear-gradient(120deg,#f5e4f1,#eee3fa);color:#17122b;margin-bottom:20px}
+.mc-intro h3,.mc-axis h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 10px}
+.mc-intro p{font-size:13px;line-height:1.95;margin:0}
+.mc-instructions{padding:22px 25px;margin:18px 0;border-left:5px solid #e743a0;background:#fff0f7;color:#17122b;border-radius:0 14px 14px 0;font-size:12px;line-height:1.9}
+.mc-axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.mc-axis{padding:18px;background:#e7dafa;color:#17122b;border-radius:14px}
+.mc-axis:nth-child(2){background:#f8e1b9}
+.mc-axis:nth-child(3){background:#cceee7}
+.mc-axis p{font-size:12px;line-height:1.8;margin:0}
+.mc-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;background:#fff8fc;color:#17122b}
+.mc-table th,.mc-table td{border:1px solid #e8b6d1;padding:10px 12px;text-align:left;vertical-align:top}
+.mc-table th{background:#f7d5e9}
+.mc-scroll{overflow-x:auto}
+.castle{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:#fff8fc;color:#17122b;border:1.5px solid #dcb4d2;border-radius:15px;box-shadow:5px 5px 0 #e9b4d5;font-family:Quicksand,sans-serif}
+.stage{position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#c9d8ff,#f3c8ff 60%,#ffd1e8)}
+.stage svg{display:block;width:100%;height:auto}
+.layer{cursor:pointer;outline:none;transition:opacity .25s,filter .25s}
+.stage.focus .layer{opacity:.38}
+.stage.focus .layer.on{opacity:1;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #e743a0)}
+.tip{position:absolute;z-index:3;width:250px;padding:12px 14px;border:1.5px solid #17122b;border-radius:12px;background:#fff;font-size:11px;line-height:1.6;pointer-events:none;display:none}
+.tip b{display:block;font:700 13px Comfortaa,sans-serif;margin-bottom:5px}
+.tip ul,.panel ul{margin:0;padding-left:17px}
+.panel{padding:18px;font-size:12px;line-height:1.7}
+.panel h3{font:700 17px Comfortaa,sans-serif;margin:0 0 10px}
+.panel li{margin-bottom:6px}
+.done{display:inline-block;background:#c8f560;border-radius:99px;padding:0 7px;font-size:10px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.btns button{font:700 12px Quicksand,sans-serif;background:#f8d9eb;color:#17122b;border:1px solid #d79abf;border-radius:20px;padding:8px 14px;cursor:pointer}
+.btns button.on{background:#e743a0;color:#fff;border-color:#17122b}
+.btns button:focus-visible,.layer:focus-visible{outline:3px solid #e743a0}
+.mc-final{padding:32px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#f4d9e9,#e8def7);color:#17122b;margin-top:40px}
+.mc-final h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0 0 10px}
+.mc-final p{max-width:700px;margin:auto;font-size:12px;line-height:1.9}
+@media(max-width:980px){.castle{grid-template-columns:1fr}}
+@media(max-width:700px){.mc-axes{grid-template-columns:1fr}.tip{display:none!important}}
+@media(max-width:550px){.mc-container{padding:12px 15px 45px}.mc-poster{min-height:320px;padding:22px}.mc-poster-title{font-size:54px}.mc-poster-top,.mc-poster-bottom{font-size:8px}}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.visible{opacity:1;transform:none}
+.mc-poster::after{animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(345deg)}}
+.mc-poster-title span{animation:up .8s both}
+.mc-poster-title span:nth-child(2){animation-delay:.15s}
+.mc-poster-title span:nth-child(3){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(35px)}}
+.mc-axis{transition:transform .25s,box-shadow .25s}
+.mc-axis:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:5px 6px 0 #e9b4d5}
+.mc-table tr:hover td{background:#ffeaf5}
+.js .castle .layer{translate:0 -40px;scale:1;visibility:hidden}
+.js .castle.built .layer{translate:0 0;visibility:visible;animation:drop .7s backwards}
+.layer[data-i="0"]{animation-delay:0s!important}.layer[data-i="1"]{animation-delay:.25s!important}.layer[data-i="2"]{animation-delay:.5s!important}.layer[data-i="3"]{animation-delay:.75s!important}.layer[data-i="4"]{animation-delay:1s!important}
+@keyframes drop{from{opacity:0;translate:0 -60px}}
+.flag{animation:wave 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes wave{to{transform:skewY(9deg) scaleX(.85)}}
+.water{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:22 30;animation:flow 3s linear infinite;pointer-events:none}
+@keyframes flow{to{stroke-dashoffset:-104}}
+.panel ul li{animation:in .4s both}
+.panel li:nth-child(2){animation-delay:.07s}.panel li:nth-child(3){animation-delay:.14s}.panel li:nth-child(4){animation-delay:.21s}.panel li:nth-child(n+5){animation-delay:.28s}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+#attack{background:#17122b;color:#fff}
+#msg{font:700 13px Quicksand,sans-serif;min-height:20px}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+
+.flow{display:grid;grid-template-columns:1fr;gap:14px;padding:20px}
+.chain{display:flex;align-items:center;gap:6px}
+.node{flex:1;text-align:center;padding:14px 6px;border:1.5px solid #17122b;border-radius:12px;background:#fff;font:700 12px Quicksand,sans-serif}
+.node.fw{background:#ffd1e8}
+.node.hit{background:#c8f560}.node.stop{background:#ff8f8f}
+.arr{font-weight:700}
+#res{font:700 13px Quicksand,sans-serif;min-height:44px;line-height:1.6;margin:0}
+pre{background:#17122b;color:#c8f560;padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:12px;line-height:1.8}
+@media(max-width:600px){.chain{flex-direction:column}.node{width:100%;box-sizing:border-box}.arr{transform:rotate(90deg)}}
+</style></head><body class="inner"><aside id="side"></aside><main>
+<header class="hdr"><div class="crumb">Clue-me-in / Seguridad en Sistemas de Cómputo I</div><h1>Infraestructura segura</h1><p>Fase 1: preparar el servidor antes de exponer servicios.</p></header>
+<div class="mc-container">
+<section class="mc-poster"><div class="mc-poster-top"><span>CLUE-ME-IN</span><span>FASE 1 · PASOS 0 A 5</span></div>
+<div class="mc-poster-title"><span>INFRA</span><span>ESTRUCTURA</span><span>SEGURA.</span></div>
+<div class="mc-poster-bottom"><span>NMAP · NSG · DNS · SSH · UFW · REGISTROS</span><a href="#p0">EXPLORAR ↓</a></div></section>
+<div id="p0"></div><section class="mc-section"><div class="mc-heading"><small>PASO 0</small><h2>Escaneo inicial con Nmap</h2><p>Guarda el estado "antes" del endurecimiento, para compararlo en el paso 24.</p></div><div class="mc-axes"><article class="mc-axis"><h3>Desde fuera</h3><p>Solo el puerto 22/TCP (OpenSSH 9.6p1) estaba accesible. Los otros 65,534 puertos TCP aparecieron filtrados.</p></article><article class="mc-axis"><h3>Desde dentro</h3><p>sshd escuchaba en las interfaces de red; los demás servicios identificados, solo en interfaces locales.</p></article><article class="mc-axis"><h3>Firewall</h3><p>UFW estaba inactivo: aún no había políticas administradas con esta herramienta.</p></article></div></section><section class="mc-section"><div class="mc-heading"><small>PASO 1</small><h2>NSG de Azure</h2><p>El Network Security Group <strong>vm-cluemein-nsg</strong> filtra el tráfico en la nube. Se agregó la regla AllowWireGuard.</p></div><div class="mc-scroll"><table class="mc-table"><tr><th>Prioridad</th><th>Regla</th><th>Puerto</th><th>Origen</th><th>Acción</th></tr><tr><td>100</td><td>SSH</td><td>22/TCP</td><td>IP del administrador</td><td>Permitir</td></tr><tr><td>110</td><td>AllowWireGuard</td><td>51820/UDP</td><td>My IP (equipo anfitrión)</td><td>Permitir</td></tr></table></div><div class="mc-instructions">Azure mantiene además reglas predeterminadas: AllowVnetInBound, AllowAzureLoadBalancerInBound y DenyAllInBound. Los puertos 80 y 443 <strong>no</strong> se habilitaron porque todavía no hay un servicio web.</div></section><section class="mc-section"><div class="mc-heading"><small>PASO 2</small><h2>IP estática y etiqueta DNS</h2></div><div class="mc-axes"><article class="mc-axis"><h3>IP estática</h3><p>IP pública con SKU Standard y asignación Static: se conserva mientras exista el recurso.</p></article><article class="mc-axis"><h3>Etiqueta DNS</h3><p>cluemein.northcentralus.cloudapp.azure.com, que servirá también para el certificado TLS con Let's Encrypt.</p></article><article class="mc-axis"><h3>Verificación</h3><p>nslookup resolvió el nombre a la IP pública y se comprobó la conexión SSH usando el nombre.</p></article></div></section><section class="mc-section"><div class="mc-heading"><small>PASO 3</small><h2>SSH con llaves</h2><p>Elegir llave pública al crear la VM no garantiza que la contraseña esté deshabilitada, así que se revisó la configuración efectiva.</p></div><div class="mc-scroll"><table class="mc-table"><tr><th>Parámetro</th><th>Resultado</th></tr><tr><td>pubkeyauthentication</td><td>Habilitada</td></tr><tr><td>passwordauthentication</td><td>Deshabilitada</td></tr><tr><td>maxauthtries</td><td>6</td></tr></table></div><div class="mc-instructions"><strong>Prueba:</strong> se intentó entrar forzando contraseña desde otra terminal y el servidor rechazó la conexión.</div></section><section class="mc-section"><div class="mc-heading"><small>PASO 4</small><h2>UFW: el portero del servidor</h2><p>UFW es una forma sencilla de administrar el firewall de Linux. Sigue el mínimo privilegio: se bloquea todo lo que entra, salvo lo autorizado.</p></div><div class="mc-instructions">Elige un tipo de tráfico y observa por dónde pasa. El NSG filtra en Azure y UFW filtra dentro de la máquina.</div><div class="box flow"><div class="chain"><div class="node" id="n0">🌐 <span id="org">Internet</span></div><span class="arr">→</span><div class="node fw" id="n1">☁ NSG (Azure)</div><span class="arr">→</span><div class="node fw" id="n2">🛡 UFW</div><span class="arr">→</span><div class="node" id="n3">🖥 VM</div></div>
+<div class="btns" id="casos"></div><p id="res" aria-live="polite">Selecciona un caso.</p></div><div class="mc-axes"><article class="mc-axis"><h3>deny incoming</h3><p>Lo que entra sin una regla que lo autorice se bloquea.</p></article><article class="mc-axis"><h3>allow outgoing</h3><p>Las conexiones que inicia la VM pueden salir.</p></article><article class="mc-axis"><h3>deny routed</h3><p>La VM no reenvía tráfico entre interfaces sin autorización.</p></article></div><pre>sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw default deny routed
+sudo ufw limit 22/tcp
+sudo ufw logging medium
+sudo ufw enable
+sudo ufw status verbose</pre><div class="mc-instructions"><strong>limit</strong> frena intentos repetidos desde un mismo origen. La excepción de SSH se agregó <strong>antes</strong> de activar el firewall, y una tercera sesión SSH confirmó que no se perdió el acceso.</div></section><section class="mc-section"><div class="mc-heading"><small>PASO 5</small><h2>Registros del firewall</h2><p>Con nivel medium se observan los eventos en tiempo real:</p></div><pre>sudo journalctl -k -f | grep UFW</pre><pre>Nov 16 14:11:30 vm-cluemein kernel: [UFW AUDIT] IN= OUT=eth0 SRC=172.16.0.4 DST=168.63.129.16 LEN=120 TTL=64 PROTO=UDP SPT=50866 DPT=53</pre><div class="mc-scroll"><table class="mc-table"><tr><th>Campo</th><th>Significado</th></tr><tr><td>UFW AUDIT</td><td>Registrado para auditoría; no confirma si se permitió o bloqueó</td></tr><tr><td>OUT=eth0</td><td>Sale por la interfaz eth0</td></tr><tr><td>SRC / DST</td><td>Origen (la VM) y destino (IP virtual de Azure)</td></tr><tr><td>PROTO / DPT</td><td>UDP al puerto 53: compatible con una consulta DNS</td></tr></table></div><div class="mc-instructions"><strong>Guía de análisis:</strong> ¿qué IP se repite?, ¿a qué puertos va?, ¿cuántas veces y en qué intervalo?, ¿la inició la VM?, ¿se permitió, bloqueó o solo se auditó? Una IP desconocida no es por sí sola un ataque: primero se reúne evidencia.</div><div class="mc-instructions">También se instaló <strong>Conntrack</strong>, que sigue el estado de las conexiones (nuevas, establecidas y relacionadas).</div></section><section class="mc-final"><h2>Primero cerrar, después abrir lo necesario.</h2><p>La Fase 1 deja registrado el estado inicial, restringe el acceso y activa el firewall antes de desplegar servicios.</p></section>
+<p style="margin-top:25px"><a class="more" href="infraestructura.html">« Volver a infraestructura y seguridad</a></p></div></main>
+<script src="js/config.js"></script><script src="js/shared.js"></script>
+<script>
+/* [botón, origen, nodo donde termina, permitido, explicación] */
+const CASOS=[
+['SSH del administrador','Administrador',3,true,'✅ SSH (22/TCP): el NSG admite la IP del administrador y UFW lo permite, con límite de intentos.'],
+['SSH de un desconocido','Desconocido',1,false,'⛔ El NSG lo detiene en la nube porque su IP no está autorizada.'],
+['Web (80 o 443)','Internet',1,false,'⛔ El NSG no tiene regla para 80 ni 443: todavía no hay servicio web.'],
+['La VM consulta DNS','Destino (DNS)',0,true,'✅ Tráfico saliente: va de la VM hacia fuera y UFW lo permite (allow outgoing).']];
+const N=[0,1,2,3].map(i=>document.getElementById('n'+i)),res=document.getElementById('res'),cont=document.getElementById('casos');
+let t=[];
+CASOS.forEach(c=>{
+  const bt=document.createElement('button');bt.type='button';bt.textContent=c[0];cont.appendChild(bt);
+  bt.onclick=()=>{
+    t.forEach(clearTimeout);t=[];N.forEach(n=>n.classList.remove('hit','stop'));
+    [...cont.children].forEach(x=>x.classList.toggle('on',x===bt));
+    document.getElementById('org').textContent=c[1];res.textContent='Viajando…';
+    const salida=c[2]===0,ruta=salida?[3,2,1,0]:[0,1,2,3].slice(0,c[2]+1);
+    ruta.forEach((n,k)=>t.push(setTimeout(()=>{
+      const fin=k===ruta.length-1;N[n].classList.add(fin&&!c[3]?'stop':'hit');if(fin)res.textContent=c[4];
+    },k*500)));
+  };
+});
+</script></body></html>

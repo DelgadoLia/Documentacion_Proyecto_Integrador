@@ -1,0 +1,682 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estimación de costos · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / General</div><h1>Estimación de costos</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><h1 class="TOC-Heading" id="índice">Índice</h1>
+<p><a href="#identificación-de-elementos">Identificación de elementos
+<span>2</span></a></p>
+<p><a href="#_Toc247327674">Identificación de elementos (continuación)
+<span>2</span></a></p>
+<p><a href="#estimación-por-escenarios">Estimación por escenarios
+<span>4</span></a></p>
+<p><a href="#cálculos-de-puntos-de-función-sin-ajustar">Cálculos de
+puntos de función sin ajustar <span>5</span></a></p>
+<p><a href="#factor-de-ajuste-fi">Factor de Ajuste (Fi)
+<span>6</span></a></p>
+<p><a href="#puntos-de-función">Puntos de función <span>7</span></a></p>
+<p><a href="#cálculo-del-esfuerzo">Cálculo del esfuerzo
+<span>7</span></a></p>
+<p><a href="#estimación-del-costo">Estimación del costo
+<span>8</span></a></p>
+<p><a href="#costo-del-desarrollo">Costo del desarrollo
+<span>8</span></a></p>
+<p><a href="#recursos-de-software-y-desarrollo">Recursos de software y
+desarrollo <span>8</span></a></p>
+<p><a href="#costo-de-infraestructura-durante-el-desarrollo">Costo de
+infraestructura durante el desarrollo <span>9</span></a></p>
+<p><a href="#costo-mensual-estimado-en-producción">Costo mensual
+estimado en producción <span>10</span></a></p>
+<p><a href="#interpretación-de-resultados">Interpretación de resultados
+<span>11</span></a></p>
+<p><a href="#referencias-y-bases-de-estimación">Referencias y bases de
+estimación <span>11</span></a></p>
+<h1 id="section"></h1>
+<h1 id="identificación-de-elementos">Identificación de elementos</h1>
+<p>Clue-me-in es una aplicación de recomendaciones de outfits con
+catálogo de varias tiendas, desarrollada con Flutter, una API REST en
+Python y bases de datos distribuidas. Se considera la funcionalidad del
+sistema completo, no cada endpoint, tabla física, réplica o archivo de
+código por separado.</p>
+<p><strong>Entradas Externas (EE): 12</strong></p>
+<ol type="1">
+<li><p>Registrar cuenta</p></li>
+<li><p>Iniciar sesión</p></li>
+<li><p>Guardar o actualizar medidas corporales</p></li>
+<li><p>Eliminar medidas corporales</p></li>
+<li><p>Crear outfit</p></li>
+<li><p>Eliminar outfit</p></li>
+<li><p>Agregar favorito (producto, tienda u outfit)</p></li>
+<li><p>Eliminar favorito</p></li>
+<li><p>Guardar o actualizar evento del calendario</p></li>
+<li><p>Eliminar evento del calendario</p></li>
+<li><p>Importar y normalizar catálogo externo</p></li>
+<li><p>Cargar resultados analíticos</p></li>
+</ol>
+<p><strong>Salidas Externas (SE): 7</strong></p>
+<ol type="1">
+<li><p>Generar recomendaciones de outfits por reglas</p></li>
+<li><p>Resumen analítico de catálogos</p></li>
+<li><p>Estadísticas de búsquedas</p></li>
+<li><p>Estadísticas de favoritos</p></li>
+<li><p>Reporte de procesamiento del catálogo</p></li>
+<li><p>Productos por tienda (agregación)</p></li>
+<li><p>Generar gráficas de análisis (proceso agrupado)</p></li>
+</ol>
+<p><strong>Consultas Externas (CE): 12</strong></p>
+<ol type="1">
+<li><p>Consultar perfil</p></li>
+<li><p>Consultar medidas corporales</p></li>
+<li><p>Consultar outfits</p></li>
+<li><p>Consultar favoritos</p></li>
+<li><p>Consultar calendario</p></li>
+<li><p>Consultar tiendas</p></li>
+<li><p>Consultar categorías</p></li>
+<li><p>Consultar productos y aplicar filtros</p></li>
+<li><p>Consultar detalle de producto</p></li>
+<li><p>Consultar productos por tienda</p></li>
+<li><p>Consultar colores</p></li>
+<li><p>Consultar tallas y guías de tallas</p></li>
+</ol>
+<p><strong>Archivos Lógicos Internos (ALI): 12</strong></p>
+<ol type="1">
+<li><p>Usuarios y autenticación</p></li>
+<li><p>Perfil corporal</p></li>
+<li><p>Tiendas</p></li>
+<li><p>Categorías</p></li>
+<li><p>Productos y relaciones de colores/tallas</p></li>
+<li><p>Catálogos de colores y tallas</p></li>
+<li><p>Outfits y sus prendas</p></li>
+<li><p>Favoritos</p></li>
+<li><p>Calendario de outfits</p></li>
+<li><p>Búsquedas</p></li>
+<li><p>Resultados analíticos en MongoDB</p></li>
+<li><p>Control de recolecciones y presupuesto</p></li>
+</ol>
+<p><strong>Archivos de Interfaz Externa (AIE): 1.</strong></p>
+<p>Catálogo externo multitienda, considerado un grupo lógico de datos
+mantenidos por proveedores y consultados por el recolector. La copia
+normalizada propia se mantiene en ALI; no se cuentan seis APIs como seis
+archivos por defecto.</p>
+<p>El estado técnico de la API, TLS, VPN, Docker, replicación,
+fragmentación, pruebas y CI no se suman como funciones de negocio
+independientes; su influencia se refleja en el ajuste técnico y en los
+costos. La foto sincronizada y las funciones no verificadas no se
+consideran nuevas funciones terminadas. Los grupos anteriores incluyen
+procesos implementados o reportados, con validación final pendiente en
+algunos casos.</p>
+<h1 id="estimación-por-escenarios">Estimación por escenarios</h1>
+<p>Se utiliza la misma expresión ponderada del documento de referencia:
+S = (Sopt + 4Sm + Spes) / 6. Los extremos son supuestos de alcance, no
+conteos observados. Se redondea al entero más cercano.</p>
+<table>
+<colgroup>
+<col style="width: 19%"/>
+<col style="width: 20%"/>
+<col style="width: 19%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dominio</th>
+<th>Optimista</th>
+<th>Más probable</th>
+<th>Pesimista</th>
+<th>Estimado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EE</td>
+<td>10</td>
+<td>12</td>
+<td>14</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>SE</td>
+<td>5</td>
+<td>7</td>
+<td>9</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>CE</td>
+<td>10</td>
+<td>12</td>
+<td>14</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>ALI</td>
+<td>10</td>
+<td>12</td>
+<td>14</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>AIE</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Tabla 1. Estimación por escenarios.</p>
+<p>EE: S = (10 + 4(12) + 14) / 6 = 12</p>
+<p>SE: S = (5 + 4(7) + 9) / 6 = 7</p>
+<p>CE: S = (10 + 4(12) + 14) / 6 = 12</p>
+<p>ALI: S = (10 + 4(12) + 14) / 6 = 12</p>
+<p>AIE: S = (0 + 4(1) + 2) / 6 = 1</p>
+<p>Los escenarios contemplan cambios en la agrupación de funciones y
+datos, así como el alcance de la integración externa. El escenario
+probable corresponde al inventario identificado. No se multiplica el
+tamaño por el número de plataformas Flutter ni por el número de nodos de
+PostgreSQL.</p>
+<h1 id="cálculos-de-puntos-de-función-sin-ajustar">Cálculos de puntos de
+función sin ajustar</h1>
+<p>Se conserva la clasificación simple, promedio y compleja del método
+de referencia. Los pesos son los convencionales del método; la
+complejidad se aproxima por datos, relaciones y procesamiento, sin un
+inventario exhaustivo DET/FTR/RET.</p>
+<table>
+<colgroup>
+<col style="width: 24%"/>
+<col style="width: 24%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dominio</th>
+<th>Simple</th>
+<th>Promedio</th>
+<th>Complejo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EE</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>SE</td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>CE</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>ALI</td>
+<td>7</td>
+<td>10</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>AIE</td>
+<td>5</td>
+<td>7</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Tabla 2. Pesos de complejidad sin ajuste.</p>
+<p>EE: promedio por validaciones, persistencia y relaciones.</p>
+<p>SE: complejas por recomendaciones, agregaciones y gráficas.</p>
+<p>CE: promedio por filtros, relaciones y control de acceso.</p>
+<p>ALI: promedio por grupos de datos relacionados.</p>
+<p>AIE: promedio por normalización de datos externos.</p>
+<p>Se usa un nivel representativo por dominio, como en el ejemplo
+académico, no una clasificación individual certificada.</p>
+<table>
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 17%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dominio</th>
+<th>Conteo</th>
+<th>Simple</th>
+<th>Promedio</th>
+<th>Complejo</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EE</td>
+<td>12</td>
+<td>—</td>
+<td>4</td>
+<td>—</td>
+<td>48</td>
+</tr>
+<tr class="even">
+<td>SE</td>
+<td>7</td>
+<td>—</td>
+<td>—</td>
+<td>7</td>
+<td>49</td>
+</tr>
+<tr class="odd">
+<td>CE</td>
+<td>12</td>
+<td>—</td>
+<td>4</td>
+<td>—</td>
+<td>48</td>
+</tr>
+<tr class="even">
+<td>ALI</td>
+<td>12</td>
+<td>—</td>
+<td>10</td>
+<td>—</td>
+<td>120</td>
+</tr>
+<tr class="odd">
+<td>AIE</td>
+<td>1</td>
+<td>—</td>
+<td>7</td>
+<td>—</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td>44</td>
+<td></td>
+<td></td>
+<td></td>
+<td>272</td>
+</tr>
+</tbody>
+</table>
+<p>Tabla 3. Complejidad sin ajuste.</p>
+<p>PF sin ajustar = 48 + 49 + 48 + 120 + 7 = 272.</p>
+<h1 id="factor-de-ajuste-fi">Factor de Ajuste (Fi)</h1>
+<p>Se evalúan las 14 características del modelo de referencia en una
+escala de 0 a 5. Los valores son estimaciones justificadas por la
+arquitectura del proyecto.</p>
+<table>
+<colgroup>
+<col style="width: 34%"/>
+<col style="width: 31%"/>
+<col style="width: 34%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Valor</th>
+<th>Justificación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Respaldo y recuperación</td>
+<td>4</td>
+<td>Réplicas y snapshots previstos; recuperación por verificar.</td>
+</tr>
+<tr class="even">
+<td>Comunicaciones de datos</td>
+<td>5</td>
+<td>HTTPS, VPN, SSH y API REST.</td>
+</tr>
+<tr class="odd">
+<td>Procesamiento distribuido</td>
+<td>5</td>
+<td>Nodos, fragmentación y replicación.</td>
+</tr>
+<tr class="even">
+<td>Desempeño</td>
+<td>4</td>
+<td>Filtros, recomendaciones y consultas.</td>
+</tr>
+<tr class="odd">
+<td>Entorno con carga operativa</td>
+<td>3</td>
+<td>VM compartida; carga productiva no medida.</td>
+</tr>
+<tr class="even">
+<td>Entrada de datos en línea</td>
+<td>5</td>
+<td>Registro, perfil, favoritos y calendario.</td>
+</tr>
+<tr class="odd">
+<td>Entrada en varias pantallas</td>
+<td>4</td>
+<td>Flujos de perfil y preferencias.</td>
+</tr>
+<tr class="even">
+<td>Actualización en línea de ALI</td>
+<td>5</td>
+<td>Escrituras desde API.</td>
+</tr>
+<tr class="odd">
+<td>Complejidad de entradas/salidas</td>
+<td>4</td>
+<td>Catálogo y analítica.</td>
+</tr>
+<tr class="even">
+<td>Procesamiento interno complejo</td>
+<td>5</td>
+<td>Reglas, limpieza y enrutamiento.</td>
+</tr>
+<tr class="odd">
+<td>Reutilización</td>
+<td>4</td>
+<td>Módulos Python y componentes Flutter.</td>
+</tr>
+<tr class="even">
+<td>Conversión e instalación</td>
+<td>4</td>
+<td>Docker, CSV y despliegue Azure.</td>
+</tr>
+<tr class="odd">
+<td>Instalaciones múltiples</td>
+<td>3</td>
+<td>Multiplataforma; no múltiples organizaciones verificadas.</td>
+</tr>
+<tr class="even">
+<td>Facilidad de cambio y uso</td>
+<td>4</td>
+<td>API modular y UI Flutter.</td>
+</tr>
+</tbody>
+</table>
+<p>Tabla 4. Factor de ajuste de Clue-me-in.</p>
+<p>Suma de Fi = 59.</p>
+<h1 id="puntos-de-función">Puntos de función</h1>
+<p><strong>PF = Conteo total × (0.65 + 0.01 × ΣFi)</strong></p>
+<p>PF = 272 × (0.65 + 0.01 × 59)</p>
+<p><strong>PF = 272 × 1.24 = 337.28</strong></p>
+<h1 id="cálculo-del-esfuerzo">Cálculo del esfuerzo</h1>
+<p>Se utiliza la productividad de referencia de 10 PF por persona-mes,
+igual que en Mi Aula Digital. No se dispone de una medición histórica
+propia de horas por PF.</p>
+<p>Esfuerzo = 337.28 / 10 = 33.728 persona-mes</p>
+<p>Duración teórica con cuatro integrantes = 33.728 / 4 = 8.43 meses</p>
+<p>La duración supone dedicación equivalente a tiempo completo y reparto
+uniforme. No representa el calendario académico real ni horas
+registradas. El esfuerzo incluye el valor funcional estimado del
+sistema; el trabajo técnico de infraestructura y documentación se
+considera en el ajuste, sin sumar horas no registradas.</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 32%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Escenario de productividad</th>
+<th>Persona-mes</th>
+<th>Costo laboral MXN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15 PF/persona-mes</td>
+<td>22.49</td>
+<td>$224,853.33</td>
+</tr>
+<tr class="even">
+<td>10 PF/persona-mes</td>
+<td>33.73</td>
+<td>$337,280.00</td>
+</tr>
+<tr class="odd">
+<td>7 PF/persona-mes</td>
+<td>48.18</td>
+<td>$481,828.57</td>
+</tr>
+</tbody>
+</table>
+<p>Tabla 5. Sensibilidad del esfuerzo (supuestos).</p>
+<h1 id="estimación-del-costo">Estimación del costo</h1>
+<h2 id="costo-del-desarrollo">Costo del desarrollo</h2>
+<p>Se conserva el salario supuesto de $10,000 MXN mensuales por
+desarrollador del documento de referencia. No corresponde a un salario
+pagado a las alumnas.</p>
+<p><strong>Costo = 33.728 × $10,000 = $337,280.00 MXN</strong></p>
+<p>El equipo realizó el desarrollo como actividad académica. El valor
+anterior representa el costo equivalente de contratar el esfuerzo
+estimado, no el desembolso efectivo.</p>
+<h2 id="recursos-de-software-y-desarrollo">Recursos de software y
+desarrollo</h2>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Recurso</th>
+<th>Uso</th>
+<th>Costo de licencia considerado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python, FastAPI, Pandas, Matplotlib</td>
+<td>API, limpieza, reglas y analítica</td>
+<td>$0</td>
+</tr>
+<tr class="even">
+<td>Flutter y Dart</td>
+<td>Aplicación multiplataforma</td>
+<td>$0</td>
+</tr>
+<tr class="odd">
+<td>PostgreSQL y MongoDB Community</td>
+<td>Datos operativos y analíticos</td>
+<td>$0</td>
+</tr>
+<tr class="even">
+<td>Docker Engine, Ubuntu, Nginx</td>
+<td>Contenedores y servidor</td>
+<td>$0</td>
+</tr>
+<tr class="odd">
+<td>WireGuard, OpenSSH, UFW, Certbot</td>
+<td>VPN, acceso y TLS</td>
+<td>$0</td>
+</tr>
+<tr class="even">
+<td>Git, GitHub y Actions</td>
+<td>Repositorio, PR, CI y documentación</td>
+<td>$0 dentro de cuotas</td>
+</tr>
+<tr class="odd">
+<td>Pytest, Ruff, Bandit, pip-audit</td>
+<td>Pruebas y calidad</td>
+<td>$0</td>
+</tr>
+<tr class="even">
+<td>APIs de catálogo</td>
+<td>Recolección externa</td>
+<td>Variable; no confirmado</td>
+</tr>
+</tbody>
+</table>
+<p>Tabla 6. Recursos y licencias.</p>
+<p>No se incluyen licencias comerciales, excedentes de GitHub, equipo
+personal, electricidad, internet ni créditos de proveedores externos no
+documentados. La simulación de automatización no consume créditos de
+recolección; la actualización real sí puede generarlos.</p>
+<h2 id="costo-de-infraestructura-durante-el-desarrollo">Costo de
+infraestructura durante el desarrollo</h2>
+<p>El hub se encuentra en Azure, región North Central US, VM
+Standard_B2als_v2. Se utiliza el crédito Azure for Students de 100 USD
+informado por el equipo. El desembolso directo de Azure es $0 mientras
+el crédito cubra los cargos; el consumo sí tiene valor económico.</p>
+<table>
+<colgroup>
+<col style="width: 49%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Servicio</th>
+<th>Costo acumulado USD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Virtual Machines</td>
+<td>2.51</td>
+</tr>
+<tr class="even">
+<td>Virtual Network</td>
+<td>0.48</td>
+</tr>
+<tr class="odd">
+<td>Storage</td>
+<td>0.48</td>
+</tr>
+<tr class="even">
+<td>Bandwidth</td>
+<td>&lt;0.01</td>
+</tr>
+<tr class="odd">
+<td>Total mostrado</td>
+<td>3.47</td>
+</tr>
+<tr class="even">
+<td>Promedio diario</td>
+<td>0.77</td>
+</tr>
+</tbody>
+</table>
+<p>Tabla 7. Consumo observado en Azure Cost Management.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/presupuesto/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/presupuesto/captura-1.png" alt="Evidencia 1 de presupuesto" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>Figura 1. Captura de costos proporcionada por el equipo. El intervalo
+de fechas no es visible; no corresponde necesariamente a un mes
+completo.</p>
+<p>Si los 3.47 USD fueran el único consumo del crédito, quedarían 96.53
+USD; el saldo real debe consultarse en Azure. El presupuesto no está
+configurado en la captura. No se afirma que el crédito se haya renovado
+ni que cubra otros proveedores.</p>
+<h2 id="costo-mensual-estimado-en-producción">Costo mensual estimado en
+producción</h2>
+<p>Tarifa informada: 0.0376 USD/h. Se considera un mes de 730 horas y
+operación continua. Los costos de red y almacenamiento se proyectan de
+manera ilustrativa usando su proporción respecto al cómputo observado;
+no son cotizaciones de Azure.</p>
+<p>VM = 0.0376 × 730 = 27.448 USD ≈ 27.45 USD</p>
+<table>
+<colgroup>
+<col style="width: 34%"/>
+<col style="width: 32%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concepto</th>
+<th>USD/mes</th>
+<th>Base</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VM hub</td>
+<td>27.45</td>
+<td>Tarifa × 730 h</td>
+</tr>
+<tr class="even">
+<td>Red / IP pública</td>
+<td>5.25</td>
+<td>Proyección proporcional</td>
+</tr>
+<tr class="odd">
+<td>Disco 30 GiB / almacenamiento</td>
+<td>5.25</td>
+<td>Proyección proporcional</td>
+</tr>
+<tr class="even">
+<td>Snapshots y respaldo adicional</td>
+<td>Por cotizar</td>
+<td>Capacidad y retención</td>
+</tr>
+<tr class="odd">
+<td>Transferencia / APIs externas</td>
+<td>Variable</td>
+<td>Consumo real</td>
+</tr>
+<tr class="even">
+<td>Nodos adicionales</td>
+<td>Por cotizar</td>
+<td>Si requieren alojamiento pagado</td>
+</tr>
+<tr class="odd">
+<td>Subtotal orientativo</td>
+<td>37.95</td>
+<td>Sin conceptos pendientes</td>
+</tr>
+</tbody>
+</table>
+<p>Tabla 8. Presupuesto mensual orientativo.</p>
+<p>El promedio observado de 0.77 USD/día equivale a 23.10 USD en 30 días
+si se mantiene el patrón de uso. No es el presupuesto 24/7. La
+proyección de 37.95 USD/mes es un escenario de planeación para el hub,
+no un precio contratado ni un límite máximo.</p>
+<p>Con un tipo de cambio ilustrativo de 18 MXN/USD (no cotización
+vigente): 37.95 USD ≈ $683.03 MXN/mes; anual ≈ $8,196.34 MXN. El costo
+real dependerá del tipo de cambio, impuestos, tarifas y recursos
+utilizados.</p>
+<p>La fragmentación y replicación requieren almacenamiento y
+comunicación entre nodos. Si se alojan en equipos del equipo, no se
+presume una factura adicional de Azure; si se migran a VMs
+independientes, se deben sumar sus horas, discos, red y respaldos. El
+hub no representa por sí solo el costo total de una producción
+distribuida.</p>
+<h1 id="interpretación-de-resultados">Interpretación de resultados</h1>
+<p>El tamaño funcional estimado es de 337.28 PF ajustados y el esfuerzo
+de 33.728 persona-mes. El costo equivalente de desarrollo es
+<strong>$337,280.00 MXN.</strong> Los archivos lógicos internos
+concentran 120 de los 272 PF sin ajustar, debido a la gestión de
+usuarios, productos, outfits, favoritos, calendario y analítica.</p>
+<p>La arquitectura integra Flutter, Python/FastAPI, PostgreSQL
+distribuido y MongoDB. Se trabajó con fragmentación y replicación,
+acceso mediante VPN, TLS, SSH, firewall, Nginx y Docker. Se reportaron
+100,049 registros sintéticos, 3,402 productos operativos y una ejecución
+previa de 1,663 pruebas con 94.81% de cobertura. Los datos sintéticos no
+representan usuarias reales. GitHub permite rastrear issues, ramas,
+commits, PR, documentación y CI.</p>
+<p>En conclusión, el costo de desarrollo estimado y el costo de
+operación son conceptos distintos. El crédito estudiantil reduce el
+desembolso académico, pero no elimina el consumo de Azure. Para
+producción se propone reservar al menos el subtotal orientativo de 37.95
+USD/mes para el hub y cotizar los conceptos pendientes antes de fijar un
+presupuesto definitivo.</p>
+<h2 id="referencias-y-bases-de-estimación">Referencias y bases de
+estimación</h2>
+<p>• Estimación de costos parte 2, Mi Aula Digital, mayo de 2026
+(estructura, método y supuestos).<br/>
+• Documentación técnica de Clue-me-in, apartados 12–19, corte 4 de
+diciembre de 2026.<br/>
+• Captura Azure Cost Management y tarifa horaria proporcionadas por el
+equipo.<br/>
+• Repositorio: https://github.com/clue-me-in/clue-me-in</p>
+<footer class="python-nav"><a href="python-integracion.html">← Anterior</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

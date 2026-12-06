@@ -1,0 +1,425 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catálogos · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Catálogos</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>Después de trabajar con los datos sintéticos, se implementó un
+proceso de recolección de productos reales de diferentes tiendas de
+ropa, con la finalidad de llenar el catálogo de Clue-me-in y generar
+recomendaciones de outfits con prendas que las usuarias puedan consultar
+en las tiendas.</p>
+<p>Para obtener esta información se utilizaron servicios de API
+externas, los cuales permiten consultar información de los catálogos,
+como nombres, precios, imágenes, categorías, colores, tallas y enlaces
+de los productos.</p>
+<h1 id="tiendas-integradas">Tiendas integradas</h1>
+<p>Se implementó la recolección y procesamiento de productos de seis
+tiendas:</p>
+<p>Coppel, H&amp;M, Liverpool, SHEIN, Suburbia, Zara</p>
+<p>Cada tienda maneja una estructura diferente para presentar sus
+productos, por lo que fue necesario desarrollar un recolector y un
+procesamiento específico para cada una.</p>
+<p>Por ejemplo, para Liverpool se utilizó ReefAPI como proveedor de
+información de su catálogo.</p>
+<h1 id="archivos-utilizados">Archivos utilizados</h1>
+<p>Dentro de la carpeta backend/clue_me_in/procesamiento_datos/ se
+encuentran los archivos encargados de obtener y transformar la
+información.</p>
+<table>
+<colgroup>
+<col style="width: 37%"/>
+<col style="width: 62%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>recolector.py</td>
+<td>Define la estructura general de los recolectores.</td>
+</tr>
+<tr class="even">
+<td>coppel.py</td>
+<td>Obtiene y transforma productos de Coppel.</td>
+</tr>
+<tr class="odd">
+<td>hm.py</td>
+<td>Obtiene y transforma productos de H&amp;M.</td>
+</tr>
+<tr class="even">
+<td>liverpool.py</td>
+<td>Obtiene y transforma productos de Liverpool.</td>
+</tr>
+<tr class="odd">
+<td>shein.py</td>
+<td>Obtiene y transforma productos de SHEIN.</td>
+</tr>
+<tr class="even">
+<td>suburbia.py</td>
+<td>Obtiene y transforma productos de Suburbia.</td>
+</tr>
+<tr class="odd">
+<td>zara.py</td>
+<td>Obtiene y transforma productos de Zara.</td>
+</tr>
+<tr class="even">
+<td>catalogos.py</td>
+<td>Valida, normaliza e importa los catálogos.</td>
+</tr>
+<tr class="odd">
+<td>control_catalogos.py</td>
+<td>Lleva un control de las recolecciones realizadas.</td>
+</tr>
+<tr class="even">
+<td>moneda.py</td>
+<td>Realiza conversiones de dólares a pesos mexicanos cuando
+corresponde.</td>
+</tr>
+<tr class="odd">
+<td>presupuesto.py</td>
+<td>Controla el consumo de créditos y dinero de las consultas.</td>
+</tr>
+<tr class="even">
+<td>presupuesto_persistente.py</td>
+<td>Conserva el presupuesto utilizado entre diferentes ejecuciones.</td>
+</tr>
+</tbody>
+</table>
+<p>También se desarrollaron scripts para ejecutar los procesos de manera
+independiente.</p>
+<table>
+<colgroup>
+<col style="width: 44%"/>
+<col style="width: 55%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>recolectar_catalogos.py</td>
+<td>Coordina la recolección de productos.</td>
+</tr>
+<tr class="even">
+<td>preparar_catalogos.py</td>
+<td>Prepara la información recolectada.</td>
+</tr>
+<tr class="odd">
+<td>importar_catalogos.py</td>
+<td>Importa los catálogos al formato del proyecto.</td>
+</tr>
+<tr class="even">
+<td>cargar_multitienda.py</td>
+<td>Carga los productos en PostgreSQL.</td>
+</tr>
+<tr class="odd">
+<td>cargar_relaciones_multitienda.py</td>
+<td>Carga las relaciones de los productos con colores y tallas.</td>
+</tr>
+<tr class="even">
+<td>continuar_recoleccion.py</td>
+<td>Permite recuperar recolecciones incompletas.</td>
+</tr>
+</tbody>
+</table>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/catalogos/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/catalogos/captura-1.png" alt="Evidencia 1 de catalogos" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span></p>
+<h1 id="funcionamiento-de-la-recolección">Funcionamiento de la
+recolección</h1>
+<p>El proceso comienza realizando consultas a los proveedores externos
+para obtener la información de los productos. Posteriormente, las
+respuestas se transforman para que todas las tiendas manejen una
+estructura compatible con la base de datos de Clue-me-in.</p>
+<h1 id="transformación-y-normalización-de-productos">Transformación y
+normalización de productos</h1>
+<p>Debido a que cada tienda proporciona información diferente, se
+realizó un proceso de normalización para que todos los productos tengan
+los campos requeridos por el sistema.</p>
+<p>Las principales transformaciones fueron:</p>
+<ul>
+<li><p>Adaptar los nombres y categorías de las prendas.</p></li>
+<li><p>Validar los precios normales y de oferta.</p></li>
+<li><p>Convertir precios a pesos mexicanos cuando fuera
+necesario.</p></li>
+<li><p>Validar los enlaces de productos e imágenes.</p></li>
+<li><p>Extraer y normalizar colores y tallas.</p></li>
+<li><p>Eliminar productos duplicados.</p></li>
+<li><p>Descartar productos que no correspondan al catálogo
+requerido.</p></li>
+</ul>
+<p>Por ejemplo, dos tiendas pueden manejar nombres diferentes para una
+misma categoría.</p>
+<table>
+<colgroup>
+<col style="width: 17%"/>
+<col style="width: 45%"/>
+<col style="width: 37%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tienda</th>
+<th>Categoría original (ejemplo)</th>
+<th>Categoría normalizada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Liverpool</td>
+<td>Blusas para dama</td>
+<td>Blusas</td>
+</tr>
+<tr class="even">
+<td>SHEIN</td>
+<td>Women Tops</td>
+<td>Blusas</td>
+</tr>
+<tr class="odd">
+<td>Zara</td>
+<td>Tops y blusas</td>
+<td>Blusas</td>
+</tr>
+</tbody>
+</table>
+<p>Esto permite que el algoritmo de recomendaciones pueda trabajar con
+productos de diferentes tiendas sin importar cómo se encontraba
+organizada originalmente su información.</p>
+<p>Cuando una tienda no proporciona información suficiente sobre las
+tallas o disponibilidad, no se inventan estos datos. En algunos
+orígenes, una disponibilidad falsa puede representar información no
+confirmada y no necesariamente que el producto esté agotado.</p>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/catalogos/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/catalogos/captura-2.png" alt="Evidencia 2 de catalogos" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/catalogos/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/catalogos/captura-3.png" alt="Evidencia 3 de catalogos" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span></p>
+<h1 id="control-del-presupuesto-y-consumo-de-api">Control del
+presupuesto y consumo de API</h1>
+<p>Algunos proveedores externos utilizados para la recolección de
+productos manejan límites de consultas, créditos o costos
+monetarios.</p>
+<p>Por esta razón, se desarrollaron los archivos presupuesto.py y
+presupuesto_persistente.py, que permiten controlar el consumo de
+recursos y evitar realizar consultas que superen los límites
+establecidos.</p>
+<p>También se implementó una variable de entorno llamada
+RECOLECCION_HABILITADA, que permite controlar si la recolección está
+autorizada.</p>
+<p>Para localizar esta configuración en el código se puede ejecutar:</p>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 4</span>
+    <a href="assets/python/imagenes/catalogos/captura-4.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/catalogos/captura-4.png" alt="Evidencia 4 de catalogos" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 4 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span></p>
+<h1 id="almacenamiento-de-los-catálogos">Almacenamiento de los
+catálogos</h1>
+<p>La información se organiza en archivos antes de ser cargada en las
+bases de datos.</p>
+<table>
+<colgroup>
+<col style="width: 26%"/>
+<col style="width: 73%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Etapa</th>
+<th>Información</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recolección</td>
+<td>Respuestas originales de las API externas.</td>
+</tr>
+<tr class="even">
+<td>Transformación</td>
+<td>Productos adaptados al formato del proyecto.</td>
+</tr>
+<tr class="odd">
+<td>Importación</td>
+<td>Catálogos validados y preparados para su carga.</td>
+</tr>
+<tr class="even">
+<td>Persistencia</td>
+<td>Productos almacenados en PostgreSQL.</td>
+</tr>
+<tr class="odd">
+<td>Analítica</td>
+<td>Estadísticas y reportes almacenados en MongoDB.</td>
+</tr>
+</tbody>
+</table>
+<p>Para visualizar los archivos procesados sin realizar nuevas consultas
+a los proveedores se puede utilizar:</p>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 5</span>
+    <a href="assets/python/imagenes/catalogos/captura-5.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/catalogos/captura-5.png" alt="Evidencia 5 de catalogos" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 5 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span></p>
+<h1 id="cantidad-de-productos-reales-obtenidos">Cantidad de productos
+reales obtenidos</h1>
+<p>Después de realizar la recolección, transformación e importación de
+los catálogos, se verificaron un total de <strong>3,402 productos reales
+almacenados en PostgreSQL</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 47%"/>
+<col style="width: 52%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tienda</th>
+<th>Productos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coppel</td>
+<td>470</td>
+</tr>
+<tr class="even">
+<td>H&amp;M</td>
+<td>844</td>
+</tr>
+<tr class="odd">
+<td>Liverpool</td>
+<td>626</td>
+</tr>
+<tr class="even">
+<td>SHEIN</td>
+<td>331</td>
+</tr>
+<tr class="odd">
+<td>Suburbia</td>
+<td>518</td>
+</tr>
+<tr class="even">
+<td>Zara</td>
+<td>613</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td><strong>3,402</strong></td>
+</tr>
+</tbody>
+</table>
+<p>En algunos archivos de analítica se pueden encontrar 3,404 productos,
+debido a que corresponden a un corte de información diferente al
+verificado en PostgreSQL.</p>
+<p><strong>Comprobación mediante la API REST</strong></p>
+<p>Con el acceso autorizado al servidor y la VPN cuando corresponda, se
+puede consultar la documentación de la API:</p>
+<p>https://cluemein.northcentralus.cloudapp.azure.com/docs</p>
+<p>Dentro de Swagger se puede localizar la ruta correspondiente a
+productos por tienda o estadísticas del catálogo y ejecutar una consulta
+de lectura mediante Try it out y Execute. Sólo que por seguridad se
+restringió el acceso.</p>
+<h1 id="pruebas-automatizadas">Pruebas automatizadas</h1>
+<p>Para comprobar que los recolectores y las funciones de importación
+funcionen correctamente se desarrollaron pruebas mediante Pytest.</p>
+<p>Desde la raíz del proyecto, con el entorno virtual activo, se
+ejecuta:</p>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 6</span>
+    <a href="assets/python/imagenes/catalogos/captura-6.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/catalogos/captura-6.png" alt="Evidencia 6 de catalogos" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 6 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span></p>
+<p>También se pueden ejecutar las pruebas específicas de las seis
+tiendas:</p>
+<p><span class="doc-evidence" style="display:block">
+    <span class="doc-evidence-label">EVIDENCIA 7</span>
+    <a href="assets/python/imagenes/catalogos/captura-7.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/catalogos/captura-7.png" alt="Evidencia 7 de catalogos" loading="lazy">
+    </a>
+    <span style="display:block;text-align:center;margin-top:15px;color:#89436f">
+        Captura 7 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </span>
+</span></p>
+<p>Estas pruebas comprueban la transformación de productos, validación
+de precios, eliminación de duplicados, respuestas incorrectas y manejo
+de errores de conexión, utilizando respuestas simuladas en las pruebas
+de consultas externas.</p>
+<h1 id="diferencia-entre-recolección-transformación-importación-y-carga">Diferencia
+entre recolección, transformación, importación y carga</h1>
+<table>
+<colgroup>
+<col style="width: 24%"/>
+<col style="width: 75%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Proceso</th>
+<th>¿Qué hace?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recolección</td>
+<td>Obtiene la información de las API externas.</td>
+</tr>
+<tr class="even">
+<td>Transformación</td>
+<td>Adapta los datos de cada tienda al formato del proyecto.</td>
+</tr>
+<tr class="odd">
+<td>Importación</td>
+<td>Lee, valida y prepara los catálogos.</td>
+</tr>
+<tr class="even">
+<td>Carga</td>
+<td>Almacena los registros en la base de datos.</td>
+</tr>
+</tbody>
+</table>
+<p>Es importante separar estos procesos porque obtener información de
+una API no significa que ya esté preparada o almacenada correctamente en
+la base de datos.</p>
+<h1 id="diferencia-entre-las-api-externas-y-nuestra-api-rest">Diferencia
+entre las API externas y nuestra API REST</h1>
+<p>Las API externas se utilizan para obtener información de los
+productos de las tiendas, mientras que nuestra propia API REST,
+desarrollada con FastAPI, permite que Flutter consulte los productos que
+ya fueron procesados y almacenados.</p>
+<p>De esta manera, no es necesario realizar una consulta a los
+proveedores externos cada vez que una usuaria abre la aplicación o
+solicita una recomendación.</p>
+<footer class="python-nav"><a href="python-solid.html">← Anterior</a><a href="python-analisis.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

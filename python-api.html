@@ -1,0 +1,504 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API REST · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>API REST</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>En Clue-me-in se desarrolló una API REST utilizando Python y FastAPI,
+con la finalidad de establecer la comunicación entre Flutter, la lógica
+del backend y las bases de datos PostgreSQL y MongoDB.</p>
+<p>Mediante la API REST, la aplicación puede realizar operaciones como
+registrar usuarias, iniciar sesión, consultar productos, generar
+recomendaciones de outfits, guardar favoritos, gestionar el calendario y
+consultar estadísticas.</p>
+<p>Se decidió utilizar FastAPI debido a que facilita la creación de
+rutas, la validación de datos, el manejo de solicitudes HTTP y la
+integración con los diferentes servicios desarrollados en Python.</p>
+<table>
+<colgroup>
+<col style="width: 40%"/>
+<col style="width: 59%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>api/principal.py</td>
+<td>Inicializa FastAPI e incorpora las rutas de la aplicación.</td>
+</tr>
+<tr class="even">
+<td>api/configuracion.py</td>
+<td>Gestiona la configuración de la API.</td>
+</tr>
+<tr class="odd">
+<td>api/dependencias.py</td>
+<td>Gestiona las dependencias utilizadas por las rutas.</td>
+</tr>
+<tr class="even">
+<td>api/seguridad.py</td>
+<td>Contiene la lógica relacionada con la autenticación y
+seguridad.</td>
+</tr>
+<tr class="odd">
+<td>api/rutas/estado.py</td>
+<td>Permite consultar el estado de la API.</td>
+</tr>
+<tr class="even">
+<td>api/rutas/usuarios.py</td>
+<td>Gestiona el registro, inicio de sesión y consulta del perfil.</td>
+</tr>
+<tr class="odd">
+<td>api/rutas/catalogo.py</td>
+<td>Permite consultar productos, tiendas, categorías, colores y
+tallas.</td>
+</tr>
+<tr class="even">
+<td>api/rutas/personal.py</td>
+<td>Gestiona outfits, favoritos, calendario y perfil corporal.</td>
+</tr>
+<tr class="odd">
+<td>api/rutas/recomendaciones.py</td>
+<td>Permite generar recomendaciones de outfits.</td>
+</tr>
+<tr class="even">
+<td>api/rutas/analitica.py</td>
+<td>Permite consultar las estadísticas del sistema.</td>
+</tr>
+</tbody>
+</table>
+<p>Se decidió separar las rutas de acuerdo con sus responsabilidades
+para mantener una estructura organizada y facilitar la incorporación de
+nuevas funcionalidades.</p>
+<p><strong>Funcionamiento de la API REST</strong></p>
+<p>El funcionamiento comienza cuando la usuaria realiza una acción desde
+la aplicación Flutter. Esta acción genera una solicitud HTTP que es
+enviada a la API REST.</p>
+<p>FastAPI recibe la solicitud, valida los datos y utiliza el servicio
+correspondiente para realizar la operación. Dependiendo de la solicitud,
+el servicio puede consultar una base de datos, ejecutar el algoritmo de
+recomendaciones o realizar alguna otra operación del sistema.</p>
+<p>Finalmente, la API devuelve una respuesta en formato JSON, acompañada
+de un código de estado HTTP que indica el resultado de la operación.</p>
+<p><strong>Librerías y herramientas utilizadas</strong></p>
+<p>Para el desarrollo de la API REST se utilizaron diferentes
+herramientas de Python:</p>
+<ul>
+<li><p><strong>FastAPI:</strong> creación de rutas y procesamiento de
+solicitudes HTTP.</p></li>
+<li><p><strong>Pydantic:</strong> validación de los datos recibidos
+mediante las solicitudes.</p></li>
+<li><p><strong>Depends:</strong> mecanismo de FastAPI para gestionar
+dependencias, servicios y autenticación.</p></li>
+<li><p><strong>bcrypt:</strong> comprobación segura de las
+contraseñas.</p></li>
+<li><p><strong>JWT:</strong> generación de tokens para identificar a las
+usuarias autenticadas.</p></li>
+<li><p><strong>Pytest:</strong> ejecución de pruebas
+automatizadas.</p></li>
+</ul>
+<p>También se utiliza JSON como formato de intercambio de información
+entre el backend y la aplicación Flutter.</p>
+<p><strong>Organización de las rutas</strong></p>
+<p>Dentro del archivo principal.py se inicializa la aplicación FastAPI y
+se incorporan los seis grupos de rutas mediante include_router().</p>
+<p>Cada grupo de rutas se encarga de una funcionalidad diferente del
+sistema, permitiendo que el código se encuentre separado y que no sea
+necesario concentrar todas las operaciones en un solo archivo.</p>
+<p>La estructura general es la siguiente:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/api/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/api/captura-1.png" alt="Evidencia 1 de api" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>(Imagen generada por IA)</p>
+<p><strong>Métodos HTTP utilizados</strong></p>
+<p>Para realizar las diferentes operaciones del sistema se utilizan
+cuatro métodos HTTP principales.</p>
+<p><strong>GET:</strong> permite consultar información sin modificarla,
+como los productos, las tiendas o los outfits guardados.</p>
+<p><strong>POST:</strong> permite enviar información para crear
+registros o ejecutar operaciones, como registrar una usuaria, iniciar
+sesión o generar recomendaciones.</p>
+<p><strong>PUT:</strong> permite guardar o actualizar información, como
+el perfil corporal y el calendario de outfits.</p>
+<p><strong>DELETE:</strong> permite eliminar información, como outfits,
+favoritos o registros del calendario.</p>
+<p><strong>Endpoints de la API REST</strong></p>
+<table>
+<colgroup>
+<col style="width: 11%"/>
+<col style="width: 39%"/>
+<col style="width: 48%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Ruta</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GET</td>
+<td>/estado</td>
+<td>Consultar el estado de la API.</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td>/usuarios/registro</td>
+<td>Registrar una usuaria.</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td>/usuarios/login</td>
+<td>Iniciar sesión.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/usuarios/perfil</td>
+<td>Consultar el perfil.</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td>/tiendas</td>
+<td>Consultar tiendas.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/categorias</td>
+<td>Consultar categorías.</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td>/productos</td>
+<td>Consultar productos.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/productos/{id_producto}</td>
+<td>Consultar un producto específico.</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td>/tiendas/{id_tienda}/productos</td>
+<td>Consultar productos de una tienda.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/colores</td>
+<td>Consultar colores.</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td>/tallas</td>
+<td>Consultar tallas.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/guias-tallas</td>
+<td>Consultar guías de tallas.</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td>/recomendaciones</td>
+<td>Generar recomendaciones.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/perfil-corporal</td>
+<td>Consultar el perfil corporal.</td>
+</tr>
+<tr class="odd">
+<td>PUT</td>
+<td>/perfil-corporal</td>
+<td>Guardar el perfil corporal.</td>
+</tr>
+<tr class="even">
+<td>DELETE</td>
+<td>/perfil-corporal</td>
+<td>Eliminar el perfil corporal.</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td>/outfits</td>
+<td>Consultar outfits guardados.</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td>/outfits</td>
+<td>Crear un outfit.</td>
+</tr>
+<tr class="odd">
+<td>DELETE</td>
+<td>/outfits/{id_outfit}</td>
+<td>Eliminar un outfit.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/favoritos</td>
+<td>Consultar favoritos.</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td>/favoritos/{tipo}/{id_referencia}</td>
+<td>Agregar un favorito.</td>
+</tr>
+<tr class="even">
+<td>DELETE</td>
+<td>/favoritos/{tipo}/{id_referencia}</td>
+<td>Eliminar un favorito.</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td>/calendario</td>
+<td>Consultar el calendario.</td>
+</tr>
+<tr class="even">
+<td>PUT</td>
+<td>/calendario</td>
+<td>Guardar información en el calendario.</td>
+</tr>
+<tr class="odd">
+<td>DELETE</td>
+<td>/calendario/{id_calendario}</td>
+<td>Eliminar un registro del calendario.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/analitica/catalogos</td>
+<td>Consultar estadísticas de catálogos.</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td>/analitica/busquedas</td>
+<td>Consultar estadísticas de búsquedas.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/analitica/favoritos</td>
+<td>Consultar estadísticas de favoritos.</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td>/analitica/procesamiento</td>
+<td>Consultar reportes de procesamiento.</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td>/analitica/productos-por-tienda</td>
+<td>Consultar la cantidad de productos por tienda.</td>
+</tr>
+</tbody>
+</table>
+<p>Estas rutas permiten que Flutter acceda a las funcionalidades
+desarrolladas en Python sin necesidad de conectarse directamente a las
+bases de datos.</p>
+<p><strong>Validación de datos</strong></p>
+<p>Para comprobar que la información recibida por la API tenga una
+estructura correcta se utiliza Pydantic.</p>
+<p>Esta herramienta permite definir los tipos de datos esperados y
+validar la información antes de enviarla a los servicios de Python.</p>
+<p>Por ejemplo, durante el registro de una usuaria se deben recibir los
+datos correspondientes a su nombre, correo electrónico y contraseña. Si
+la solicitud no cumple con la estructura establecida, FastAPI puede
+devolver un código de error 422.</p>
+<p>Esto permite detectar datos incorrectos antes de realizar operaciones
+sobre las bases de datos.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/api/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/api/captura-2.png" alt="Evidencia 2 de api" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="registro-y-autenticación-de-usuarias">Registro y autenticación
+de usuarias</h1>
+<p>Para permitir el acceso a las funcionalidades personales de la
+aplicación se implementó un sistema de registro y autenticación.</p>
+<p>Durante el registro, Python recibe los datos de la usuaria, realiza
+las validaciones correspondientes y almacena su información en
+PostgreSQL. Las contraseñas se almacenan mediante un hash y no como
+texto plano.</p>
+<p>Las cuentas registradas desde la aplicación reciben el rol de
+usuaria. La asignación del rol de administrador se realiza de manera
+controlada.</p>
+<p>Durante el inicio de sesión se utiliza bcrypt para comprobar que la
+contraseña ingresada coincida con el hash almacenado. Si las
+credenciales son correctas, se genera un token JWT que permite
+identificar a la usuaria en las siguientes solicitudes.</p>
+<p>Funcionamiento general del inicio de sesión mediante la API REST.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/api/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/api/captura-3.png" alt="Evidencia 3 de api" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p><strong>Protección de las rutas</strong></p>
+<p>Para acceder a funcionalidades personales, como los favoritos,
+outfits guardados, calendario y perfil corporal, es necesario
+identificar a la usuaria que realiza la solicitud.</p>
+<p>El token JWT se envía mediante el encabezado de autorización de las
+solicitudes HTTP.</p>
+<p>Authorization: Bearer TOKEN_DE_ACCESO</p>
+<p>Desde Python se utiliza el mecanismo Depends de FastAPI para resolver
+las dependencias relacionadas con la autenticación y los servicios.</p>
+<p>La identificación de la usuaria debe obtenerse del token y no confiar
+directamente en un identificador proporcionado desde Flutter, evitando
+que una usuaria pueda acceder a la información personal de otra.</p>
+<p>La autenticación y la autorización son procesos diferentes. La
+autenticación permite identificar a la usuaria, mientras que la
+autorización determina qué operaciones tiene permitido realizar.</p>
+<h1 id="manejo-de-errores-y-códigos-de-estado-http">Manejo de errores y
+códigos de estado HTTP</h1>
+<p>Para informar a Flutter sobre el resultado de cada solicitud se
+utilizan códigos de estado HTTP.</p>
+<table>
+<colgroup>
+<col style="width: 11%"/>
+<col style="width: 28%"/>
+<col style="width: 59%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Significado</th>
+<th>Aplicación en Clue-me-in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>200</td>
+<td>OK</td>
+<td>Solicitud realizada correctamente.</td>
+</tr>
+<tr class="even">
+<td>201</td>
+<td>Created</td>
+<td>Registro creado correctamente.</td>
+</tr>
+<tr class="odd">
+<td>401</td>
+<td>Unauthorized</td>
+<td>Credenciales inválidas o falta de autenticación.</td>
+</tr>
+<tr class="even">
+<td>404</td>
+<td>Not Found</td>
+<td>Recurso no encontrado.</td>
+</tr>
+<tr class="odd">
+<td>409</td>
+<td>Conflict</td>
+<td>Correo electrónico duplicado.</td>
+</tr>
+<tr class="even">
+<td>422</td>
+<td>Unprocessable Entity</td>
+<td>Datos que no cumplen con la validación.</td>
+</tr>
+<tr class="odd">
+<td>503</td>
+<td>Service Unavailable</td>
+<td>Conexión o servicio no disponible.</td>
+</tr>
+</tbody>
+</table>
+<p>El manejo de estos códigos permite que Flutter identifique si una
+operación fue realizada correctamente o si es necesario mostrar un
+mensaje de error a la usuaria.</p>
+<p>Adicionalmente, se utiliza Nginx para limitar las solicitudes de
+registro e inicio de sesión, como una medida adicional de seguridad.</p>
+<h1 id="comunicación-con-los-servicios-de-python">Comunicación con los
+servicios de Python</h1>
+<p>Las rutas de la API REST no contienen toda la lógica del sistema. En
+su lugar, utilizan los servicios desarrollados en la carpeta
+servicios.</p>
+<p>Por ejemplo, cuando se solicita una recomendación mediante la ruta
+/recomendaciones, la API recibe las preferencias de la usuaria y utiliza
+los componentes correspondientes para consultar los productos y ejecutar
+el algoritmo de outfits.</p>
+<p>De manera similar, cuando se consulta la ruta
+/analitica/productos-por-tienda, se utiliza el servicio de analítica
+para recuperar las estadísticas almacenadas en MongoDB.</p>
+<p>Esta separación permite mantener organizada la lógica del backend y
+facilita la realización de pruebas y modificaciones sin afectar
+innecesariamente otros componentes.</p>
+<h1 id="comprobación-del-funcionamiento-de-la-api-rest">Comprobación del
+funcionamiento de la API REST</h1>
+<p>Para comprobar el funcionamiento de la API desplegada en Azure se
+pueden realizar solicitudes desde Windows PowerShell.</p>
+<p>Primero se define la dirección de la API:</p>
+<p>$base = "https://cluemein.northcentralus.cloudapp.azure.com"</p>
+<p>Posteriormente, se consulta el estado de la aplicación:</p>
+<p>Invoke-RestMethod "$base/estado"</p>
+<p>La respuesta obtenida anteriormente durante las comprobaciones del
+proyecto fue:</p>
+<p>{</p>
+<p>"aplicacion": "Clue-me-in",</p>
+<p>"estado": "activo",</p>
+<p>"version": "0.1.0"</p>
+<p>}</p>
+<p>Esta respuesta permite comprobar que la API se encuentra activa y
+responde a las solicitudes.</p>
+<p>Para observar también el código de estado HTTP y los encabezados de
+seguridad se puede ejecutar:</p>
+<p>curl.exe -i "$base/estado"</p>
+<h1 id="consulta-de-tiendas">Consulta de tiendas</h1>
+<p>Para comprobar la recuperación de información del catálogo se puede
+utilizar la siguiente solicitud:</p>
+<p><strong>Invoke-RestMethod "$base/tiendas" | ConvertTo-Json -Depth
+10</strong></p>
+<p>Esta solicitud permite comprobar la comunicación entre la API REST,
+los servicios de Python y PostgreSQL, siempre que la consulta responda
+correctamente.</p>
+<h1 id="comprobación-de-rutas-protegidas">Comprobación de rutas
+protegidas</h1>
+<p>Para comprobar que una ruta personal requiere autenticación se puede
+realizar una solicitud sin enviar un token:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 4</span>
+    <a href="assets/python/imagenes/api/captura-4.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/api/captura-4.png" alt="Evidencia 4 de api" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 4 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="comprobación-de-la-validación-de-datos">Comprobación de la
+validación de datos</h1>
+<p>Desde un ambiente local de pruebas se puede enviar una solicitud de
+registro con un objeto JSON vacío para comprobar la validación de los
+campos obligatorios.</p>
+<p>$local = "http://127.0.0.1:8000"</p>
+<p>curl.exe -i -X POST "$local/usuarios/registro" -H "Content-Type:
+application/json" -d "{}"</p>
+<p>El resultado esperado es un código 422, debido a que no se
+proporcionaron los datos requeridos.</p>
+<p>La API local debe estar ejecutándose previamente.</p>
+<h1 id="documentación-mediante-swagger">Documentación mediante
+Swagger</h1>
+<p>FastAPI permite generar automáticamente documentación interactiva
+mediante Swagger UI, donde se pueden visualizar las rutas, métodos HTTP,
+parámetros y estructuras de las solicitudes.</p>
+<p>En el ambiente local, cuando Swagger se encuentra habilitado, se
+puede consultar mediante la dirección:</p>
+<p>http://127.0.0.1:8000/docs</p>
+<p>Esta herramienta facilita la realización de pruebas durante el
+desarrollo del backend sin necesidad de utilizar directamente la
+aplicación Flutter.</p>
+<p>En el ambiente de producción se restringió el acceso a Swagger como
+parte de las medidas de seguridad, por lo que las capturas de esta
+herramienta deben realizarse desde el ambiente local.</p>
+<footer class="python-nav"><a href="python-bases-datos.html">← Anterior</a><a href="python-cors.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

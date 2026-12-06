@@ -1,0 +1,271 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Programación orientada a objetos · Clue-me-in</title><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/modales.css"><link rel="stylesheet" href="css/python-docs.css"></head><body class="inner"><aside id="side"></aside><main><header class="hdr"><div class="crumb">Clue-me-in / Python</div><h1>Programación orientada a objetos</h1><p>Documentación del proyecto integrador</p></header><article class="python-doc"><p>Durante el desarrollo del backend de Clue-me-in se utilizó la
+programación orientada a objetos para representar los diferentes
+elementos del sistema mediante clases, organizar el código, reutilizar
+funcionalidades y facilitar su mantenimiento.</p>
+<p>Se aplicaron principalmente los conceptos de clases, objetos,
+encapsulamiento, abstracción, herencia, polimorfismo y composición
+vistos en clase de Python.</p>
+<h1 id="clases-y-objetos">Clases y objetos</h1>
+<p>Una clase es una estructura que permite definir las características
+(atributos) y las acciones (métodos) de un elemento. Un objeto es una
+instancia creada a partir de una clase.</p>
+<p>En el proyecto, las clases principales se encuentran en:</p>
+<p>backend/clue_me_in/modelos/</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 1</span>
+    <a href="assets/python/imagenes/poo/captura-1.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/poo/captura-1.png" alt="Evidencia 1 de poo" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 1 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 28%"/>
+<col style="width: 71%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>¿Qué representa?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Usuario</td>
+<td>Los usuarios registrados en la aplicación.</td>
+</tr>
+<tr class="even">
+<td>Producto</td>
+<td>Las prendas, sus precios y disponibilidad.</td>
+</tr>
+<tr class="odd">
+<td>Tienda</td>
+<td>Las tiendas de ropa.</td>
+</tr>
+<tr class="even">
+<td>Categoria</td>
+<td>Los diferentes tipos de prendas.</td>
+</tr>
+<tr class="odd">
+<td>Color</td>
+<td>Los colores de los productos.</td>
+</tr>
+<tr class="even">
+<td>Talla</td>
+<td>Las tallas disponibles.</td>
+</tr>
+<tr class="odd">
+<td>Outfit</td>
+<td>Las combinaciones de ropa.</td>
+</tr>
+<tr class="even">
+<td>Favorito</td>
+<td>Los elementos guardados como favoritos.</td>
+</tr>
+<tr class="odd">
+<td>PerfilCorporal</td>
+<td>Las medidas corporales del usuario.</td>
+</tr>
+<tr class="even">
+<td>CalendarioOutfit</td>
+<td>Los outfits programados por fecha.</td>
+</tr>
+<tr class="odd">
+<td>Preferencias</td>
+<td>Los gustos y presupuesto del usuario.</td>
+</tr>
+<tr class="even">
+<td>Recomendacion</td>
+<td>Las combinaciones generadas por el algoritmo.</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, la clase Producto define las características que debe
+tener una prenda, mientras que una blusa o un pantalón específico
+representan objetos de esa clase.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 2</span>
+    <a href="assets/python/imagenes/poo/captura-2.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/poo/captura-2.png" alt="Evidencia 2 de poo" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 2 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="encapsulamiento">Encapsulamiento</h1>
+<p>El encapsulamiento permite proteger los atributos de una clase y
+controlar la manera en la que se consultan o modifican.</p>
+<p>En el proyecto se utilizaron atributos privados, propiedades mediante
+@property y métodos que permiten modificar la información de manera
+controlada.</p>
+<p>Por ejemplo, en la clase Usuario se implementaron los siguientes
+métodos:</p>
+<table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 66%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>actualizar_nombre()</td>
+<td>Modificar el nombre del usuario.</td>
+</tr>
+<tr class="even">
+<td>actualizar_correo()</td>
+<td>Modificar y validar el correo.</td>
+</tr>
+<tr class="odd">
+<td>actualizar_foto()</td>
+<td>Actualizar la fotografía del perfil.</td>
+</tr>
+<tr class="even">
+<td>cambiar_contrasena()</td>
+<td>Cambiar la contraseña de manera controlada.</td>
+</tr>
+<tr class="odd">
+<td>comprobar_contrasena()</td>
+<td>Verificar la contraseña.</td>
+</tr>
+<tr class="even">
+<td>a_diccionario()</td>
+<td>Devolver la información del usuario sin incluir el hash de la
+contraseña.</td>
+</tr>
+</tbody>
+</table>
+<p>También se aplicó encapsulamiento en la clase Producto, mediante
+métodos como actualizar_precios() y actualizar_disponibilidad().</p>
+<p>Esto permite evitar modificaciones incorrectas, como asignar un
+precio negativo a una prenda o registrar un correo inválido.</p>
+<h1 id="abstracción">Abstracción</h1>
+<p>La abstracción permite definir las características y operaciones
+necesarias de un elemento sin tener que especificar todos los detalles
+de su funcionamiento desde el principio.</p>
+<p>En Clue-me-in se aplicó mediante la clase abstracta
+RecolectorCatalogo, ubicada en:</p>
+<p>backend/clue_me_in/procesamiento_datos/recolector.py</p>
+<p>Para implementarla se utilizaron ABC y abstractmethod de Python.</p>
+<p>La clase establece que todos los recolectores deben implementar el
+método recolectar(), independientemente de la tienda a la que
+pertenezcan.</p>
+<p>Esto permite establecer una estructura común para la recolección de
+productos.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 3</span>
+    <a href="assets/python/imagenes/poo/captura-3.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/poo/captura-3.png" alt="Evidencia 3 de poo" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 3 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="herencia-y-polimorfismo">Herencia y polimorfismo</h1>
+<p>La herencia permite que una clase hija reutilice características y
+métodos de una clase padre.</p>
+<p>En el proyecto se utilizó para crear un recolector específico para
+cada tienda, tomando como base la clase RecolectorCatalogo.</p>
+<p>El polimorfismo se aplica porque todas las clases utilizan el método
+recolectar(), pero cada una lo implementa de manera diferente
+dependiendo de cómo obtiene y procesa la información de su tienda.</p>
+<p>Por ejemplo, Liverpool y Zara pueden proporcionar información con
+estructuras diferentes, pero ambos recolectores entregan los productos,
+colores y reportes mediante un formato común.</p>
+<p>Esto facilita agregar nuevas tiendas sin modificar toda la lógica de
+recolección.</p>
+<p>También se aplicaron estos conceptos en las clases de favoritos,
+donde OutfitFavorito, ProductoFavorito y TiendaFavorita heredan de la
+clase Favorito.</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 4</span>
+    <a href="assets/python/imagenes/poo/captura-4.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/poo/captura-4.png" alt="Evidencia 4 de poo" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 4 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<h1 id="composición">Composición</h1>
+<p>La composición permite utilizar diferentes objetos dentro de una
+funcionalidad más completa.</p>
+<p>En el proyecto se utilizó para el algoritmo de recomendaciones, donde
+se trabaja con productos y preferencias del usuario para generar objetos
+de tipo Recomendacion.</p>
+<p>También se utilizaron objetos y servicios en conjunto para
+administrar usuarios, consultar información y realizar operaciones en
+las bases de datos, manteniendo separadas las responsabilidades.</p>
+<h1 id="validaciones-y-excepciones">Validaciones y excepciones</h1>
+<p>Para complementar la programación orientada a objetos se
+desarrollaron dos archivos generales:</p>
+<table>
+<colgroup>
+<col style="width: 21%"/>
+<col style="width: 78%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>validaciones.py</td>
+<td>Comprueba que los atributos de los objetos tengan valores
+correctos.</td>
+</tr>
+<tr class="even">
+<td>excepciones.py</td>
+<td>Define errores personalizados para controlar situaciones
+incorrectas.</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, si se intenta crear un producto con un precio negativo o
+un usuario con un correo inválido, las validaciones permiten detectar el
+problema y generar una excepción correspondiente.</p>
+<p>Esto ayuda a evitar que los objetos se creen con información
+incorrecta.</p>
+<h1 id="pruebas-automatizadas">Pruebas automatizadas</h1>
+<p>Para comprobar el funcionamiento de las clases y los conceptos de POO
+se desarrollaron pruebas mediante Pytest.</p>
+<p>Desde la raíz del proyecto, con el entorno virtual activo, se
+ejecuta:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 5</span>
+    <a href="assets/python/imagenes/poo/captura-5.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/poo/captura-5.png" alt="Evidencia 5 de poo" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 5 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>También se pueden comprobar los conceptos aplicados en los
+favoritos:</p>
+<figure class="doc-evidence">
+    <span class="doc-evidence-label">EVIDENCIA 6</span>
+    <a href="assets/python/imagenes/poo/captura-6.png" target="_blank" rel="noopener noreferrer">
+        <img src="assets/python/imagenes/poo/captura-6.png" alt="Evidencia 6 de poo" loading="lazy">
+    </a>
+    <figcaption>
+        Captura 6 - Evidencia del desarrollo.
+        Haz clic para ampliar.
+    </figcaption>
+</figure>
+<p>Estas pruebas permiten comprobar la creación de objetos,
+encapsulamiento, herencia, polimorfismo, modificación de atributos,
+validaciones y manejo de datos incorrectos.</p>
+<footer class="python-nav"><a href="python-limpieza.html">← Anterior</a><a href="python-solid.html">Siguiente →</a></footer></article></main><script src="js/config.js"></script><script src="js/shared.js"></script><script src="js/python-docs.js"></script></body></html>
+

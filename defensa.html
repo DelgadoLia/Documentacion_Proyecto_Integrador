@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infraestructura y seguridad · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<style>
+html{min-height:100%;overflow-y:auto!important;scroll-behavior:smooth}
+body.inner{min-height:100vh;height:auto!important;overflow-x:hidden;overflow-y:auto!important}
+body.inner main{min-height:100vh;height:auto!important;overflow:visible!important}
+.mc-container{max-width:1200px;margin:auto;padding:20px 30px 65px}
+.mc-poster{min-height:380px;padding:28px 35px;margin-bottom:55px;border-radius:5px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(145deg,#493c9d,#963b9c 38%,#e743a0 72%,#ffb28b)}
+.mc-poster::after{content:"✳";position:absolute;right:20px;top:5px;font-size:260px;line-height:1;color:rgba(255,255,255,.13);transform:rotate(-15deg);pointer-events:none}
+.mc-poster-top,.mc-poster-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;font:700 10px Quicksand,sans-serif;letter-spacing:1.5px}
+.mc-poster-title{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,115px);font-weight:700;line-height:.85;letter-spacing:-3px}
+.mc-poster-title span{display:block}
+.mc-poster-title span:last-child{color:#ffd5a0;font-style:italic}
+.mc-poster-bottom a{color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:4px}
+.mc-section{margin:55px 0 25px}
+.mc-heading{margin-bottom:22px}
+.mc-heading small{display:block;color:#b15b91;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px}
+.mc-heading h2{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;margin:0 0 12px}
+.mc-heading p{max-width:800px;font-size:13px;line-height:1.9;opacity:.85}
+.mc-intro{padding:28px;border-radius:18px;background:linear-gradient(120deg,#f5e4f1,#eee3fa);color:#17122b;margin-bottom:20px}
+.mc-intro h3,.mc-axis h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 10px}
+.mc-intro p{font-size:13px;line-height:1.95;margin:0}
+.mc-instructions{padding:22px 25px;margin:18px 0;border-left:5px solid #e743a0;background:#fff0f7;color:#17122b;border-radius:0 14px 14px 0;font-size:12px;line-height:1.9}
+.mc-axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.mc-axis{padding:18px;background:#e7dafa;color:#17122b;border-radius:14px}
+.mc-axis:nth-child(2){background:#f8e1b9}
+.mc-axis:nth-child(3){background:#cceee7}
+.mc-axis p{font-size:12px;line-height:1.8;margin:0}
+.mc-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;background:#fff8fc;color:#17122b}
+.mc-table th,.mc-table td{border:1px solid #e8b6d1;padding:10px 12px;text-align:left;vertical-align:top}
+.mc-table th{background:#f7d5e9}
+.mc-scroll{overflow-x:auto}
+.castle{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.box{background:#fff8fc;color:#17122b;border:1.5px solid #dcb4d2;border-radius:15px;box-shadow:5px 5px 0 #e9b4d5;font-family:Quicksand,sans-serif}
+.stage{position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#c9d8ff,#f3c8ff 60%,#ffd1e8)}
+.stage svg{display:block;width:100%;height:auto}
+.layer{cursor:pointer;outline:none;transition:opacity .25s,filter .25s}
+.stage.focus .layer{opacity:.38}
+.stage.focus .layer.on{opacity:1;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #e743a0)}
+.tip{position:absolute;z-index:3;width:250px;padding:12px 14px;border:1.5px solid #17122b;border-radius:12px;background:#fff;font-size:11px;line-height:1.6;pointer-events:none;display:none}
+.tip b{display:block;font:700 13px Comfortaa,sans-serif;margin-bottom:5px}
+.tip ul,.panel ul{margin:0;padding-left:17px}
+.panel{padding:18px;font-size:12px;line-height:1.7}
+.panel h3{font:700 17px Comfortaa,sans-serif;margin:0 0 10px}
+.panel li{margin-bottom:6px}
+.done{display:inline-block;background:#c8f560;border-radius:99px;padding:0 7px;font-size:10px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.btns button{font:700 12px Quicksand,sans-serif;background:#f8d9eb;color:#17122b;border:1px solid #d79abf;border-radius:20px;padding:8px 14px;cursor:pointer}
+.btns button.on{background:#e743a0;color:#fff;border-color:#17122b}
+.btns button:focus-visible,.layer:focus-visible{outline:3px solid #e743a0}
+.mc-final{padding:32px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#f4d9e9,#e8def7);color:#17122b;margin-top:40px}
+.mc-final h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0 0 10px}
+.mc-final p{max-width:700px;margin:auto;font-size:12px;line-height:1.9}
+@media(max-width:980px){.castle{grid-template-columns:1fr}}
+@media(max-width:700px){.mc-axes{grid-template-columns:1fr}.tip{display:none!important}}
+@media(max-width:550px){.mc-container{padding:12px 15px 45px}.mc-poster{min-height:320px;padding:22px}.mc-poster-title{font-size:54px}.mc-poster-top,.mc-poster-bottom{font-size:8px}}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.visible{opacity:1;transform:none}
+.mc-poster::after{animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(345deg)}}
+.mc-poster-title span{animation:up .8s both}
+.mc-poster-title span:nth-child(2){animation-delay:.15s}
+.mc-poster-title span:nth-child(3){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(35px)}}
+.mc-axis{transition:transform .25s,box-shadow .25s}
+.mc-axis:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:5px 6px 0 #e9b4d5}
+.mc-table tr:hover td{background:#ffeaf5}
+.js .castle .layer{translate:0 -40px;scale:1;visibility:hidden}
+.js .castle.built .layer{translate:0 0;visibility:visible;animation:drop .7s backwards}
+.layer[data-i="0"]{animation-delay:0s!important}.layer[data-i="1"]{animation-delay:.25s!important}.layer[data-i="2"]{animation-delay:.5s!important}.layer[data-i="3"]{animation-delay:.75s!important}.layer[data-i="4"]{animation-delay:1s!important}
+@keyframes drop{from{opacity:0;translate:0 -60px}}
+.flag{animation:wave 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes wave{to{transform:skewY(9deg) scaleX(.85)}}
+.water{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:22 30;animation:flow 3s linear infinite;pointer-events:none}
+@keyframes flow{to{stroke-dashoffset:-104}}
+.panel ul li{animation:in .4s both}
+.panel li:nth-child(2){animation-delay:.07s}.panel li:nth-child(3){animation-delay:.14s}.panel li:nth-child(4){animation-delay:.21s}.panel li:nth-child(n+5){animation-delay:.28s}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+#attack{background:#17122b;color:#fff}
+#msg{font:700 13px Quicksand,sans-serif;min-height:20px}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="inner">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Seguridad en Sistemas de Cómputo I</div>
+  <h1>Infraestructura y seguridad</h1>
+  <p>El nodo remoto en Azure y el plan de defensa en profundidad.</p>
+</header>
+<div class="mc-container">
+
+<section class="mc-poster">
+  <div class="mc-poster-top"><span>CLUE-ME-IN</span><span>SEGURIDAD INFORMÁTICA</span></div>
+  <div class="mc-poster-title"><span>NODO</span><span>REMOTO &amp;</span><span>DEFENSA.</span></div>
+  <div class="mc-poster-bottom"><span>AZURE · UBUNTU SERVER · WIREGUARD</span><a href="#vm">EXPLORAR ↓</a></div>
+</section>
+<section id="vm"><div class="mc-heading"><small>01 / EL NODO REMOTO</small><h2>¿Por qué una máquina virtual?</h2></div><div class="mc-intro"><h3>La VM de Azure es nuestro nodo remoto</h3><p>
+La máquina virtual <strong>vm-clueme-hub</strong> está alojada en un centro de datos externo, así que la infraestructura no depende de que los equipos estén en la misma red local. Funciona como concentrador de la VPN (WireGuard) y como entorno de administración de la seguridad. Se decidió usarla porque necesitábamos tres cosas y una VM nos daba las tres:</p></div><div class="mc-axes"><article class="mc-axis"><h3>1. IP fija</h3><p>Una dirección estable a la cual conectar los nodos y asociar el nombre para el certificado. En casa, el proveedor de internet puede usar CGNAT y dificultar las conexiones entrantes.</p></article><article class="mc-axis"><h3>2. Ubuntu Server</h3><p>Un sistema operativo de servidor (24.04 LTS, con soporte prolongado) que podemos configurar y endurecer nosotras.</p></article><article class="mc-axis"><h3>3. Nodo remoto</h3><p>Un equipo realmente fuera de nuestra red, para que el tráfico protegido atraviese internet y se pueda capturar y analizar.</p></article></div><div class="mc-instructions"><strong>Alternativas descartadas:</strong> una VPN desde el router de casa (por el posible CGNAT) y Tailscale (automatiza llaves, enrutamiento y conexión, y queríamos configurar y demostrar WireGuard manualmente).</div><div class="mc-scroll"><table class="mc-table"><tr><th>Característica</th><th>Configuración</th></tr><tr><td>Nombre</td><td>vm-clueme-hub</td></tr><tr><td>Región</td><td>North Central US (Illinois). Se consideró México, pero sus recursos disponibles no cumplían los requerimientos.</td></tr><tr><td>Sistema operativo</td><td>Ubuntu Server 24.04 LTS</td></tr><tr><td>Tamaño</td><td>2 CPU virtuales y 4 GB de RAM</td></tr><tr><td>Costo estimado</td><td>27.47 USD al mes</td></tr><tr><td>Acceso</td><td>SSH con llave pública; puerto 22 solo para la IP del administrador</td></tr><tr><td>Red</td><td>IP pública, subred propia y NSG básico</td></tr><tr><td>Ahorro</td><td>Apagado automático a las 12:00 am (se ajustará al desplegar el sistema completo). Sin redundancia por la escala del proyecto.</td></tr></table></div><div class="mc-instructions"><strong>Administración:</strong> la VM fue administrada por mí y por mi compañera Dulce, quien se integró al final para implementar la API.</div></section>
+<section class="mc-section"><div class="mc-heading"><small>02 / PROVEEDOR</small><h2>Azure frente a AWS</h2><p>Elegimos Azure por su uso en el entorno empresarial, sus servicios de infraestructura y redes, sus regiones y su programa para estudiantes.</p></div><div class="mc-axes"><article class="mc-axis"><h3>Azure for Students</h3><p>100 USD de crédito para usar en 12 meses, sin pedir tarjeta de crédito al registrarse.</p></article><article class="mc-axis"><h3>Grupos de recursos</h3><p>Cada recurso pertenece a un grupo, y al borrar el grupo se borra todo lo que contiene. Facilita ordenar y limpiar el proyecto.</p></article><article class="mc-axis"><h3>Ecosistema Microsoft</h3><p>La identidad se administra con Microsoft Entra ID y los permisos con roles (Azure RBAC).</p></article></div><div class="mc-scroll"><table class="mc-table"><tr><th>Tema</th><th>Azure (Microsoft)</th><th>AWS (Amazon)</th></tr><tr><td>Filtrado de red</td><td>Network Security Groups (con estado), en subred o interfaz</td><td>Security Groups (con estado) y Network ACL (sin estado)</td></tr><tr><td>Red privada</td><td>Virtual Network (VNet)</td><td>Virtual Private Cloud (VPC)</td></tr><tr><td>Grupos de recursos</td><td>Obligatorios; borrar el grupo borra sus recursos</td><td>Borrar el grupo no afecta los recursos</td></tr><tr><td>Identidad</td><td>Microsoft Entra ID y Azure RBAC</td><td>AWS IAM e IAM Identity Center</td></tr></table></div></section>
+<section class="mc-section" id="plan"><div class="mc-heading"><small>03 / PLAN DE SEGURIDAD</small><h2>Defensa en profundidad</h2><p>Se eligió este modelo para que la falla de un control no comprometa todo el sistema. Protegemos cuatro capas principales y añadimos una quinta, la de datos. El objetivo es la tríada CIA, considerando también a la inteligencia artificial como factor de riesgo.</p></div><div class="mc-instructions">Pasa el cursor sobre cada parte del castillo (o tócala) para ver la capa y sus medidas de defensa. La etiqueta <span class="done">Hecho</span> marca lo que ya está documentado en la implementación de la VM; lo demás forma parte del plan.</div><div class="castle"><div><div class="box"><div class="stage" id="stage"><svg viewBox="0 0 800 520" aria-label="Castillo de defensa en profundidad"><g class="layer" data-i="0" tabindex="0" role="button" aria-label="Red perimetral"><ellipse cx="400" cy="450" rx="385" ry="58" fill="#6fc9e8" stroke="#17122b"/><path class="water" d="M100 466Q400 535 700 466"/><rect x="60.0" y="244" width="14.0" height="17" fill="#963b9c"/><rect x="88.0" y="244" width="14.0" height="17" fill="#963b9c"/><rect x="116.0" y="244" width="14.0" height="17" fill="#963b9c"/><rect x="60" y="260" width="70" height="175" fill="#963b9c"/><path d="M87 316v-17a8 8 0 0 1 16 0v17z" fill="#493c9d"/><rect x="670.0" y="244" width="14.0" height="17" fill="#963b9c"/><rect x="698.0" y="244" width="14.0" height="17" fill="#963b9c"/><rect x="726.0" y="244" width="14.0" height="17" fill="#963b9c"/><rect x="670" y="260" width="70" height="175" fill="#963b9c"/><path d="M697 316v-17a8 8 0 0 1 16 0v17z" fill="#493c9d"/><g><rect x="124" y="464" width="132" height="21" rx="10" fill="#fff" stroke="#17122b"/><text x="190" y="479" text-anchor="middle" font-family="Quicksand,sans-serif" font-size="12" font-weight="700" fill="#17122b">Red perimetral</text></g></g><g class="layer" data-i="2" tabindex="0" role="button" aria-label="Aplicaciones"><rect x="180" y="170" width="95" height="190" fill="#ffb28b" stroke="#17122b"/><polygon points="172,170 227.5,100 283,170" fill="#493c9d"/><path d="M227.5 100v-24l26 8-26 9" fill="#e743a0" stroke="#17122b" class="flag"/><path d="M220 221v-17a8 8 0 0 1 16 0v17z" fill="#493c9d"/><rect x="525" y="170" width="95" height="190" fill="#ffb28b" stroke="#17122b"/><polygon points="517,170 572.5,100 628,170" fill="#493c9d"/><path d="M572.5 100v-24l26 8-26 9" fill="#e743a0" stroke="#17122b" class="flag"/><path d="M565 221v-17a8 8 0 0 1 16 0v17z" fill="#493c9d"/><g><rect x="169" y="244" width="116" height="21" rx="10" fill="#fff" stroke="#17122b"/><text x="227" y="259" text-anchor="middle" font-family="Quicksand,sans-serif" font-size="12" font-weight="700" fill="#17122b">Aplicaciones</text></g><g><rect x="514" y="244" width="116" height="21" rx="10" fill="#fff" stroke="#17122b"/><text x="572" y="259" text-anchor="middle" font-family="Quicksand,sans-serif" font-size="12" font-weight="700" fill="#17122b">Aplicaciones</text></g></g><g class="layer" data-i="3" tabindex="0" role="button" aria-label="Sistema operativo"><rect x="285.0" y="119" width="25.6" height="17" fill="#b9a3e8"/><rect x="336.1" y="119" width="25.6" height="17" fill="#b9a3e8"/><rect x="387.2" y="119" width="25.6" height="17" fill="#b9a3e8"/><rect x="438.3" y="119" width="25.6" height="17" fill="#b9a3e8"/><rect x="489.4" y="119" width="25.6" height="17" fill="#b9a3e8"/><rect x="285" y="135" width="230" height="225" fill="#b9a3e8"/><polygon points="352,119 400.0,64 448,119" fill="#493c9d"/><path d="M400.0 64v-24l26 8-26 9" fill="#e743a0" stroke="#17122b" class="flag"/><rect x="360" y="119" width="80" height="16" fill="#b9a3e8"/><path d="M320 191v-17a8 8 0 0 1 16 0v17z" fill="#493c9d"/><path d="M464 191v-17a8 8 0 0 1 16 0v17z" fill="#493c9d"/><g><rect x="322" y="181" width="156" height="21" rx="10" fill="#fff" stroke="#17122b"/><text x="400" y="196" text-anchor="middle" font-family="Quicksand,sans-serif" font-size="12" font-weight="700" fill="#17122b">Sistema operativo</text></g></g><g class="layer" data-i="1" tabindex="0" role="button" aria-label="Segmento de red"><rect x="125.0" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="165.7" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="206.5" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="247.2" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="288.0" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="328.7" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="369.4" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="410.2" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="450.9" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="491.7" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="532.4" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="573.1" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="613.9" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="654.6" y="274" width="20.4" height="17" fill="#e98cc0"/><rect x="125" y="290" width="550" height="115" fill="#e98cc0"/><g><rect x="150" y="331" width="140" height="21" rx="10" fill="#fff" stroke="#17122b"/><text x="220" y="346" text-anchor="middle" font-family="Quicksand,sans-serif" font-size="12" font-weight="700" fill="#17122b">Segmento de red</text></g></g><g class="layer" data-i="4" tabindex="0" role="button" aria-label="Datos"><path d="M345 405v-65a55 55 0 0 1 110 0v65z" fill="#17122b"/><rect x="365" y="362" width="70" height="40" rx="4" fill="#ffc247" stroke="#fff" stroke-width="2"/><path d="M365 364q35-34 70 0z" fill="#ffd979"/><circle cx="400" cy="380" r="6" fill="#17122b"/><g><rect x="370" y="414" width="60" height="21" rx="10" fill="#fff" stroke="#17122b"/><text x="400" y="429" text-anchor="middle" font-family="Quicksand,sans-serif" font-size="12" font-weight="700" fill="#17122b">Datos</text></g></g></svg><div class="tip" id="tip"></div></div></div><div class="btns" id="btns"></div><div class="btns"><button type="button" id="attack">⚔ Simular un ataque</button></div><p id="msg" aria-live="polite"></p></div>
+<aside class="box panel" id="panel" aria-live="polite"></aside></div></section>
+<section class="mc-section"><div class="mc-heading"><small>04 / ORGANIZACIÓN</small><h2>Fases del plan</h2><p>En cada capa se evalúan controles preventivos, detectivos, correctivos y proactivos. Las herramientas se priorizan por impacto: primero las que son base de las demás, luego las que cubren la rúbrica y después las que dependen de la API.</p></div><div class="mc-scroll"><table class="mc-table"><tr><th>Fase</th><th>Trabajo</th><th>Pasos</th></tr><tr><td>1. Preparación</td><td>Configuración inicial y segura antes de exponer servicios</td><td>0 a 5</td></tr><tr><td>2. Hardening</td><td>Endurecimiento y auditoría con Lynis antes y después</td><td>Lynis, 6, 7, 25</td></tr><tr><td>3. Conectividad</td><td>VPN, ACL y redes aisladas entre nodos</td><td>9 a 12</td></tr><tr><td>4. Detección</td><td>IDS, captura y análisis de tráfico</td><td>13, 14 y extra</td></tr><tr><td>5. API segura</td><td>TLS, tokens, roles y criptografía, en colaboración con Dulce</td><td>15 a 22</td></tr><tr><td>6. Evaluación</td><td>Pruebas, comparación antes y después, e informe</td><td>23, 24</td></tr></table></div></section>
+<section class="mc-final"><h2>Si una muralla cae, quedan las demás.</h2><p>Cada decisión (incluidas las sugerencias descartadas), cada uso de IA y cada hallazgo corregido se registra, y los controles de nivel "con verificación" los revisa otra integrante antes de integrarse al repositorio.</p></section>
+<p style="margin-top:25px"><a class="more" href="index.html">« Volver al inicio</a></p>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script>
+/* [texto, hecho]: cambia 0 por 1 cuando una medida ya esté implementada */
+const CAPAS=[
+{n:'Red perimetral',m:[['NSG de Azure: puerto 22 solo desde la IP del administrador',1],['NSG: reglas para 51820/udp, 80 y 443/tcp',0],['IP estática y etiqueta DNS',0],['UFW con denegación por defecto y sus registros',0],['WireGuard; base de datos publicada solo hacia el túnel + NAT',0],['Nmap inicial y final',0]]},
+{n:'Segmento de red',m:[['ACL (reglas FORWARD) con política drop en el hub',0],['Redes Docker internal: true para separar API y BD',0],['Suricata (IDS) en wg0',0],['tcpdump y Wireshark',0]]},
+{n:'Aplicaciones',m:[['HTTPS/TLS con Nginx y Let\'s Encrypt',0],['Autenticación con JWT con expiración',0],['Roles (RBAC): visitante, usuaria, administrador',0],['CORS con orígenes permitidos',0],['Registros de la API',0],['Pruebas con OWASP ZAP',0]]},
+{n:'Sistema operativo',m:[['Acceso SSH con llave pública',1],['Actualización de paquetes (APT)',1],['Zona horaria configurada',1],['SSH sin contraseña ni root; usuario sin privilegios, servicios mínimos y permisos',0],['Fail2Ban',0],['Auditoría Lynis',0],['Registros de SSH (auth.log / journald)',0]]},
+{n:'Datos',m:[['Hash de contraseñas con Argon2id o bcrypt',0],['AES-256-GCM para el perfil corporal (altura y peso)',0],['Firma Ed25519 de archivos, como respaldos',0]]}
+];
+const stage=document.getElementById('stage'),tip=document.getElementById('tip'),panel=document.getElementById('panel'),btns=document.getElementById('btns');
+const layers=[...stage.querySelectorAll('.layer')];
+const lista=c=>'<ul>'+c.m.map(x=>'<li>'+x[0]+(x[1]?' <span class="done">Hecho</span>':'')+'</li>').join('')+'</ul>';
+function show(i){
+  stage.classList.add('focus');
+  layers.forEach(l=>l.classList.toggle('on',+l.dataset.i===i));
+  [...btns.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  panel.innerHTML='<h3>Capa '+(i+1)+': '+CAPAS[i].n+'</h3>'+lista(CAPAS[i]);
+}
+function hide(){tip.style.display='none';stage.classList.remove('focus');}
+function move(ev){
+  const r=stage.getBoundingClientRect();
+  let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;
+  if(x+tip.offsetWidth>r.width) x=Math.max(4,x-tip.offsetWidth-28);
+  y=Math.max(4,Math.min(y,r.height-tip.offsetHeight-4));
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+layers.forEach(l=>{
+  const i=+l.dataset.i;
+  l.addEventListener('pointerenter',ev=>{show(i);if(ev.pointerType==='mouse'){tip.innerHTML='<b>'+CAPAS[i].n+'</b>'+lista(CAPAS[i]);tip.style.display='block';move(ev);}});
+  l.addEventListener('pointermove',move);
+  l.addEventListener('pointerleave',hide);
+  l.addEventListener('focus',()=>show(i));
+  l.addEventListener('click',()=>show(i));
+});
+CAPAS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c.n;b.onclick=()=>show(i);btns.appendChild(b);});
+show(0);stage.classList.remove('focus');
+
+let turno=null;
+document.getElementById('attack').onclick=()=>{
+  clearInterval(turno);
+  const orden=[0,1,2,3,4],msg=document.getElementById('msg');let k=0;
+  const paso=()=>{
+    if(k===orden.length){clearInterval(turno);msg.textContent='🛡 Ejemplo ilustrativo: cada capa es una barrera más antes de llegar a los datos.';return;}
+    const i=orden[k++];show(i);
+    msg.textContent=i<4?'⚔ Si el atacante supera lo anterior, le espera: '+CAPAS[i].n:'🔒 Última barrera: '+CAPAS[i].n;
+  };
+  paso();turno=setInterval(paso,1800);
+};
+document.documentElement.classList.add('js');
+const secs=document.querySelectorAll('.mc-container>section:not(.mc-poster)');
+secs.forEach(e=>e.classList.add('rv'));
+const ver=(els,clase)=>{
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add(clase));return;}
+  const o=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add(clase);o.unobserve(x.target);}}),{threshold:.08});
+  els.forEach(e=>o.observe(e));
+};
+ver([...secs],'visible');
+ver([document.querySelector('.castle')],'built');
+</script>
+</body>
+</html>
