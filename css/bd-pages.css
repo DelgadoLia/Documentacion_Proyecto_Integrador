@@ -1,0 +1,21 @@
+body.bd-page .hdr .crumb,
+body.bd-page .hdr h1,
+body.bd-page .hdr p {
+  text-align: center;
+}
+
+body.bd-page .hdr p {
+  display: block;
+  margin: 8px auto 0;
+}
+
+body.bd-page .wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+body.bd-page .wrap > .h2,
+body.bd-page .wrap > .lead,
+body.bd-page .wrap > .banner {
+  text-align: center;
+}

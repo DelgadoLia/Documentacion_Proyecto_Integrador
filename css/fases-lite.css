@@ -1,0 +1,259 @@
+/* ============================================
+   FASES LITE · capa de color y dinamismo
+   Agregar DESPUÉS de los estilos de cada HTML.
+   No modifica style.css ni modales.css.
+   ============================================ */
+
+/* ---------- Estrellas de fondo (como el sitio principal) ---------- */
+.fases-stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.fases-stars span{
+  position:absolute;color:#fff;font-family:Arial,sans-serif;
+  font-size:var(--s,20px);line-height:1;opacity:0;
+  text-shadow:0 0 6px #fff,0 0 12px #ffd166;
+  animation:star-twinkle var(--d,7s) ease-in-out infinite;
+  animation-delay:var(--delay,0s);
+}
+@keyframes star-twinkle{
+  0%,100%{opacity:0;transform:scale(.3) rotate(0);}
+  50%{opacity:.9;transform:scale(1) rotate(45deg);}
+}
+main, .mc-container{position:relative;z-index:1;}
+
+/* ---------- Póster más luminoso ---------- */
+.mc-poster{
+  background:linear-gradient(145deg,#8070d6 0%,#c66ec6 30%,#ff8ec9 65%,#ffd1a3 100%) !important;
+}
+.mc-poster-title span:last-child{color:#fff5c4 !important;}
+
+/* ---------- Encabezados con rosa más vivo ---------- */
+.mc-heading small{color:#d9589f !important;}
+
+/* ---------- Cards pastel con hover ---------- */
+.mc-intro{background:linear-gradient(120deg,#fde5f2,#efe0fb) !important;}
+.mc-instructions{background:#fdeff6 !important;border-left-color:#e743a0 !important;}
+.mc-axis{transition:transform .3s,box-shadow .3s;}
+.mc-axis:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:6px 6px 0 rgba(231,67,160,.28);}
+
+/* ---------- Tablas más amables ---------- */
+.mc-table th{
+  background:linear-gradient(135deg,#f7c9e1,#e9c9f4) !important;
+  color:#661a46 !important;
+}
+.mc-table tr:hover td{background:#fff4fa !important;transition:background .2s;}
+
+/* ============================================
+   FASE 2 · Casa interactiva
+   ============================================ */
+
+/* Barra de progreso */
+#progreso-casa{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 18px;margin:16px 0;
+  background:linear-gradient(90deg,#fde5f2,#efe0fb);
+  border:2px dashed #d99cc6;border-radius:14px;
+  font:700 13px Quicksand,sans-serif;color:#661a46;
+  transition:background .4s,border-color .4s;
+}
+#progreso-casa .bar{
+  flex:1;min-width:120px;height:12px;
+  background:#f4d9e9;border:2px solid #b8629a;
+  border-radius:10px;overflow:hidden;
+}
+#progreso-casa .fill{
+  height:100%;width:0;background:linear-gradient(90deg,#e743a0,#a64c83);
+  border-radius:8px;transition:width .6s cubic-bezier(.2,.8,.2,1);
+}
+#progreso-casa .txt{
+  min-width:38px;text-align:right;font-family:Comfortaa,sans-serif;
+}
+#progreso-casa.done{
+  background:linear-gradient(90deg,#d4f5c4,#fde5f2);
+  border-color:#3f7a1f;
+}
+#progreso-casa.done .txt{color:#3f7a1f;}
+
+.btn-auto{
+  font:700 12px Quicksand,sans-serif;
+  padding:6px 14px;border:2px solid #661a46;border-radius:20px;
+  background:linear-gradient(180deg,#ffa8c9,#e743a0);color:#fff;
+  cursor:pointer;box-shadow:0 3px 0 #661a46;
+  transition:transform .1s,box-shadow .1s,filter .15s;
+}
+.btn-auto:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 4px 0 #661a46;}
+.btn-auto:active{transform:translateY(2px);box-shadow:0 1px 0 #661a46;}
+
+/* Objetos de la casa */
+.obj{cursor:pointer;}
+.obj .num circle{
+  transition:fill .25s,transform .25s;
+  transform-box:fill-box;transform-origin:center;
+}
+.obj:not(.explored) .num circle{
+  animation:obj-pulse 2.2s ease-in-out infinite;
+}
+.obj:hover .num circle{transform:scale(1.15);}
+.obj.explored .num circle{fill:#3f7a1f;}
+.obj.on .num circle{fill:#e743a0;animation:none;}
+
+@keyframes obj-pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.15);filter:drop-shadow(0 0 6px #e743a0);}
+}
+
+/* Ficha */
+.ficha{
+  background:linear-gradient(150deg,#fffafc,#fbe3f3) !important;
+  border:2px solid #b8629a !important;
+  box-shadow:6px 6px 0 #f4a3d6 !important;
+  transition:transform .3s,box-shadow .3s;
+}
+.ficha:hover{transform:translateY(-2px);box-shadow:8px 8px 0 #e743a0 !important;}
+.ficha h3{color:#89436f !important;}
+.ficha .tool{
+  background:linear-gradient(135deg,#e743a0,#a64c83) !important;
+  box-shadow:0 3px 0 #661a46;
+}
+.tres div{
+  transition:transform .2s;
+  background:linear-gradient(150deg,#f8ecf6,#eadcf7);
+  border:1px solid #e3c8e8;
+}
+.tres div:nth-child(2){background:linear-gradient(150deg,#e1f5f0,#d9ebe4);}
+.tres div:nth-child(3){background:linear-gradient(150deg,#fff0f5,#ffe0e6);}
+.tres div:hover{transform:translateY(-2px);}
+.tres b{color:#89436f;}
+
+/* Confetti */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:999;}
+.confetti span{
+  position:absolute;top:-20px;
+  animation:confetti-fall 3s ease-in forwards;
+}
+@keyframes confetti-fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0;}
+}
+
+/* ============================================
+   FASE 4 · Juego de la garita (modo claro)
+   ============================================ */
+
+#ad{
+  background:linear-gradient(160deg,#fde5f2 0%,#e8e0fb 55%,#d9e5ff 100%) !important;
+  border-color:#b8629a !important;
+  box-shadow:8px 8px 0 #f4a3d6 !important;
+}
+#ad .ad-barra{
+  background:linear-gradient(90deg,#e743a0,#a64c83) !important;
+  color:#fff;letter-spacing:.5px;
+}
+
+/* Progreso (dots) */
+#ad-dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+#ad-dots .dot{
+  width:14px;height:14px;border-radius:50%;
+  background:#f4d9e9;border:2px solid #fff;
+  transition:all .3s;transform-origin:center;
+}
+#ad-dots .dot.done{background:#c8f560;border-color:#3f7a1f;}
+#ad-dots .dot.fail{background:#ff8f8f;border-color:#c62f2f;}
+#ad-dots .dot.current{
+  transform:scale(1.4);
+  box-shadow:0 0 0 4px rgba(231,67,160,.35);
+  background:#fff;
+}
+
+/* Ventanilla, mesa, papel */
+#ad .ad-ventana{background:linear-gradient(180deg,#cfe6ff,#ffe3ef) !important;}
+#ad .ad-mesa{background:linear-gradient(160deg,#f5d7c4,#e6b998) !important;}
+#ad .ad-papel{
+  background:linear-gradient(150deg,#fffef7,#fff4e9) !important;
+  box-shadow:6px 7px 0 rgba(184,98,154,.35) !important;
+  border-color:#b8629a !important;
+  color:#3a1e40 !important;
+}
+#ad .ad-papel pre{
+  background:linear-gradient(135deg,#f5edff,#fde5f2) !important;
+  color:#4a1e5a !important;
+  border:2px dashed #b8629a;
+  border-radius:8px;
+}
+#ad .ad-tabs button{
+  background:#f4d9e9 !important;
+  border-color:#b8629a !important;
+  color:#661a46 !important;
+}
+#ad .ad-tabs button[aria-selected="true"]{
+  background:linear-gradient(180deg,#fffaf0,#fff) !important;
+}
+#ad .ad-globo{
+  background:linear-gradient(135deg,#fff8e7,#fde8f0) !important;
+  border-top-color:#b8629a !important;
+  color:#3a1e40 !important;
+}
+#ad .ad-sellos button{
+  box-shadow:0 4px 0 #661a46 !important;
+  border-color:#661a46 !important;
+}
+#ad .ad-sig{
+  background:linear-gradient(135deg,#e743a0,#a64c83) !important;
+  border-color:#661a46 !important;
+  box-shadow:0 3px 0 #661a46;
+}
+#ad .ad-res{
+  background:linear-gradient(135deg,#fff8e7,#fde5f2) !important;
+  border:2px solid #d99cc6;
+  color:#3a1e40 !important;
+}
+
+/* Score animado */
+.ad-puntos-num{
+  display:inline-block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-weight:900;
+  font-size:20px;color:#ffd166;
+  min-width:1.2em;text-align:center;
+}
+#ad-puntos.up .ad-puntos-num{
+  animation:score-up .6s cubic-bezier(.2,1.6,.4,1);
+}
+@keyframes score-up{
+  0%{transform:scale(2.4) rotate(-15deg);color:#fff;}
+  100%{transform:scale(1) rotate(0);}
+}
+
+/* Informe final con cards */
+.ad-informe-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;margin:12px 0;
+}
+.ad-informe-card{
+  padding:12px;border-radius:12px;border:2px solid;
+  color:#3a1e40;font-size:11px;line-height:1.4;
+  animation:card-in .5s both;
+}
+.ad-informe-card:nth-child(2){animation-delay:.1s;}
+.ad-informe-card:nth-child(3){animation-delay:.2s;}
+.ad-informe-card:nth-child(4){animation-delay:.3s;}
+.ad-informe-card:nth-child(5){animation-delay:.4s;}
+@keyframes card-in{from{opacity:0;transform:translateY(15px);}}
+
+/* Confetti dentro del juego */
+.ad-confetti{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  border-radius:18px;z-index:5;
+}
+.ad-confetti span{
+  position:absolute;top:-10px;
+  animation:ad-confetti 3s ease-in forwards;
+}
+@keyframes ad-confetti{
+  to{transform:translateY(500px) rotate(720deg);opacity:0;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .obj:not(.explored) .num circle,
+  .ad-puntos-num,#ad-puntos.up .ad-puntos-num,
+  .ad-informe-card,.fases-stars span{animation:none !important;}
+  .obj .num circle{transform:none !important;}
+}

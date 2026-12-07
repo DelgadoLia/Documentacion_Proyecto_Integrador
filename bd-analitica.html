@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analítica con MongoDB · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/bd-pages.css">
+<style>
+.wrap { margin: 0 auto; }
+</style>
+<link rel="stylesheet" href="css/data-engine.css">
+</head>
+<body class="inner bd-page">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / BD distribuidas</div>
+  <h1>Analítica con MongoDB</h1>
+  <p>Eventos, snapshots y resultados analíticos separados del estado transaccional.</p>
+</header>
+<div class="wrap">
+  <div class="banner"><strong>Separación de responsabilidades:</strong> PostgreSQL conserva el estado transaccional; MongoDB recibe eventos y resultados de análisis.</div>
+
+  <section class="de-hub">
+    <h2 class="de-hub-title">✦ Explora el flujo analítico</h2>
+    <p class="de-hub-hint">Haz clic en cada etapa y colección para descubrir qué guarda y cómo se usa.</p>
+
+    <div class="de-pipeline">
+      <div class="de-pipe" data-id="pg">PostgreSQL (réplica)</div>
+      <span class="de-pipe-arrow">→</span>
+      <div class="de-pipe" data-id="proc">Proceso de copia</div>
+      <span class="de-pipe-arrow">→</span>
+      <div class="de-pipe" data-id="mongo">MongoDB nodo0</div>
+    </div>
+
+    <h3>Colecciones</h3>
+    <div class="de-collections">
+      <div class="de-collection" data-id="eb">eventos_busqueda</div>
+      <div class="de-collection" data-id="ei">eventos_interaccion</div>
+      <div class="de-collection" data-id="sc">snapshots_catalogo</div>
+      <div class="de-collection" data-id="ec">estadisticas_catalogos</div>
+      <div class="de-collection" data-id="ebs">estadisticas_busquedas</div>
+      <div class="de-collection" data-id="rp">reportes_procesamiento</div>
+    </div>
+
+    <div class="de-progress">
+      <span>✦ Exploradas</span>
+      <div class="bar"><div class="fill"></div></div>
+      <span class="txt">0/9</span>
+    </div>
+
+    <div class="de-info" id="de-info">
+      <h4>Haz clic en cualquier elemento</h4>
+      <p>Cada colección cumple un propósito específico dentro del análisis de Clue-me-in.</p>
+    </div>
+  </section>
+
+  <h2 class="h2">Despliegue y colecciones</h2>
+  <div class="grid">
+    <article class="card"><h3>Instancia</h3><p>MongoDB 8 se desplegó en nodo0, enlazado a la red privada, con la base <code>cluemein_analitica</code> y una variable de conexión compartida con el backend.</p></article>
+    <article class="card"><h3>Eventos propios</h3><p><code>eventos_busqueda</code>, <code>eventos_interaccion</code> y <code>snapshots_catalogo</code>. Se crearon con validación <code>$jsonSchema</code> e índices.</p></article>
+    <article class="card"><h3>Resultados</h3><p><code>estadisticas_catalogos</code>, <code>estadisticas_busquedas</code>, <code>estadisticas_favoritos</code>, <code>reportes_procesamiento</code> y <code>fotos_perfil</code>.</p></article>
+  </div>
+
+  <h2 class="h2">Flujo de carga</h2>
+  <ol class="steps">
+    <li>Un proceso lee desde una réplica de PostgreSQL, nunca desde el primario.</li>
+    <li>La copia hacia MongoDB es unidireccional y asíncrona.</li>
+    <li>Los filtros que en PostgreSQL se guardan como texto se almacenan como objeto para facilitar el análisis; por ejemplo, color negro y precio máximo 500.</li>
+  </ol>
+
+  <div class="card"><h3>Límite de disponibilidad</h3><p>MongoDB reside en nodo0; por ello, la analítica depende de que ese equipo esté encendido.</p></div>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script>
+(function(){
+  const info={
+    proc:{t:"Proceso de copia",d:"Copia las búsquedas nuevas desde una réplica de PostgreSQL hacia MongoDB, de forma unidireccional y asíncrona. Los filtros, que en PostgreSQL son texto, se guardan como objeto. Se ejecuta con un script; hoy no está programado de forma periódica."},
+    pg:{t:"PostgreSQL (réplica)",d:"La lectura se hace siempre desde una réplica, nunca desde el primario, para no cargar los nodos que reciben escrituras."},
+    ei:{t:"eventos_interaccion",d:"Colección definida con validación e índices para prendas vistas o elegidas y outfits sugeridos o guardados. Aún no recibe datos."},
+    sc:{t:"snapshots_catalogo",d:"Colección definida para guardar copias del catálogo y comparar precios en el tiempo. Aún no recibe datos."},
+    ec:{t:"estadisticas_catalogos",d:"Resultado del procesamiento de Dulce: cantidad de productos, precio mínimo, máximo y promedio, y productos con oferta por tienda y categoría."},
+    ebs:{t:"estadisticas_busquedas",d:"Resultado del procesamiento de Dulce: términos de búsqueda con su cantidad y porcentaje."},
+    rp:{t:"reportes_procesamiento",d:"Resultado de la limpieza y validación de catálogos (Dulce): productos recibidos, aceptados, descartados, duplicados y porcentaje de aceptación."}
+  };
+  const seen=new Set(), total=Object.keys(info).length;
+  const infoEl=document.getElementById('de-info');
+  const fillEl=document.querySelector('.de-progress .fill');
+  const txtEl=document.querySelector('.de-progress .txt');
+  function update(){
+    fillEl.style.width=(seen.size/total*100)+'%';
+    txtEl.textContent=seen.size+'/'+total;
+    if(seen.size===total&&!update.done){update.done=true;confetti();}
+  }
+  document.querySelectorAll('[data-id]').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('[data-id]').forEach(x=>x.classList.remove('active'));
+      el.classList.add('active');
+      infoEl.innerHTML=`<h4>${info[el.dataset.id].t}</h4><p>${info[el.dataset.id].d}</p>`;
+      if(!seen.has(el.dataset.id)){seen.add(el.dataset.id);update();}
+    });
+  });
+  function confetti(){
+    const c=document.createElement('div');c.className='de-confetti';
+    const chars=['✦','✧','★','✿','♡'],colors=['#e743a0','#ffd166','#a64c83','#f4a3d6','#c8f560'];
+    for(let i=0;i<40;i++){const sp=document.createElement('span');
+      sp.textContent=chars[Math.floor(Math.random()*chars.length)];
+      sp.style.left=Math.random()*100+'%';
+      sp.style.color=colors[Math.floor(Math.random()*colors.length)];
+      sp.style.animationDelay=Math.random()*0.8+'s';
+      sp.style.fontSize=(12+Math.random()*16)+'px';
+      c.appendChild(sp);}
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
+  }
+  // estrellas
+  const s=document.createElement('div');s.className='de-stars';
+  for(let i=0;i<15;i++){const st=document.createElement('span');st.textContent='✦';
+    st.style.left=Math.random()*100+'%';st.style.top=Math.random()*100+'%';
+    st.style.setProperty('--s',(10+Math.random()*15)+'px');
+    st.style.setProperty('--d',(5+Math.random()*5)+'s');
+    st.style.setProperty('--delay',(Math.random()*4)+'s');
+    s.appendChild(st);}
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

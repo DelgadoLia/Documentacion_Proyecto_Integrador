@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replicación y fallas · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/bd-pages.css">
+<style>
+.wrap { margin: 0 auto; }
+.bd-event summary { cursor: pointer; }
+.bd-event summary h3 { display: inline; }
+.bd-event[open] summary { display: block; margin-bottom: 10px; }
+</style>
+</head>
+<body class="inner bd-page">
+<aside id="side"></aside>
+<main>
+  <header class="hdr">
+    <div class="crumb">Clue-me-in / BD distribuidas</div>
+    <h1>Replicación y fallas</h1>
+    <p>Pruebas de continuidad, cola de escrituras y promoción controlada de un nuevo primario.</p>
+  </header>
+  <div class="wrap">
+    <div class="banner"><strong>Topología:</strong> cuatro nodos PostgreSQL 17, arquitectura shared-nothing y replicación lógica asíncrona primario–réplica por fragmento.</div>
+    <div class="grid">
+      <article class="card">
+        <h3>Reglas del router</h3>
+        <ul>
+          <li>Las escrituras se envían siempre al primario del fragmento.</li>
+          <li>Las lecturas se atienden desde réplicas, con respaldo de lectura desde otro nodo disponible.</li>
+          <li>Después de escribir, se lee desde el primario para mostrar el cambio reciente.</li>
+          <li>Las escrituras pendientes se guardan en una cola persistente y se reenvían cuando vuelve el nodo.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Suscripciones activas</h3>
+        <p>La topología probada registró 2 suscripciones en nodo0, 3 en nodo1, 2 en nodo2 y 6 en nodo3. Nodo3 replica todos los fragmentos y no es primario de ninguno.</p>
+      </article>
+    </div>
+
+    <h2 class="h2">Pruebas de continuidad</h2>
+    <p class="lead">Abre cada escenario para consultar qué ocurrió durante las pruebas descritas en el reporte.</p>
+    <div class="grid">
+      <details class="card bd-event">
+        <summary><h3>Caída de nodo3</h3></summary>
+        <p>Se apagó mientras los primarios recibían escrituras. Las demás réplicas recibieron los cambios, las lecturas continuaron y, al encenderlo, sus suscripciones se sincronizaron.</p>
+      </details>
+      <details class="card bd-event">
+        <summary><h3>Caída de un primario</h3></summary>
+        <p>Las lecturas continuaron desde las réplicas y la escritura quedó encolada hasta recuperar el nodo.</p>
+      </details>
+      <details class="card bd-event">
+        <summary><h3>Partición de nodo1</h3></summary>
+        <p>El nodo quedó aislado pero encendido. Las lecturas de los fragmentos siguieron desde otros nodos; la escritura del fragmento B quedó en cola y las suscripciones hacia el nodo aislado reportaron errores de conexión.</p>
+      </details>
+    </div>
+
+    <h2 class="h2">Promoción y reincorporación</h2>
+    <ol class="steps">
+      <li>Se elige la réplica con mayor LSN aplicado; si hay empate, se usa el orden del directorio.</li>
+      <li>Se crea la publicación en el nuevo primario y se habilitan sus escrituras.</li>
+      <li>Se sincronizan los contadores de identificadores con margen de seguridad y se reapuntan las suscripciones.</li>
+      <li>Se actualiza el directorio dinámico del router. La promoción se rechaza si el primario anterior aún responde, para evitar dos primarios activos.</li>
+      <li>La cola se reenvía al nuevo primario. Antes de reincorporar un nodo, el comando compara conteos y se detiene si encuentra filas que no se replicaron.</li>
+    </ol>
+    <div class="banner"><strong>Límite conocido:</strong> la promoción es manual; con cuatro nodos no hay quórum para elegir automáticamente un primario seguro. La replicación asíncrona también implica una pérdida potencial si una fila no alcanzó a replicarse.</div>
+  </div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+</body>
+</html>
