@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operación y respaldo · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/bd-pages.css">
+<style>
+.wrap { margin: 0 auto; }
+</style>
+<link rel="stylesheet" href="css/data-engine.css">
+</head>
+<body class="inner bd-page">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / BD distribuidas</div>
+  <h1>Operación y respaldo</h1>
+  <p>Indicadores, restauraciones verificadas y despliegue de los servicios de datos.</p>
+</header>
+<div class="wrap">
+  <div class="banner"><strong>Observabilidad:</strong> cada nodo PostgreSQL se supervisa mediante un exportador; Prometheus consulta cada 15 segundos y Grafana presenta las métricas.</div>
+
+  <section class="de-hub">
+    <h2 class="de-hub-title">✦ Monitor de nodos y respaldos</h2>
+    <p class="de-hub-hint">Haz clic en cada nodo para ver qué servicios corren allí. Las barras muestran la verificación de los respaldos.</p>
+
+    <div class="de-topology" id="topo">
+      <div class="de-topo-node primary" data-id="n0">
+        <span class="de-topo-label">nodo0</span>
+        <span class="de-topo-sub">Local · Mongo + Grafana</span>
+      </div>
+      <div class="de-topo-node primary" data-id="n1">
+        <span class="de-topo-label">nodo1</span>
+        <span class="de-topo-sub">Máquina virtual</span>
+      </div>
+      <div class="de-topo-node primary" data-id="n2">
+        <span class="de-topo-label">nodo2</span>
+        <span class="de-topo-sub">Equipo compañera</span>
+      </div>
+      <div class="de-topo-node replica" data-id="n3">
+        <span class="de-topo-label">nodo3</span>
+        <span class="de-topo-sub">Cloud · réplica total</span>
+      </div>
+    </div>
+
+    <div class="de-progress">
+      <span>✦ Nodos explorados</span>
+      <div class="bar"><div class="fill"></div></div>
+      <span class="txt">0/4</span>
+    </div>
+
+    <div class="de-info" id="de-info">
+      <h4>Haz clic en cualquier nodo</h4>
+      <p>Verás qué servicios corren allí y su papel en la topología.</p>
+    </div>
+
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#89436f;margin:22px 0 10px;">Verificación de respaldos</h3>
+    <div class="de-backup">
+      <div class="row"><div class="lbl"><span>PostgreSQL · tablas restauradas</span><span>25/25</span></div><div class="track"><div class="bar" data-w="100"></div></div></div>
+      <div class="row"><div class="lbl"><span>MongoDB · documentos restaurados</span><span>122/122</span></div><div class="track"><div class="bar" data-w="100"></div></div></div>
+      <div class="row"><div class="lbl"><span>Nodos con exportador activo</span><span>4/4</span></div><div class="track"><div class="bar" data-w="100"></div></div></div>
+    </div>
+  </section>
+
+  <h2 class="h2">Monitoreo</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Qué se observa</h3>
+      <ul>
+        <li><code>pg_up</code>: estado de los nodos.</li>
+        <li><code>pg_stat_database_numbackends</code>: conexiones activas.</li>
+        <li><code>pg_database_size_bytes</code>: crecimiento del almacenamiento.</li>
+        <li>Tasa de transacciones confirmadas: actividad de carga.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Resultado de las pruebas</h3>
+      <p>Durante las pruebas, el tablero mostró en rojo el nodo caído y reflejó su recuperación.</p>
+    </article>
+  </div>
+
+  <h2 class="h2">Respaldo y recuperación</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>PostgreSQL</h3>
+      <ol>
+        <li>Se generó un respaldo en formato personalizado desde nodo3, la copia completa, sin cargar los primarios.</li>
+        <li>Se restauró en una base temporal y se compararon los conteos de las 25 tablas; coincidieron.</li>
+        <li>El primer intento copió suscripciones a la base temporal. Se limpiaron sin afectar los slots reales y se adoptó la restauración sin suscripciones.</li>
+      </ol>
+    </article>
+    <article class="card">
+      <h3>MongoDB</h3>
+      <p>Se utilizó <code>mongodump</code> y se restauró con <code>mongorestore</code> en una base distinta: 122 documentos restaurados y ningún fallo.</p>
+    </article>
+  </div>
+
+  <h2 class="h2">Despliegue</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Distribución de servicios</h3>
+      <ul>
+        <li>Nodo0: equipo local con exportador, MongoDB, Prometheus y Grafana.</li>
+        <li>Nodo1: máquina virtual.</li>
+        <li>Nodo2: equipo de otra integrante.</li>
+        <li>Nodo3: máquina virtual en la nube y réplica completa.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Automatización y pruebas</h3>
+      <p>Docker Compose despliega los servicios. El repositorio organiza esquemas, fragmentación, replicación, roles, procedimientos, router, pruebas y monitoreo. También hay scripts para aplicar SQL local y remotamente y probar permisos, particiones y caída de nodos.</p>
+    </article>
+  </div>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script>
+(function(){
+  const info = {
+    n0:{t:"nodo0 · Equipo local",d:"Corre el <strong>exportador</strong> de PostgreSQL, <strong>MongoDB</strong>, <strong>Prometheus</strong> y <strong>Grafana</strong>. Es el punto donde se concentra la analítica y el tablero."},
+    n1:{t:"nodo1 · Máquina virtual",d:"PostgreSQL 17 con exportador propio. Se supervisa igual que los demás y aparece en Grafana cuando está en línea."},
+    n2:{t:"nodo2 · Equipo de otra integrante",d:"PostgreSQL 17 en otro equipo de la red. Forma parte de la topología distribuida y se monitorea a través del exportador."},
+    n3:{t:"nodo3 · Cloud · réplica total",d:"Máquina virtual en la nube. Es <strong>réplica completa</strong> de todos los fragmentos y <strong>no es primario</strong> de ninguno. Desde aquí se tomaron los respaldos."}
+  };
+  const seen = new Set(), total = 4;
+  const infoEl = document.getElementById('de-info');
+  const fillEl = document.querySelector('.de-progress .fill');
+  const txtEl  = document.querySelector('.de-progress .txt');
+
+  function update(){
+    fillEl.style.width = (seen.size/total*100) + '%';
+    txtEl.textContent = seen.size + '/' + total;
+    if(seen.size === total && !update.done){ update.done = true; confetti(); }
+  }
+
+  document.querySelectorAll('.de-topo-node').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.de-topo-node').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      infoEl.innerHTML = '<h4>' + info[el.dataset.id].t + '</h4><p>' + info[el.dataset.id].d + '</p>';
+      if(!seen.has(el.dataset.id)){ seen.add(el.dataset.id); update(); }
+    });
+  });
+
+  // Animar barras de respaldo al entrar
+  const bars = document.querySelectorAll('.de-backup .bar');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        bars.forEach(b => b.style.width = b.dataset.w + '%');
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  if(bars.length) io.observe(bars[0].parentElement.parentElement.parentElement);
+
+  function confetti(){
+    const c = document.createElement('div');
+    c.className = 'de-confetti';
+    const chars = ['✦','✧','★','✿','♡','✳'];
+    const colors = ['#e743a0','#ffd166','#a64c83','#f4a3d6','#c8f560'];
+    for(let i=0;i<48;i++){
+      const sp = document.createElement('span');
+      sp.textContent = chars[Math.floor(Math.random()*chars.length)];
+      sp.style.left = Math.random()*100+'%';
+      sp.style.color = colors[Math.floor(Math.random()*colors.length)];
+      sp.style.animationDelay = Math.random()*0.8+'s';
+      sp.style.fontSize = (12+Math.random()*16)+'px';
+      c.appendChild(sp);
+    }
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3800);
+  }
+
+  const s = document.createElement('div');
+  s.className = 'de-stars';
+  for(let i=0;i<15;i++){
+    const st = document.createElement('span');
+    st.textContent = '✦';
+    st.style.left = Math.random()*100+'%';
+    st.style.top  = Math.random()*100+'%';
+    st.style.setProperty('--s',(10+Math.random()*15)+'px');
+    st.style.setProperty('--d',(5+Math.random()*5)+'s');
+    st.style.setProperty('--delay',(Math.random()*4)+'s');
+    s.appendChild(st);
+  }
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

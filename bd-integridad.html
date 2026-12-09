@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Requisitos e integridad · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/bd-pages.css">
+<style>
+.wrap { margin: 0 auto; }
+</style>
+<link rel="stylesheet" href="css/data-engine.css">
+</head>
+<body class="inner bd-page">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / BD distribuidas</div>
+  <h1>Requisitos e integridad</h1>
+  <p>Reglas de acceso, consistencia y validación que guiaron el diseño de la base de datos.</p>
+</header>
+<div class="wrap">
+  <div class="banner"><strong>Decisión central:</strong> mantener juntas las operaciones habituales de cada usuaria y permitir que los datos guardados sigan disponibles aunque cambie el catálogo externo.</div>
+
+  <section class="de-hub">
+    <h2 class="de-hub-title">✦ Restricciones e integridad</h2>
+    <p class="de-hub-hint">Haz clic en cada tarjeta para ver cómo se implementó en el modelo.</p>
+
+    <div class="de-cards" id="cards">
+      <div class="de-card" data-id="correo">
+        <h4>Correo de acceso</h4>
+        <p>Índice único en <code>usuario_a</code>.</p>
+        <div class="more"><p>Impide registrar dos cuentas con el mismo correo. La aplicación valida además el formato antes de insertar.</p></div>
+      </div>
+      <div class="de-card" data-id="identidad">
+        <h4>Identidad externa</h4>
+        <p>Unicidad de <code>(id_tienda, id_externo)</code>.</p>
+        <div class="more"><p>Evita que una misma tienda registre dos veces el mismo producto externo.</p></div>
+      </div>
+      <div class="de-card" data-id="consultas">
+        <h4>Consultas por usuaria</h4>
+        <p>Índices por usuaria + calendario único.</p>
+        <div class="more"><p>Índices en <code>outfit</code> y <code>busqueda</code>; el calendario tiene unicidad por <code>(id_usuario, fecha)</code> para evitar dos outfits el mismo día.</p></div>
+      </div>
+      <div class="de-card" data-id="fks">
+        <h4>Llaves foráneas</h4>
+        <p>PostgreSQL + router.</p>
+        <div class="more"><p>Las relaciones dentro del mismo fragmento se validan en PostgreSQL; el router valida las que cruzan nodos.</p></div>
+      </div>
+      <div class="de-card" data-id="triggers">
+        <h4>Triggers de validación</h4>
+        <p><code>producto_validar</code> y <code>calendario_validar</code>.</p>
+        <div class="more"><p><code>producto_validar</code> rechaza ofertas mayores al precio y actualiza la fecha. <code>calendario_validar</code> impide programar outfits ajenos.</p></div>
+      </div>
+      <div class="de-card" data-id="funciones">
+        <h4>Funciones SQL</h4>
+        <p><code>total_outfit</code>, <code>outfits_por_estilo</code>, <code>resumen_por_categoria</code>.</p>
+        <div class="more"><p>El procedimiento <code>agregar_favorito</code> valida que el outfit pertenezca a la usuaria antes de registrar el favorito.</p></div>
+      </div>
+    </div>
+
+    <div class="de-progress">
+      <span>✦ Exploradas</span>
+      <div class="bar"><div class="fill"></div></div>
+      <span class="txt">0/6</span>
+    </div>
+  </section>
+
+  <h2 class="h2">Requisitos</h2>
+  <div class="grid">
+    <article class="card"><h3>Operaciones funcionales</h3><ul><li>Registro e inicio de sesión de usuarias.</li><li>Búsqueda de prendas y registro de búsquedas.</li><li>Guardar outfits, prendas favoritas y tiendas favoritas.</li><li>Calendario de outfits.</li><li>Perfil corporal opcional y guía de tallas por tienda y marca.</li></ul></article>
+    <article class="card"><h3>Prioridades de operación</h3><ul><li>Baja latencia de navegación y disponibilidad por encima de consistencia inmediata.</li><li>Holgura de almacenamiento en los nodos.</li><li>Protección de los datos personales.</li><li>Se estima que las lecturas más frecuentes corresponden a una usuaria; las consultas por categoría, color, talla y los reportes agregados son menos frecuentes.</li></ul></article>
+  </div>
+
+  <h2 class="h2">Integridad y consultas</h2>
+  <p class="lead">El modelo usa restricciones e índices para mantener la unicidad y acelerar los patrones de acceso observados.</p>
+  <div class="tablewrap">
+    <table class="t">
+      <thead><tr><th>Regla</th><th>Implementación</th></tr></thead>
+      <tbody>
+        <tr><td>Correo de acceso</td><td>Índice único en usuario_a.</td></tr>
+        <tr><td>Identidad externa de producto</td><td>Unicidad de (id_tienda, id_externo) para evitar duplicados del catálogo.</td></tr>
+        <tr><td>Consultas por usuaria</td><td>Índices por usuaria en outfit y busqueda; calendario único por (id_usuario, fecha).</td></tr>
+        <tr><td>Llaves foráneas</td><td>Las relaciones dentro del mismo fragmento se validan en PostgreSQL; el router valida las que cruzan nodos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <article class="card"><h3>Objetos SQL</h3><p>Funciones: <code>total_outfit</code>, <code>outfits_por_estilo</code> (con INNER JOIN y GROUP BY), <code>resumen_por_categoria</code> y <code>colores_de_producto</code>.</p><p>El procedimiento <code>agregar_favorito</code> valida que el outfit pertenezca a la usuaria antes de registrar el favorito.</p></article>
+    <article class="card"><h3>Validaciones automáticas</h3><p>El trigger <code>producto_validar</code> rechaza ofertas mayores al precio y actualiza la fecha. <code>calendario_validar</code> impide programar outfits ajenos.</p><p>Los scripts de funciones del fragmento de usuarias reciben el esquema como parámetro y se aplican tanto a u0 como a u1.</p></article>
+  </div>
+
+  <h2 class="h2">Decisiones de persistencia</h2>
+  <ol class="steps">
+    <li><b>Snapshots de prendas.</b> Los outfits y favoritos guardan nombre, imagen y precio para seguir disponibles si la API externa deja de enviar una prenda.</li>
+    <li><b>Identificadores.</b> Los genera el router de la aplicación; por bloques, en U0 pares y en U1 impares</li>
+    <li><b>Composición flexible.</b> La base de datos no limita cuántas prendas puede contener un outfit; ese límite se valida en la aplicación.</li>
+    <li><b>Responsabilidades separadas.</b> PostgreSQL almacena el estado transaccional; MongoDB conserva eventos y resultados de análisis.</li>
+  </ol>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script>
+(function(){
+  const seen=new Set(), total=6;
+  const fillEl=document.querySelector('.de-progress .fill');
+  const txtEl=document.querySelector('.de-progress .txt');
+  function update(){
+    fillEl.style.width=(seen.size/total*100)+'%';
+    txtEl.textContent=seen.size+'/'+total;
+    if(seen.size===total&&!update.done){update.done=true;confetti();}
+  }
+  document.querySelectorAll('.de-card').forEach(c=>{
+    c.addEventListener('click',()=>{
+      c.classList.toggle('open');
+      if(!seen.has(c.dataset.id)){seen.add(c.dataset.id);update();}
+    });
+  });
+  function confetti(){
+    const c=document.createElement('div');c.className='de-confetti';
+    const chars=['✦','✧','★','✿','♡'],colors=['#e743a0','#ffd166','#a64c83','#f4a3d6','#c8f560'];
+    for(let i=0;i<40;i++){const sp=document.createElement('span');
+      sp.textContent=chars[Math.floor(Math.random()*chars.length)];
+      sp.style.left=Math.random()*100+'%';
+      sp.style.color=colors[Math.floor(Math.random()*colors.length)];
+      sp.style.animationDelay=Math.random()*0.8+'s';
+      sp.style.fontSize=(12+Math.random()*16)+'px';
+      c.appendChild(sp);}
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
+  }
+  const s=document.createElement('div');s.className='de-stars';
+  for(let i=0;i<15;i++){const st=document.createElement('span');st.textContent='✦';
+    st.style.left=Math.random()*100+'%';st.style.top=Math.random()*100+'%';
+    st.style.setProperty('--s',(10+Math.random()*15)+'px');
+    st.style.setProperty('--d',(5+Math.random()*5)+'s');
+    st.style.setProperty('--delay',(Math.random()*4)+'s');
+    s.appendChild(st);}
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

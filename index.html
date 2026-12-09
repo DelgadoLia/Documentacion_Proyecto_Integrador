@@ -10,6 +10,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&family=Codystar&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/modales.css">
+<style>
+/* Tarjetas de entregas */
+.win.news .bd time,
+.win.news .bd a { color: #34283a; font-weight: 700; text-decoration: none; }
+
+/* Todas las ventanas News comparten el mismo diseño base. */
+.win.news {
+  background: #f9dce9 !important;
+  color: #34283a !important;
+}
+.win.news .tb {
+  background: linear-gradient(90deg,#f4a3d6,#e24a9b) !important;
+  color: #34283a !important;
+}
+.win.news .btn {
+  background: #fff;
+  border-color: #34283a;
+  color: #34283a;
+  box-shadow: 0 3px 0 #e24a9b;
+}
+
+/* La aplicación destaca con el diseño que antes tenía la entrega final. */
+.win.news.app {
+  background: linear-gradient(145deg,#493c9d,#963b9c 40%,#e743a0 75%,#ffb28b) !important;
+  color: #6845ba !important;
+  border: 2px solid #34283a !important;
+  box-shadow: 6px 6px 0 #6a3ec8 !important;
+}
+.win.news.app .tb {
+  background: #34283a !important;
+  color: #ffd7a5 !important;
+}
+.win.news.app .bd,
+.win.news.app .bd time { color: #b0b1ce !important; }
+.win.news.app .btn {
+  background: #b7bee9;
+  border-color: #34283a;
+  color: #34283a;
+  box-shadow: 0 3px 0 #6a3ec8;
+}
+</style>
 </head>
 <body class="home">
 <aside id="side"></aside>
@@ -31,7 +72,7 @@
 
     <article class="win" style="left:47%;top:40px">
       <div class="tb"><span class="heart">♥</span><span>NODOS_DISTRIBUIDOS</span><span class="x">✕</span></div>
-      <div class="bd"><a href="nodos.html"><img src="assets/art-nodes.svg" alt="Cuatro nodos conectados"></a><p>Fragmentación y nodos</p></div>
+      <div class="bd"><a href="nodos.html"><img src="assets/art-nodes.svg" alt="Cuatro nodos conectados"></a><p>Fragmentación, replicación y nodos</p></div>
       <div class="btns"><a class="btn" href="nodos.html">Abrir(Y)</a><button class="btn close">Cerrar(N)</button></div>
     </article>
 
@@ -47,16 +88,34 @@
       <div class="btns"><a class="btn" href="equipo.html">Abrir(Y)</a><button class="btn close">Cerrar(N)</button></div>
     </article>
 
-    <article class="win news" style="left:60%;top:250px">
+        <article class="win news" style="left:6%;top:330px">
       <div class="tb"><span>News</span><span class="x">✕</span></div>
       <div class="bd"><time>2026.11.07</time> :Primera entrega</div>
-      <div class="btns"><a class="btn" href="equipo.html">Ver(Y)</a><button class="btn close">Cerrar(N)</button></div>
+      <div class="btns"><button class="btn ver" data-e="e1">Ver(Y)</button><button class="btn close">Cerrar(N)</button></div>
     </article>
 
-    <article class="win news" style="left:52%;top:340px">
+    <article class="win news" style="left:60%;top:250px">
       <div class="tb"><span>News</span><span class="x">✕</span></div>
-      <div class="bd"><time>PRÓXIMAMENTE</time> :Segunda entrega</div>
-      <div class="btns"><button class="btn close">Cerrar(N)</button></div>
+      <div class="bd"><time>2026.11.21</time> :Segunda entrega</div>
+      <div class="btns"><button class="btn ver" data-e="e2">Ver(Y)</button><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <article class="win news" style="left:24%;top:450px">
+      <div class="tb"><span>News</span><span class="x">✕</span></div>
+      <div class="bd"><time>2026.11.28</time> :Tercera entrega</div>
+      <div class="btns"><button class="btn ver" data-e="e3">Ver(Y)</button><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <article class="win news final" style="left:55%;top:400px">
+      <div class="tb"><span>★ Entrega final</span><span class="x">✕</span></div>
+      <div class="bd"><time>2026.12</time> :Proyecto final · sistema integrado</div>
+      <div class="btns"><button class="btn ver" data-e="e4">Ver(Y)</button><button class="btn close">Cerrar(N)</button></div>
+    </article>
+
+    <article class="win news app" style="left:68%;top:300px">
+      <div class="tb"><span>Aplicación</span><span class="x">✕</span></div>
+      <div class="bd"><p>Página de la Aplicación</p></div>
+      <div class="btns"><a class="btn" href="https://clue-me-in.onrender.com" target="_blank" rel="noopener noreferrer">Abrir(Y)</a><button class="btn close">Cerrar(N)</button></div>
     </article>
 
     <div class="ticker" aria-hidden="true"><span>CLUE-ME-IN ★ DESCUBRE ★ COMBINA ★ UNA PRENDA, MUCHAS TIENDAS ★ FLUTTER + PYTHON + BASES DISTRIBUIDAS ★ SEGURIDAD POR CAPAS ★</span></div>
@@ -69,6 +128,50 @@
 (function(){
   const desk=document.getElementById('desk');
   const wins=[...desk.querySelectorAll('.win')];
+    const ENTREGAS = {
+    e1: {t:'PRIMERA_ENTREGA', h:`
+      <p><b>Temática, contexto y alcance.</b> Se definió Clue-me-in como una plataforma
+      de descubrimiento de moda que genera outfits con prendas de distintas tiendas a partir de
+      una prenda elegida.</p>
+      <ul>
+        <li>Planteamiento del problema y público objetivo.</li>
+        <li>Propuesta del equipo y carta de acuerdo de uso de IA.</li>
+        <li>Respuestas a las observaciones de la revisión anterior (cambio de temática,
+        criterio de fragmentación y algoritmo de combinaciones).</li>
+      </ul>`},
+    e2: {t:'SEGUNDA_ENTREGA', h:`
+      <p><b>Estructura del sistema definida.</b></p>
+      <ul>
+        <li>Esquema relacional con procedimientos, funciones y triggers.</li>
+        <li>Arquitectura distribuida y postura CAP (AP).</li>
+        <li>Estructura del proyecto Python con módulos, pruebas e integración continua.</li>
+        <li>Prototipo de pantallas y navegación en Flutter.</li>
+        <li>Análisis de riesgos y marco legal.</li>
+      </ul>`},
+    e3: {t:'TERCERA_ENTREGA', h:`
+      <p><b>Sistema en desarrollo.</b></p>
+      <ul>
+        <li>MongoDB para el análisis de datos.</li>
+        <li>Servicios en POO conectados a ambas bases y gráficas.</li>
+        <li>App con recursos del dispositivo, almacenamiento local y consumo de la API.</li>
+        <li>Criptografía aplicada, hardening y detección de intrusos.</li>
+      </ul>`},
+    e4: {t:'ENTREGA_FINAL', h:`
+      <p><b>Sistema integrado y publicado.</b> Reporte técnico, bitácora de IA, registro de
+      decisiones y defensa individual con prueba de falla en vivo.</p>
+      <ul>
+        <li><b>Base de datos:</b> cuatro nodos PostgreSQL con fragmentación mixta y replicación
+        lógica, router en Python con cola de escrituras, promoción de primarios, monitoreo con
+        Prometheus y Grafana, roles de mínimo privilegio, respaldos
+        verificados.</li>
+      </ul>`}
+  };
+  desk.addEventListener('click', ev => {
+    const b = ev.target.closest('.ver');
+    if (!b) return;
+    const e = ENTREGAS[b.dataset.e];
+    openWindow({ title: e.t, html: e.h, btn: 'Cerrar', width: 460 });
+  });
   wins.forEach(w=>{
     window.makeDraggable(w);
     w.querySelector('.x').onclick=()=>w.style.display='none';

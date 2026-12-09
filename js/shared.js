@@ -11,6 +11,9 @@ const materias = [
     ['CONTEXTO', 'contexto.html'],
     ['EQUIPO', 'equipo.html'],
     ['PRIMERA ENTREGA', S.docs.entrega1, 1],
+    ['SEGUNDA ENTREGA', S.docs.entrega2, 1],
+    ['TERCERA ENTREGA', S.docs.entrega3, 1],
+    ['ENTREGA FINAL', S.docs.entrega4, 1],
     ['BITÁCORA DE IA', S.docs.bitacora, 1],
     ['CARTA DE ACUERDO', S.docs.carta, 1],
     ['ESTIMACIÓN DE COSTOS', 'presupuesto.html']
@@ -50,7 +53,13 @@ const materias = [
   { id: 'bd', label: 'BD DISTRIBUIDAS', items: [
     ['MODELO DE DATOS', 'modelo.html'],
     ['NODOS', 'nodos.html'],
-    ['MODELADO', S.docs.modelado, 1]
+    ['REQUISITOS E INTEGRIDAD', 'bd-integridad.html'],
+    ['REPLICACIÓN Y FALLAS', 'bd-replicacion.html'],
+    ['OPERACIÓN Y RESPALDO', 'bd-operacion.html'],
+    ['SEGURIDAD DE DATOS', 'bd-seguridad.html'],
+    ['ANALÍTICA · MONGODB', 'bd-analitica.html'],
+    ['MODELADO', S.docs.modelado, 1],
+    ['ENTREGA FINAL BD', S.docs.entregaFinalBD, 1]
   ]}
 ];
 const link = n => '<a href="' + n[1] + '"' +

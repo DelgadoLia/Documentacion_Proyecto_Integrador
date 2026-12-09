@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguridad de datos · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/bd-pages.css">
+<style>
+.wrap { margin: 0 auto; }
+</style>
+<link rel="stylesheet" href="css/data-engine.css">
+</head>
+<body class="inner bd-page">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / BD distribuidas</div>
+  <h1>Seguridad de datos</h1>
+  <p>Privilegios mínimos, protección de conexiones y exposición controlada de información personal.</p>
+</header>
+<div class="wrap">
+  <div class="banner"><strong>Principio aplicado:</strong> cada servicio usa un rol distinto y recibe solo los permisos necesarios para su función.</div>
+
+  <section class="de-hub">
+    <h2 class="de-hub-title">✦ Matriz de roles y privilegios</h2>
+    <p class="de-hub-hint">Haz clic en un rol para resaltar qué puede y qué no puede hacer. Los símbolos: <strong>✓</strong> permitido, <strong>◐</strong> parcial, <strong>✗</strong> denegado.</p>
+
+    <div class="de-matrix" id="matriz">
+      <div class="head">Rol</div>
+      <div class="head">Leer</div>
+      <div class="head">Escribir</div>
+      <div class="head">Crear objetos</div>
+      <div class="head">Info sensible</div>
+    </div>
+
+    <div class="de-progress">
+      <span>✦ Roles explorados</span>
+      <div class="bar"><div class="fill"></div></div>
+      <span class="txt">0/6</span>
+    </div>
+
+    <div class="de-info" id="de-info">
+      <h4>Haz clic en cualquier rol</h4>
+      <p>Verás qué permisos tiene realmente y por qué se configuró así.</p>
+    </div>
+  </section>
+
+  <h2 class="h2">Roles y privilegios</h2>
+  <div class="grid">
+    <article class="card"><h3>admin</h3><p>Administración del sistema y replicación; rol superusuario.</p></article>
+    <article class="card"><h3>app_rw</h3><p>Lectura y escritura de datos de la API; no crea objetos y no escribe en el nodo de solo réplica.</p></article>
+    <article class="card"><h3>reporter</h3><p>Solo lectura para reportes; de usuario_a únicamente expone id_usuario.</p></article>
+    <article class="card"><h3>exporter</h3><p>Permiso <code>pg_monitor</code> para recolectar métricas.</p></article>
+    <article class="card"><h3>analista</h3><p>Acceso únicamente a la vista con correo enmascarado.</p></article>
+    <article class="card"><h3>replicador</h3><p>Permiso de replicación entre los nodos.</p></article>
+  </div>
+
+  <h2 class="h2">Protección de datos</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>En tránsito</h3>
+      <p>Las conexiones entre nodos usan TLS con certificados autofirmados y viajan además por el túnel cifrado WireGuard. El reporte verificó TLS 1.3 con TLS_AES_256_GCM_SHA384 en las suscripciones de nodo0 y el mismo cifrado en nodo1.</p>
+    </article>
+    <article class="card">
+      <h3>En reposo y contraseñas</h3>
+      <p>PostgreSQL y MongoDB Community no incluyen cifrado transparente de datos; la protección en reposo depende del cifrado de disco del sistema anfitrión. Las contraseñas de usuarias se almacenan con bcrypt.</p>
+    </article>
+    <article class="card">
+      <h3>Enmascaramiento</h3>
+      <p>La vista <code>vista_usuario_enmascarada</code> muestra correos como <code>te***@mail.com</code>. El rol analista solo puede leer esa vista; el acceso directo a usuario_a se rechaza.</p>
+    </article>
+    <article class="card">
+      <h3>Credenciales administrativas</h3>
+      <p>Las contraseñas de roles son distintas y se guardan en archivos .env excluidos del repositorio. Se rotó la contraseña inicial y se retiró del repositorio un script que contenía una clave escrita.</p>
+    </article>
+  </div>
+
+  <h2 class="h2">Pruebas y administración</h2>
+  <ol class="steps">
+    <li><b>Acceso de servicios:</b> app_rw no puede crear tablas ni escribir en nodo3.</li>
+    <li><b>Acceso restringido:</b> se verificaron rechazos al intentar leer directamente datos de usuarias; se retiró a reporter el permiso global de lectura para impedir acceso a correos y hashes.</li>
+    <li><b>Administración del host:</b> el acceso mediante docker exec equivale a ser administrador del servidor; se mitiga limitando SSH y la pertenencia al grupo docker; la clave admin es el mismo en los cuatro nodos.</li>
+  </ol>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script>
+(function(){
+  const ROLES = {
+    admin: {
+      desc: "Administración del sistema y replicación; rol superusuario.",
+      perms: {read:"ok", write:"ok", create:"ok", sensitive:"ok"},
+      note: "Rol <strong>superusuario</strong>. Se reserva para tareas de administración y para crear suscripciones de replicación. Tiene acceso a todo, pero se usa lo mínimo posible."
+    },
+    app_rw: {
+      desc: "Lectura y escritura de datos de la API.",
+      perms: {read:"ok", write:"ok", create:"no", sensitive:"ok"},
+      note: "No crea objetos y <strong>no escribe en el nodo de solo réplica</strong> (nodo3). Necesita ver el correo de la usuaria para autenticar durante el login."
+    },
+    reporter: {
+      desc: "Solo lectura para reportes.",
+      perms: {read:"ok", write:"no", create:"no", sensitive:"no"},
+      note: "De <code>usuario_a</code> únicamente expone <code>id_usuario</code>. Se le retiró el permiso global de lectura para impedir el acceso a correos y hashes."
+    },
+    exporter: {
+      desc: "Recolector de métricas con pg_monitor.",
+      perms: {read:"no", write:"no", create:"no", sensitive:"partial"},
+      note: "Solo tiene acceso a <strong>métricas del sistema</strong> (<code>pg_monitor</code>). No lee datos de negocio, pero sí estadísticas internas del motor."
+    },
+    analista: {
+      desc: "Acceso únicamente a la vista con correo enmascarado.",
+      perms: {read:"partial", write:"no", create:"no", sensitive:"partial"},
+      note: "El acceso directo a <code>usuario_a</code> se rechaza. Solo ve la vista <code>vista_usuario_enmascarada</code> con correos como <code>te***@mail.com</code>."
+    },
+    replicador: {
+      desc: "Rol con permiso de replicación, creado para separar la replicación de la administración.",
+      perms: {read:"no", write:"no", create:"no", sensitive:"no"},
+      note: "Está definido, pero las suscripciones actuales se ejecutan con <code>admin</code>. Migrar la replicación a este rol queda como mejora pendiente."
+    }
+  };
+
+  const ORDER = ["admin","app_rw","reporter","exporter","analista","replicador"];
+  const SYM   = { ok:"✓", no:"✗", partial:"◐" };
+  const CLS   = { ok:"ok", no:"no", partial:"partial" };
+  const COLS  = ["read","write","create","sensitive"];
+
+  const matriz = document.getElementById('matriz');
+  // Construir filas
+  ORDER.forEach(role => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.dataset.id = role;
+    row.textContent = role;
+    matriz.appendChild(row);
+    COLS.forEach(col => {
+      const cell = document.createElement('div');
+      cell.className = 'cell ' + CLS[ROLES[role].perms[col]];
+      cell.dataset.id = role;
+      cell.dataset.col = col;
+      cell.textContent = SYM[ROLES[role].perms[col]];
+      matriz.appendChild(cell);
+    });
+  });
+
+  const seen = new Set(), total = ORDER.length;
+  const infoEl = document.getElementById('de-info');
+  const fillEl = document.querySelector('.de-progress .fill');
+  const txtEl  = document.querySelector('.de-progress .txt');
+
+  function update(){
+    fillEl.style.width = (seen.size/total*100) + '%';
+    txtEl.textContent = seen.size + '/' + total;
+    if(seen.size === total && !update.done){ update.done = true; confetti(); }
+  }
+
+  function select(role){
+    // limpiar
+    matriz.querySelectorAll('.row.sel').forEach(x => x.classList.remove('sel'));
+    matriz.querySelectorAll('.cell.hl').forEach(x => x.classList.remove('hl'));
+    // marcar fila y sus celdas
+    matriz.querySelector('.row[data-id="' + role + '"]').classList.add('sel');
+    matriz.querySelectorAll('.cell[data-id="' + role + '"]').forEach(c => c.classList.add('hl'));
+    // panel
+    const r = ROLES[role];
+    infoEl.innerHTML =
+      '<h4>' + role + '</h4>' +
+      '<p>' + r.desc + '</p>' +
+      '<p style="margin-top:10px">' + r.note + '</p>';
+    if(!seen.has(role)){ seen.add(role); update(); }
+  }
+
+  matriz.querySelectorAll('.row').forEach(row => {
+    row.addEventListener('click', () => select(row.dataset.id));
+  });
+  matriz.querySelectorAll('.cell').forEach(cell => {
+    cell.addEventListener('click', () => select(cell.dataset.id));
+  });
+
+  function confetti(){
+    const c = document.createElement('div');
+    c.className = 'de-confetti';
+    const chars = ['✦','✧','★','✿','♡','✳'];
+    const colors = ['#e743a0','#ffd166','#a64c83','#f4a3d6','#c8f560'];
+    for(let i=0;i<48;i++){
+      const sp = document.createElement('span');
+      sp.textContent = chars[Math.floor(Math.random()*chars.length)];
+      sp.style.left = Math.random()*100+'%';
+      sp.style.color = colors[Math.floor(Math.random()*colors.length)];
+      sp.style.animationDelay = Math.random()*0.8+'s';
+      sp.style.fontSize = (12+Math.random()*16)+'px';
+      c.appendChild(sp);
+    }
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3800);
+  }
+
+  const s = document.createElement('div');
+  s.className = 'de-stars';
+  for(let i=0;i<15;i++){
+    const st = document.createElement('span');
+    st.textContent = '✦';
+    st.style.left = Math.random()*100+'%';
+    st.style.top  = Math.random()*100+'%';
+    st.style.setProperty('--s',(10+Math.random()*15)+'px');
+    st.style.setProperty('--d',(5+Math.random()*5)+'s');
+    st.style.setProperty('--delay',(Math.random()*4)+'s');
+    s.appendChild(st);
+  }
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
