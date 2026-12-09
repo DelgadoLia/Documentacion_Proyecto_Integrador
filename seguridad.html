@@ -14,565 +14,201 @@
 
 <style>
 /* ===== CONFIGURACIÓN GENERAL ===== */
+html{min-height:100%;overflow-y:auto!important;scroll-behavior:smooth}
+body.inner{min-height:100vh;height:auto!important;overflow-x:hidden;overflow-y:auto!important}
+body.inner main{min-height:100vh;height:auto!important;overflow:visible!important}
+.mc-container{max-width:1200px;margin:auto;padding:20px 30px 65px}
 
-html {
-  min-height: 100%;
-  overflow-y: auto !important;
-  scroll-behavior: smooth;
-}
-
-body.inner {
-  min-height: 100vh;
-  height: auto !important;
-  overflow-x: hidden;
-  overflow-y: auto !important;
-}
-
-body.inner main {
-  min-height: 100vh;
-  height: auto !important;
-  overflow: visible !important;
-}
-
-.mc-container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px 30px 65px;
-}
-
-/* ===== PORTADA EDITORIAL ===== */
-
-.mc-poster {
-  min-height: 380px;
-  padding: 28px 35px;
-  margin-bottom: 55px;
-  border-radius: 5px;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: white;
-  background: linear-gradient(145deg, #493c9d, #963b9c 38%, #e743a0 72%, #ffb28b);
-}
-
-.mc-poster::after {
-  content: "✳";
-  position: absolute;
-  right: 20px;
-  top: 5px;
-  font-size: 260px;
-  line-height: 1;
-  color: rgba(255,255,255,.13);
-  transform: rotate(-15deg);
-  pointer-events: none;
-}
-
-.mc-poster-top,
-.mc-poster-bottom {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-family: Quicksand, sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.mc-poster-title {
-  position: relative;
-  z-index: 1;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(75px, 11vw, 125px);
-  font-weight: 700;
-  line-height: .8;
-  letter-spacing: -5px;
-}
-
-.mc-poster-title span { display: block; }
-
-.mc-poster-title span:last-child {
-  color: #ffd5a0;
-  font-style: italic;
-}
-
-.mc-poster-bottom a {
-  color: white;
-  text-decoration: none;
-  border-bottom: 1px solid white;
-  padding-bottom: 4px;
-}
+/* ===== PORTADA ===== */
+.mc-poster{min-height:380px;padding:28px 35px;margin-bottom:55px;border-radius:5px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;color:white;background:linear-gradient(145deg,#493c9d,#963b9c 38%,#e743a0 72%,#ffb28b)}
+.mc-poster::after{content:"✳";position:absolute;right:20px;top:5px;font-size:260px;line-height:1;color:rgba(255,255,255,.13);transform:rotate(-15deg);pointer-events:none}
+.mc-poster-top,.mc-poster-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;font-family:Quicksand,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px}
+.mc-poster-title{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(75px,11vw,125px);font-weight:700;line-height:.8;letter-spacing:-5px}
+.mc-poster-title span{display:block}
+.mc-poster-title span:last-child{color:#ffd5a0;font-style:italic}
+.mc-poster-bottom a{color:white;text-decoration:none;border-bottom:1px solid white;padding-bottom:4px}
 
 /* ===== ENCABEZADOS ===== */
-
-.mc-section { margin: 55px 0 25px; }
-
-.mc-heading { margin-bottom: 22px; }
-
-.mc-heading small {
-  display: block;
-  color: #b15b91;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 9px;
-}
-
-.mc-heading h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 40px;
-  line-height: 1;
-  margin: 0 0 12px;
-}
-
-.mc-heading p {
-  max-width: 800px;
-  font-size: 13px;
-  line-height: 1.9;
-  opacity: .85;
-}
+.mc-section{margin:55px 0 25px}
+.mc-heading{margin-bottom:22px}
+.mc-heading small{display:block;color:#b15b91;font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:9px}
+.mc-heading h2{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1;margin:0 0 12px}
+.mc-heading p{max-width:800px;font-size:13px;line-height:1.9;opacity:.85}
 
 /* ===== EXPLICACIÓN ===== */
+.mc-intro{padding:28px;border-radius:18px;background:linear-gradient(120deg,#f5e4f1,#eee3fa);margin-bottom:20px;position:relative;overflow:hidden}
+.mc-intro::after{content:"01";position:absolute;right:18px;bottom:-35px;font-family:'Cormorant Garamond',serif;font-size:130px;font-weight:700;color:rgba(160,90,150,.09)}
+.mc-intro h3{font-family:'Cormorant Garamond',serif;font-size:27px;margin:0 0 10px}
+.mc-intro p{position:relative;z-index:1;font-size:13px;line-height:1.95;margin:0}
+.mc-instructions{padding:22px 25px;margin:18px 0;border-left:5px solid #e743a0;background:#fff0f7;border-radius:0 14px 14px 0}
+.mc-instructions h3{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 8px}
+.mc-instructions p{font-size:12px;line-height:1.9;margin:0}
+.mc-warning{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;margin:22px 0 35px;border:1px solid #e8b6d1;border-radius:15px;background:#fff8fc}
+.mc-warning-icon{flex-shrink:0;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#f7d5e9;font-size:19px}
+.mc-warning h3{font-family:'Cormorant Garamond',serif;font-size:23px;margin:0 0 7px}
+.mc-warning p{font-size:12px;line-height:1.9;margin:0}
 
-.mc-intro {
-  padding: 28px;
-  border-radius: 18px;
-  background: linear-gradient(120deg, #f5e4f1, #eee3fa);
-  margin-bottom: 20px;
-  position: relative;
-  overflow: hidden;
-}
+/* ===== CUBO ===== */
+.mc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start;margin:22px 0}
+.mc-box{background:#fff8fc;color:#17122b;border:1.5px solid #dcb4d2;border-radius:15px;overflow:hidden;box-shadow:5px 5px 0 #e9b4d5;font-family:Quicksand,sans-serif}
+.mc-stage{position:relative;height:460px;overflow:hidden;background:radial-gradient(rgba(23,18,43,.13) 1.2px,transparent 1.6px) 0 0/8px 8px,linear-gradient(135deg,#ffd1e8 0%,#f3c8ff 55%,#c9f4ee 100%);cursor:grab;touch-action:none;user-select:none}
+.mc-stage:active{cursor:grabbing}
+.mc-cube{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.mc-c{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.mc-f{position:absolute;left:calc(var(--w)/-2);top:calc(var(--w)/-2);width:var(--w);height:var(--w);backface-visibility:hidden;display:grid;place-items:center;border:1px solid rgba(23,18,43,.55);font:700 19px Comfortaa,sans-serif;color:#17122b;transition:opacity .25s,background .25s}
+.mc-f.front{transform:translateZ(var(--h))}
+.mc-f.back{transform:rotateY(180deg) translateZ(var(--h))}
+.mc-f.right{transform:rotateY(90deg) translateZ(var(--h))}
+.mc-f.left{transform:rotateY(-90deg) translateZ(var(--h))}
+.mc-f.top{transform:rotateX(90deg) translateZ(var(--h))}
+.mc-f.bot{transform:rotateX(-90deg) translateZ(var(--h))}
+.mc-f.hot{color:white}
+.mc-c.off .mc-f{opacity:.14}
+.mc-c.sel .mc-f{box-shadow:inset 0 0 0 4px #17122b;border-color:#17122b}
+.mc-c:not(.off) .mc-f:hover{filter:brightness(1.12)}
+.mc-lbls{position:absolute;inset:0;pointer-events:none}
+.mc-l{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:1.5px solid #17122b;background:white;color:#17122b;font:700 12px Quicksand,sans-serif;padding:5px 10px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:transform .2s}
+.mc-l[data-a=s]{background:#c8f560}
+.mc-l[data-a=c]{background:#ffc247}
+.mc-l[data-a=g]{background:#7fe5d8}
+.mc-l:hover{filter:brightness(1.08);transform:translate(-50%,-50%) scale(1.06)}
+.mc-l[data-a].on{background:#e743a0;border-color:#17122b;color:white}
+.mc-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px;border-top:1px solid #e8c9dd;font-size:12px}
+.mc-scale{display:inline-flex;align-items:center;gap:7px}
+.mc-scale i{display:inline-block;width:85px;height:9px;border-radius:20px;background:linear-gradient(90deg,#eee0ff,#ff91c8,#c4126f)}
+.mc-btn{font:700 12px Quicksand,sans-serif;background:#f8d9eb;color:#17122b;border:1px solid #d79abf;border-radius:20px;padding:8px 14px;cursor:pointer;transition:background .2s,transform .2s}
+.mc-btn:hover{background:#f3b6d8;transform:translateY(-2px)}
+.mc-panel h3{margin:0;padding:18px 16px 5px;font:700 17px Comfortaa,sans-serif}
+.mc-panel .sub{padding:5px 16px 13px;font-size:12px;opacity:.85}
+.mc-list{max-height:390px;overflow:auto;padding:5px 10px 10px;border-top:1px dashed #e2b6d0}
+.mc-it{display:flex;gap:9px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f2dce9;padding:12px 6px;cursor:pointer;font:500 12px Quicksand,sans-serif;color:#17122b;transition:background .2s}
+.mc-it:hover{background:#ffeaf5}
+.mc-it small{margin-left:auto;opacity:.7;white-space:nowrap}
+.mc-it em{font-style:normal;font-size:10px;font-weight:700;color:#c4126f;white-space:nowrap}
+.mc-empty{padding:20px;font-size:13px;line-height:1.8}
+.mc-hint{font-size:12px;line-height:1.9;margin:18px 0;padding:17px 20px;background:#f3edf8;border-radius:12px}
 
-.mc-intro::after {
-  content: "01";
-  position: absolute;
-  right: 18px;
-  bottom: -35px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 130px;
-  font-weight: 700;
-  color: rgba(160,90,150,.09);
-}
+/* ===== EJES ===== */
+.mc-axes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 35px}
+.mc-axis{padding:18px;background:#f8edf5;border-radius:14px}
+.mc-axis h3{font-family:'Cormorant Garamond',serif;font-size:23px;margin:0 0 9px}
+.mc-axis p{font-size:11px;line-height:1.8;margin:0}
+.mc-axis:nth-child(1){background:#e7dafa}
+.mc-axis:nth-child(2){background:#f8e1b9}
+.mc-axis:nth-child(3){background:#cceee7}
 
-.mc-intro h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
-  margin: 0 0 10px;
-}
+/* ===== CONTROLES APLICADOS ===== */
+.mc-ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 10px}
+.mc-ctl article{padding:18px;border-radius:14px;background:#fff8fc;border:1px solid #e8b6d1}
+.mc-ctl b{display:inline-block;font:700 10px Quicksand,sans-serif;letter-spacing:1.5px;color:#b15b91;margin-bottom:6px}
+.mc-ctl p{font-size:12px;line-height:1.8;margin:0}
 
-.mc-intro p {
-  position: relative;
-  z-index: 1;
-  font-size: 13px;
-  line-height: 1.95;
-  margin: 0;
-}
-
-/* ===== INSTRUCCIONES ===== */
-
-.mc-instructions {
-  padding: 22px 25px;
-  margin: 18px 0;
-  border-left: 5px solid #e743a0;
-  background: #fff0f7;
-  border-radius: 0 14px 14px 0;
-}
-
-.mc-instructions h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  margin: 0 0 8px;
-}
-
-.mc-instructions p {
-  font-size: 12px;
-  line-height: 1.9;
-  margin: 0;
-}
-
-/* ===== AVISO DE ESCENARIOS ===== */
-
-.mc-warning {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 22px 24px;
-  margin: 22px 0 35px;
-  border: 1px solid #e8b6d1;
-  border-radius: 15px;
-  background: #fff8fc;
-}
-
-.mc-warning-icon {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #f7d5e9;
-  font-size: 19px;
-}
-
-.mc-warning h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
-  margin: 0 0 7px;
-}
-
-.mc-warning p {
-  font-size: 12px;
-  line-height: 1.9;
-  margin: 0;
-}
-
-/* ===== CUBO INTERACTIVO ===== */
-
-.mc {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
-  margin: 22px 0;
-}
-
-.mc-box {
-  background: #fff8fc;
-  color: #17122b;
-  border: 1.5px solid #dcb4d2;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 5px 5px 0 #e9b4d5;
-  font-family: Quicksand, sans-serif;
-}
-
-.mc-stage {
-  position: relative;
-  height: 460px;
-  overflow: hidden;
-  background:
-    radial-gradient(rgba(23,18,43,.13) 1.2px, transparent 1.6px) 0 0/8px 8px,
-    linear-gradient(135deg, #ffd1e8 0%, #f3c8ff 55%, #c9f4ee 100%);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.mc-stage:active { cursor: grabbing; }
-
-.mc-cube {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-}
-
-.mc-c {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-style: preserve-3d;
-}
-
-.mc-f {
-  position: absolute;
-  left: calc(var(--w) / -2);
-  top: calc(var(--w) / -2);
-  width: var(--w);
-  height: var(--w);
-  backface-visibility: hidden;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(23,18,43,.55);
-  font: 700 19px Comfortaa, sans-serif;
-  color: #17122b;
-  transition: opacity .25s, background .25s;
-}
-
-.mc-f.front { transform: translateZ(var(--h)); }
-.mc-f.back  { transform: rotateY(180deg) translateZ(var(--h)); }
-.mc-f.right { transform: rotateY(90deg) translateZ(var(--h)); }
-.mc-f.left  { transform: rotateY(-90deg) translateZ(var(--h)); }
-.mc-f.top   { transform: rotateX(90deg) translateZ(var(--h)); }
-.mc-f.bot   { transform: rotateX(-90deg) translateZ(var(--h)); }
-
-.mc-f.hot { color: white; }
-
-.mc-c.off .mc-f { opacity: .14; }
-
-.mc-c.sel .mc-f {
-  box-shadow: inset 0 0 0 4px #17122b;
-  border-color: #17122b;
-}
-
-.mc-c:not(.off) .mc-f:hover { filter: brightness(1.12); }
-
-/* ===== ETIQUETAS DEL CUBO ===== */
-
-.mc-lbls {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.mc-l {
-  position: absolute;
-  pointer-events: auto;
-  transform: translate(-50%, -50%);
-  border: 1.5px solid #17122b;
-  background: white;
-  color: #17122b;
-  font: 700 12px Quicksand, sans-serif;
-  padding: 5px 10px;
-  border-radius: 99px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform .2s;
-}
-
-.mc-l[data-a=s] { background: #c8f560; }
-.mc-l[data-a=c] { background: #ffc247; }
-.mc-l[data-a=g] { background: #7fe5d8; }
-
-.mc-l:hover {
-  filter: brightness(1.08);
-  transform: translate(-50%, -50%) scale(1.06);
-}
-
-.mc-l[data-a].on {
-  background: #e743a0;
-  border-color: #17122b;
-  color: white;
-}
-
-/* ===== CONTROLES ===== */
-
-.mc-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px;
-  border-top: 1px solid #e8c9dd;
-  font-size: 12px;
-}
-
-.mc-scale {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.mc-scale i {
-  display: inline-block;
-  width: 85px;
-  height: 9px;
-  border-radius: 20px;
-  background: linear-gradient(90deg, #eee0ff, #ff91c8, #c4126f);
-}
-
-.mc-btn {
-  font: 700 12px Quicksand, sans-serif;
-  background: #f8d9eb;
-  color: #17122b;
-  border: 1px solid #d79abf;
-  border-radius: 20px;
-  padding: 8px 14px;
-  cursor: pointer;
-  transition: background .2s, transform .2s;
-}
-
-.mc-btn:hover {
-  background: #f3b6d8;
-  transform: translateY(-2px);
-}
-
-/* ===== PANEL DE RIESGOS ===== */
-
-.mc-panel h3 {
-  margin: 0;
-  padding: 18px 16px 5px;
-  font: 700 17px Comfortaa, sans-serif;
-}
-
-.mc-panel .sub {
-  padding: 5px 16px 13px;
-  font-size: 12px;
-  opacity: .85;
-}
-
-.mc-list {
-  max-height: 390px;
-  overflow: auto;
-  padding: 5px 10px 10px;
-  border-top: 1px dashed #e2b6d0;
-}
-
-.mc-it {
-  display: flex;
-  gap: 9px;
-  align-items: baseline;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid #f2dce9;
-  padding: 12px 6px;
-  cursor: pointer;
-  font: 500 12px Quicksand, sans-serif;
-  color: #17122b;
-  transition: background .2s;
-}
-
-.mc-it:hover { background: #ffeaf5; }
-
-.mc-it small {
-  margin-left: auto;
-  opacity: .7;
-  white-space: nowrap;
-}
-
-.mc-empty {
-  padding: 20px;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.mc-hint {
-  font-size: 12px;
-  line-height: 1.9;
-  margin: 18px 0;
-  padding: 17px 20px;
-  background: #f3edf8;
-  border-radius: 12px;
-}
-
-/* ===== EJES Y DIMENSIONES ===== */
-
-.mc-axes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 20px 0 35px;
-}
-
-.mc-axis {
-  padding: 18px;
-  background: #f8edf5;
-  border-radius: 14px;
-}
-
-.mc-axis h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
-  margin: 0 0 9px;
-}
-
-.mc-axis p {
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 0;
-}
-
-.mc-axis:nth-child(1) { background: #e7dafa; }
-.mc-axis:nth-child(2) { background: #f8e1b9; }
-.mc-axis:nth-child(3) { background: #cceee7; }
+/* ===== COSTOS ===== */
+.mc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.mc-kpi{padding:24px 20px;border-radius:16px;background:linear-gradient(135deg,#f5e4f1,#eee3fa)}
+.mc-kpi small{display:block;font:700 10px Quicksand,sans-serif;letter-spacing:1.5px;color:#b15b91;margin-bottom:8px}
+.mc-kpi strong{display:block;font-family:'Cormorant Garamond',serif;font-size:46px;line-height:1}
+.mc-kpi span{display:block;margin-top:9px;font-size:12px;line-height:1.7}
+.mc-note{font-size:12px;line-height:1.9;margin:10px 0 0;padding:15px 20px;background:#f3edf8;border-radius:12px}
+.mc-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.mc-plan{padding:24px 20px;border-radius:16px;border:1.5px solid #dcb4d2;background:#fff8fc;box-shadow:5px 5px 0 #e9b4d5}
+.mc-plan:nth-child(2){background:#fff0f7}
+.mc-plan:nth-child(3){background:linear-gradient(145deg,#493c9d,#963b9c 60%,#e743a0);color:white;border-color:#493c9d;box-shadow:5px 5px 0 #c9a4e0}
+.mc-plan h3{font:700 15px Comfortaa,sans-serif;margin:0 0 10px}
+.mc-plan strong{display:block;font-family:'Cormorant Garamond',serif;font-size:42px;line-height:1}
+.mc-plan strong small{font:500 12px Quicksand,sans-serif}
+.mc-plan p{font-size:12px;line-height:1.8;margin:10px 0 0}
+.mc-roi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.mc-roi div{padding:18px;border-radius:14px;background:#cceee7;text-align:center}
+.mc-roi div:nth-child(2){background:#f8e1b9}
+.mc-roi div:nth-child(3){background:#e7dafa}
+.mc-roi div:nth-child(4){background:#ffc9e3}
+.mc-roi strong{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1}
+.mc-roi span{display:block;margin-top:7px;font-size:11px;line-height:1.6}
+.mc-rule{display:flex;gap:14px;align-items:center;padding:18px 22px;margin:18px 0;border-left:5px solid #e743a0;background:#fff0f7;border-radius:0 14px 14px 0;font-size:13px;line-height:1.8}
 
 /* ===== CIERRE ===== */
-
-.mc-final {
-  padding: 32px;
-  border-radius: 20px;
-  text-align: center;
-  background: linear-gradient(120deg, #f4d9e9, #e8def7);
-  margin-top: 40px;
-}
-
-.mc-final h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px;
-  margin: 0 0 10px;
-}
-
-.mc-final p {
-  max-width: 700px;
-  margin: auto;
-  font-size: 12px;
-  line-height: 1.9;
-}
+.mc-final{padding:32px;border-radius:20px;text-align:center;background:linear-gradient(120deg,#f4d9e9,#e8def7);margin-top:40px}
+.mc-final h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0 0 10px}
+.mc-final p{max-width:700px;margin:auto;font-size:12px;line-height:1.9}
 
 /* ===== ANIMACIONES ===== */
-
-.mc-reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.mc-reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.mc-l:focus-visible,
-.mc-it:focus-visible,
-.mc-btn:focus-visible {
-  outline: 3px solid #e743a0;
-  outline-offset: 3px;
-}
+.mc-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.mc-reveal.visible{opacity:1;transform:translateY(0)}
+.mc-l:focus-visible,.mc-it:focus-visible,.mc-btn:focus-visible{outline:3px solid #e743a0;outline-offset:3px}
 
 /* ===== RESPONSIVE ===== */
-
-@media (max-width: 980px) {
-  .mc { grid-template-columns: 1fr; }
+@media(max-width:980px){.mc{grid-template-columns:1fr}.mc-roi{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.mc-axes,.mc-ctl,.mc-kpis,.mc-plans{grid-template-columns:1fr}}
+@media(max-width:550px){
+ .mc-container{padding:12px 15px 45px}
+ .mc-poster{min-height:320px;padding:22px}
+ .mc-poster-title{font-size:72px;letter-spacing:-3px}
+ .mc-poster-top,.mc-poster-bottom{font-size:8px}
+ .mc-stage{height:380px}
+ .mc-foot{gap:12px}
+ .mc-warning{padding:17px}
+ .mc-heading h2{font-size:34px}
+ .mc-roi{grid-template-columns:1fr}
 }
+@media(prefers-reduced-motion:reduce){.mc-reveal{opacity:1;transform:none;transition:none}}
 
-@media (max-width: 700px) {
-  .mc-axes { grid-template-columns: 1fr; }
-}
+/* ===== DINAMISMO Y ANIMACIONES ===== */
+.mc-progress{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,#493c9d,#e743a0,#ffb28b);z-index:60;transition:width .1s linear}
+.mc-dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:15px;z-index:40}
+.mc-dots a{width:12px;height:12px;border-radius:50%;border:2px solid #b15b91;background:transparent;position:relative;transition:transform .3s,background .3s}
+.mc-dots a.on{background:#e743a0;transform:scale(1.4)}
+.mc-dots a::after{content:attr(data-t);position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font:700 11px Quicksand,sans-serif;background:#17122b;color:#fff;padding:4px 10px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s}
+.mc-dots a:hover::after{opacity:1}
+@media(max-width:1100px){.mc-dots{display:none}}
 
-@media (max-width: 550px) {
-  .mc-container { padding: 12px 15px 45px; }
+.mc-poster{background-size:220% 220%;animation:mcGrad 14s ease infinite}
+@keyframes mcGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.mc-poster::after{animation:mcSpin 50s linear infinite}
+@keyframes mcSpin{to{transform:rotate(345deg)}}
+.mc-poster-title span{animation:mcRise .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*.14s + .2s)}
+@keyframes mcRise{from{opacity:0;transform:translateY(45px)}}
+.mc-warning-icon{animation:mcRing 2.6s ease-out infinite}
+@keyframes mcRing{0%{box-shadow:0 0 0 0 rgba(231,67,160,.45)}70%,100%{box-shadow:0 0 0 13px rgba(231,67,160,0)}}
 
-  .mc-poster {
-    min-height: 320px;
-    padding: 22px;
-  }
+.mc-stg>*{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease,box-shadow .3s,background .25s;transition-delay:calc(var(--k,0)*90ms)}
+.mc-reveal.visible .mc-stg>*{opacity:1;transform:none}
+.mc-reveal.visible .mc-stg.done>*{transition-delay:0s}
+.mc-reveal.visible .mc-stg>*:hover{transform:translateY(-6px)}
 
-  .mc-poster-title {
-    font-size: 72px;
-    letter-spacing: -3px;
-  }
+.mc-stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.mc-chip{display:flex;align-items:baseline;gap:8px;font:700 12px Quicksand,sans-serif;background:#fff8fc;color:#17122b;border:1.5px solid #dcb4d2;border-radius:99px;padding:8px 16px;cursor:pointer}
+.mc-chip b{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1}
+.mc-chip.on{background:#e743a0;color:#fff;border-color:#17122b}
+.mc-chip.static{cursor:default;background:#cceee7}
 
-  .mc-poster-top,
-  .mc-poster-bottom { font-size: 8px; }
+.mc-cube.in .mc-f{animation:mcPop .6s ease backwards;animation-delay:calc(var(--d)*25ms)}
+@keyframes mcPop{from{opacity:0}}
+.mc-stage.hlmode .mc-c:not(.hl) .mc-f{opacity:.15}
+.mc-c.hl .mc-f{box-shadow:inset 0 0 0 4px #17122b;animation:mcBlink 1s ease-in-out infinite}
+@keyframes mcBlink{50%{filter:brightness(1.35)}}
+.mc-it{animation:mcSlide .35s ease backwards;animation-delay:calc(var(--n,0)*35ms)}
+@keyframes mcSlide{from{opacity:0;transform:translateX(14px)}}
 
-  .mc-stage { height: 380px; }
-
-  .mc-foot { gap: 12px; }
-
-  .mc-warning { padding: 17px; }
-
-  .mc-heading h2 { font-size: 34px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mc-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+.mc-plan{cursor:pointer}
+.mc-plan.active{outline:3px solid #17122b;outline-offset:4px}
+.mc-plan.active h3::after{content:" ✓"}
+.mc-slide{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 20px;background:#f3edf8;border-radius:12px;font-size:12px;font-weight:700}
+.mc-slide input{flex:1;min-width:180px;accent-color:#e743a0}
+.mc-bar{height:14px;border-radius:99px;background:#f2dce9;overflow:hidden;margin:4px 0}
+.mc-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#493c9d,#e743a0,#ffb28b);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.mc-barlbl{display:flex;justify-content:space-between;font-size:10px;opacity:.7}
+@media(prefers-reduced-motion:reduce){
+ .mc-poster,.mc-poster::after,.mc-poster-title span,.mc-warning-icon,.mc-it,.mc-cube.in .mc-f{animation:none}
+ .mc-stg>*{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 
 <body class="inner">
 
+<div class="mc-progress" id="prog"></div>
+<nav class="mc-dots" id="dots" aria-label="Secciones"></nav>
 <aside id="side"></aside>
 
 <main>
@@ -580,37 +216,23 @@ body.inner main {
 <header class="hdr">
   <div class="crumb">Clue-me-in / Seguridad en Sistemas de Cómputo I</div>
   <h1>Seguridad de la información</h1>
-  <p>Identificación de riesgos mediante el modelo tridimensional de McCumber.</p>
+  <p>Identificación de riesgos mediante el modelo tridimensional de McCumber y su impacto en los costos del proyecto.</p>
 </header>
 
 <div class="mc-container">
 
   <!-- PORTADA -->
-
   <section class="mc-poster mc-reveal">
-
-    <div class="mc-poster-top">
-      <span>CLUE-ME-IN</span>
-      <span>SEGURIDAD INFORMÁTICA</span>
-    </div>
-
-    <div class="mc-poster-title">
-      <span>EL CUBO</span>
-      <span>DE</span>
-      <span>McCUMBER.</span>
-    </div>
-
+    <div class="mc-poster-top"><span>CLUE-ME-IN</span><span>SEGURIDAD INFORMÁTICA</span></div>
+    <div class="mc-poster-title"><span style="--i:0">EL CUBO</span><span style="--i:1">DE</span><span style="--i:2">McCUMBER.</span></div>
     <div class="mc-poster-bottom">
       <span>CONFIDENCIALIDAD · INTEGRIDAD · DISPONIBILIDAD</span>
       <a href="#modelo">EXPLORAR MODELO ↓</a>
     </div>
-
   </section>
 
   <!-- EXPLICACIÓN -->
-
   <section class="mc-reveal" id="modelo">
-
     <div class="mc-heading">
       <small>01 / FUNDAMENTO</small>
       <h2>¿Por qué elegimos este modelo?</h2>
@@ -619,59 +241,87 @@ body.inner main {
     <div class="mc-intro">
       <h3>Una visión tridimensional de la seguridad</h3>
       <p>
-        Se eligió el cubo de McCumber porque el enfoque principal
-        de esta entrega era la tríada CIA (Confidencialidad,
-        Integridad y Disponibilidad), y necesitábamos una forma
-        de visualizar cómo aplicar cada uno de estos principios
-        en diferentes situaciones. El cubo permite relacionar
-        los objetivos de seguridad con los estados de la información
-        y las medidas de protección, facilitando la identificación
-        de posibles riesgos y sus soluciones.
+        Antes de estimar cuánto costaría operar Clue-me-in, primero identificamos
+        qué activos necesitábamos proteger y qué riesgos podían afectarlos.
+        Se eligió el cubo de McCumber porque el enfoque principal de esta entrega
+        era la tríada CIA (Confidencialidad, Integridad y Disponibilidad), y
+        necesitábamos una forma de visualizar cómo aplicar cada uno de estos
+        principios en diferentes situaciones. El cubo relaciona los objetivos de
+        seguridad con los estados de la información y las medidas de protección,
+        y facilita la identificación de riesgos y sus soluciones.
       </p>
     </div>
-
-    <div class="mc-instructions">
-      <h3>¿Cómo explorar el cubo?</h3>
-      <p>
-        Arrastra el cubo para girarlo y observar sus diferentes caras.
-        Selecciona una etiqueta para resaltar una dimensión completa
-        o pulsa un cubito para consultar los riesgos asociados
-        a esa combinación. El número de cada cubito representa
-        la cantidad de riesgos identificados; cuanto más intenso
-        sea el color rosa, mayor será su cantidad.
-      </p>
-    </div>
-
-    <!-- AVISO IMPORTANTE -->
 
     <div class="mc-warning">
       <div class="mc-warning-icon">ⓘ</div>
       <div>
         <h3>Alcance de los escenarios representados</h3>
         <p>
-          Los riesgos mostrados son <strong>suposiciones y escenarios
-          potenciales</strong> planteados a partir de las características
-          conocidas del proyecto a la fecha del 06/11/2026.
-          Aunque son situaciones que podrían presentarse durante
-          el desarrollo o funcionamiento del sistema, no representan
-          incidentes ocurridos ni vulnerabilidades comprobadas.
-          Su identificación en el cubo tiene un propósito preventivo
-          e ilustrativo. La evaluación, priorización, comprobación
-          y tratamiento de estos escenarios se realizarán mediante
-          una metodología específica en una etapa posterior
-          del proyecto.
+          Los riesgos mostrados se plantean a partir de las características del
+          proyecto a la fecha del 08/12/2026. La mayoría son
+          <strong>escenarios potenciales</strong> con propósito preventivo.
+          Los marcados como <strong>«observado»</strong> se presentaron durante
+          el desarrollo (por ejemplo, escaneos SSH reales y falsos positivos de
+          Suricata) y quedaron documentados en la bitácora y el registro de
+          decisiones. La priorización de cada escenario es cualitativa
+          (alta, media o baja); una evaluación cuantitativa se haría con una
+          metodología específica en una etapa posterior.
         </p>
       </div>
     </div>
-
   </section>
 
-  <!-- CUBO -->
-
-  <section class="mc-reveal">
-
+  <!-- DIMENSIONES -->
+  <section class="mc-section mc-reveal" id="ejes">
     <div class="mc-heading">
-      <small>02 / EXPLORACIÓN INTERACTIVA</small>
+      <small>02 / DIMENSIONES DEL MODELO</small>
+      <h2>Los tres ejes de seguridad</h2>
+      <p>El modelo relaciona tres dimensiones que permiten analizar la seguridad de la información desde diferentes perspectivas.</p>
+    </div>
+
+    <div class="mc-axes mc-stg">
+      <article class="mc-axis">
+        <h3>Objetivos de seguridad</h3>
+        <p>
+          <strong>Confidencialidad:</strong> impedir el acceso a información por personas no autorizadas.<br><br>
+          <strong>Integridad:</strong> conservar la exactitud y consistencia de los datos.<br><br>
+          <strong>Disponibilidad:</strong> garantizar el acceso a la información cuando sea necesario.
+        </p>
+      </article>
+      <article class="mc-axis">
+        <h3>Estados de la información</h3>
+        <p>
+          <strong>Transmisión:</strong> información que viaja entre dispositivos o sistemas.<br><br>
+          <strong>Almacenamiento:</strong> información guardada en bases de datos o dispositivos.<br><br>
+          <strong>Procesamiento:</strong> información que está siendo utilizada o modificada.
+        </p>
+      </article>
+      <article class="mc-axis">
+        <h3>Medidas de protección</h3>
+        <p>
+          <strong>Tecnología:</strong> herramientas y controles técnicos de seguridad.<br><br>
+          <strong>Políticas y prácticas:</strong> reglas y procedimientos para proteger los recursos.<br><br>
+          <strong>Personas:</strong> capacitación, concientización y revisión entre integrantes.
+        </p>
+      </article>
+    </div>
+
+    <div class="mc-heading"><small>CONTROLES APLICADOS</small><h2>Del riesgo a la medida</h2></div>
+    <div class="mc-ctl mc-stg">
+      <article><b>CONFIDENCIALIDAD · ALMACENAMIENTO</b><p>Las contraseñas se guardan con hash (bcrypt, costo 12) y las medidas corporales se cifran con AES-256-GCM.</p></article>
+      <article><b>CONFIDENCIALIDAD · TRANSMISIÓN</b><p>La información que viaja se protege con TLS (HTTPS) en la API y con VPN (WireGuard) entre los nodos.</p></article>
+      <article><b>CONFIDENCIALIDAD · PROCESAMIENTO</b><p>La API controla con roles y tokens con expiración quién puede realizar cada acción.</p></article>
+      <article><b>INTEGRIDAD</b><p>Los respaldos se firman con Ed25519 y se verifican antes de restaurar; cualquier alteración invalida la firma.</p></article>
+      <article><b>DISPONIBILIDAD</b><p>Las bases de datos se replican entre nodos; se probó la caída del hub y la sincronización al volver.</p></article>
+      <article><b>PERSONAS Y POLÍTICAS</b><p>Los cambios se revisan entre integrantes mediante pull requests, y el uso de IA se registra en la bitácora.</p></article>
+    </div>
+  </section>
+
+
+  <!-- CUBO -->
+  <section class="mc-reveal" id="cubo">
+    <div class="mc-heading">
+      <small>03 / EXPLORACIÓN INTERACTIVA</small>
       <h2>Mapa de riesgos</h2>
       <p>
         Explora las combinaciones entre los objetivos de seguridad,
@@ -680,117 +330,86 @@ body.inner main {
       </p>
     </div>
 
+    <div class="mc-stats mc-stg" id="stats"></div>
+
     <div class="mc">
-
       <section class="mc-box">
-
         <div class="mc-stage" id="stage" aria-label="Cubo de McCumber en tres dimensiones">
           <div class="mc-cube" id="cube"></div>
           <div class="mc-lbls" id="lbls"></div>
         </div>
-
         <div class="mc-foot">
           <span class="mc-scale">Menos <i></i> Más riesgos</span>
-          <button class="mc-btn" id="reset" type="button">↻ Restablecer vista</button>
+          <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="mc-btn" id="spin" type="button">⏸ Pausar giro</button><button class="mc-btn" id="reset" type="button">↻ Restablecer vista</button></span>
         </div>
-
       </section>
-
       <aside class="mc-box mc-panel" id="panel" aria-live="polite"></aside>
-
     </div>
 
     <p class="mc-hint">
       <strong>Cómo interpretar el cubo:</strong>
-      Los ejes representan el objetivo de seguridad,
-      el estado de la información y la medida de protección.
-      Los cubitos muestran las combinaciones entre estas dimensiones.
-      Selecciona cualquiera para consultar los escenarios asociados.
+      Los ejes representan el objetivo de seguridad, el estado de la información
+      y la medida de protección. Los cubitos muestran las combinaciones entre
+      estas dimensiones. La combinación central (Integridad · Almacenamiento ·
+      Políticas) queda dentro del cubo y no se ve; sus riesgos se consultan
+      filtrando con las etiquetas.
     </p>
-
   </section>
 
-  <!-- DIMENSIONES -->
-
-  <section class="mc-section mc-reveal">
-
+  <!-- COSTOS -->
+  <section class="mc-section mc-reveal" id="costos">
     <div class="mc-heading">
-      <small>03 / DIMENSIONES DEL MODELO</small>
-      <h2>Los tres ejes de seguridad</h2>
-      <p>
-        El modelo relaciona tres dimensiones que permiten
-        analizar la seguridad de la información desde
-        diferentes perspectivas.
-      </p>
+      <small>04 / DEL ANÁLISIS AL COSTO</small>
+      <h2>¿Cuánto cuesta construir y operar Clue-me-in?</h2>
+      <p>El análisis de riesgos definió las medidas de seguridad que necesita el sistema; esas medidas se consideraron al evaluar los recursos y costos de su infraestructura.</p>
     </div>
-
-    <div class="mc-axes">
-
-      <article class="mc-axis">
-        <h3>Objetivos de seguridad</h3>
-        <p>
-          <strong>Confidencialidad:</strong> impedir el acceso
-          a información por personas no autorizadas.
-          <br><br>
-          <strong>Integridad:</strong> conservar la exactitud
-          y consistencia de los datos.
-          <br><br>
-          <strong>Disponibilidad:</strong> garantizar el acceso
-          a la información cuando sea necesario.
-        </p>
-      </article>
-
-      <article class="mc-axis">
-        <h3>Estados de la información</h3>
-        <p>
-          <strong>Transmisión:</strong> información que viaja
-          entre dispositivos o sistemas.
-          <br><br>
-          <strong>Almacenamiento:</strong> información guardada
-          en bases de datos o dispositivos.
-          <br><br>
-          <strong>Procesamiento:</strong> información que está
-          siendo utilizada o modificada.
-        </p>
-      </article>
-
-      <article class="mc-axis">
-        <h3>Medidas de protección</h3>
-        <p>
-          <strong>Tecnología:</strong> herramientas y controles
-          técnicos de seguridad.
-          <br><br>
-          <strong>Políticas y prácticas:</strong> reglas y
-          procedimientos para proteger los recursos.
-          <br><br>
-          <strong>Educación:</strong> capacitación y concientización
-          de las personas usuarias.
-        </p>
-      </article>
-
+    <div class="mc-kpis mc-stg">
+      <div class="mc-kpi"><small>PUNTOS DE FUNCIÓN AJUSTADOS</small><strong data-count="337">337</strong><span>Estimación del tamaño del proyecto por puntos de función.</span></div>
+      <div class="mc-kpi"><small>ESFUERZO</small><strong data-count="34" data-pre="≈ ">≈ 34</strong><span>meses-persona de desarrollo.</span></div>
+      <div class="mc-kpi"><small>VALOR DEL DESARROLLO</small><strong data-count="337280" data-pre="$">$337,280</strong><span>MXN. Costo de contratar el desarrollo.</span></div>
     </div>
+    <div class="mc-kpis mc-stg">
+      <div class="mc-kpi"><small>OPERACIÓN · SERVIDOR CENTRAL EN LA NUBE</small><strong data-count="38" data-pre="≈ " data-suf=" USD">≈ 38 USD</strong><span>al mes, unos <b data-count="683" data-pre="$" data-suf=" MXN">$683 MXN</b>.</span></div>
+    </div>
+  </section>
 
+  <!-- MODELO DE NEGOCIO -->
+  <section class="mc-section mc-reveal" id="negocio">
+    <div class="mc-heading">
+      <small>05 / MODELO DE NEGOCIO</small>
+      <h2>¿Cómo ganamos?</h2>
+      <p>Las marcas pagan una mensualidad por tener su catálogo en Clue-me-in. Selecciona un plan y mueve el control de marcas para simular.</p>
+    </div>
+    <div class="mc-plans mc-stg" id="plans">
+      <article class="mc-plan" data-plan="Básico" data-price="990" tabindex="0" role="button"><h3>Básico</h3><strong>$<span data-count="990">990</span> <small>/ mes</small></strong><p>Hasta 500 productos.</p></article>
+      <article class="mc-plan active" data-plan="Crecimiento" data-price="2490" tabindex="0" role="button"><h3>Crecimiento</h3><strong>$<span data-count="2490">2,490</span> <small>/ mes</small></strong><p>Hasta 3,000 productos.</p></article>
+      <article class="mc-plan" data-plan="Premium" data-price="4990" tabindex="0" role="button"><h3>Premium</h3><strong>$<span data-count="4990">4,990</span> <small>/ mes</small></strong><p>Catálogo amplio y reportes de analítica.</p></article>
+    </div>
+    <div class="mc-rule"><span style="font-size:22px">✦</span><span><strong>Pagar da presencia en la app, no preferencia en las recomendaciones.</strong> El algoritmo de outfits no cambia según el plan contratado.</span></div>
+    <div class="mc-slide"><label for="brands">Marcas en Clue-me-in: <b id="nBrands">10</b></label><input id="brands" type="range" min="1" max="40" value="10"></div>
+    <div class="mc-roi mc-stg">
+      <div><strong id="rBrands">10</strong><span id="rLbl">marcas (plan Crecimiento)</span></div>
+      <div><strong id="rIncome" data-pre="$">$24,900</strong><span>de ingreso mensual</span></div>
+      <div><strong>− $683</strong><span>del servidor, el único costo descontado</span></div>
+      <div><strong id="rMonths" data-pre="≈ " data-suf=" meses">≈ 14 meses</strong><span>para recuperar el valor del desarrollo ($337,280)</span></div>
+    </div>
+    <div class="mc-bar"><i id="roiBar"></i></div>
+    <div class="mc-barlbl"><span>Mes 0</span><span>Horizonte de la barra: 36 meses</span></div>
+    <p class="mc-note" id="roiNote">Cálculo: $24,900 − $683 = $24,217 al mes; $337,280 ÷ $24,217 ≈ 13.9 meses.</p>
   </section>
 
   <!-- CIERRE -->
-
   <section class="mc-final mc-reveal">
-
     <h2>La seguridad se construye desde todas las dimensiones.</h2>
-
     <p>
-      El cubo de McCumber permite visualizar cómo los objetivos,
-      los estados de la información y las medidas de protección
-      se relacionan entre sí. Esta representación funciona como
-      punto de partida para el análisis posterior de los escenarios
-      identificados en Clue-me-in.
+      El cubo de McCumber permite visualizar cómo los objetivos, los estados de
+      la información y las medidas de protección se relacionan entre sí. Este
+      análisis identificó las medidas que necesita Clue-me-in y condujo a la
+      estimación de su costo de operación.
     </p>
-
   </section>
 
-  <p style="margin-top:25px">
-    <a class="more" href="index.html">« Volver al inicio</a>
-  </p>
+  <p style="margin-top:25px"><a class="more" href="index.html">« Volver al inicio</a></p>
 
 </div>
 </main>
@@ -798,62 +417,72 @@ body.inner main {
 <script src="js/config.js"></script>
 <script src="js/shared.js"></script>
 
-<!-- ===== JAVASCRIPT ORIGINAL DEL CUBO (sin cambios) ===== -->
 <script>
 /* Índices: objetivo C=0 I=1 D=2 · estado Trans=0 Alm=1 Proc=2 · medida Tec=0 Pol=1 Edu=2 */
 const CI=['Confidencialidad','Integridad','Disponibilidad'];
 const ST=['Transmisión','Almacenamiento','Procesamiento'];
-const SG=['Tecnología','Políticas y prácticas','Educación y concientización'];
-const SGs=['Tecnología','Políticas','Educación'];
+const SG=['Tecnología','Políticas y prácticas','Personas (educación y revisión)'];
+const SGs=['Tecnología','Políticas','Personas'];
 
-/* [id, objetivo, estados, medidas, prioridad, riesgo, amenaza, protección] */
+/* [id, objetivo, estados, medidas, prioridad, riesgo, amenaza, protección, observado(1/0)] */
 const R=[
-['C-01',0,[1],[0],'Alta','Acceso no autorizado a datos personales','Controles insuficientes, permisos incorrectos o consultas mal hechas.','Autenticación segura y por roles, consultas asociadas a la identidad del usuario y mínimo privilegio.'],
-['C-02',0,[0],[0],'Alta','Interceptación de comunicaciones','Conexiones sin cifrado o configuraciones inadecuadas.','HTTPS mediante TLS y conexiones cifradas.'],
-['C-03',0,[1,0],[0,1],'Alta','Exposición de credenciales y secretos técnicos','Secretos en código fuente, repositorios, archivos de configuración o registros.','Variables de entorno fuera del código, permisos restringidos y hash seguro para contraseñas.'],
-['C-04',0,[1,2],[0,1],'Alta','Acceso indebido a nodos y bases de datos','Puertos expuestos, cuentas compartidas o privilegios excesivos.','Firewall, NAT, ACL, SSH con llaves, VPN o túneles seguros para acceso remoto.'],
-['C-05',0,[2,0],[0],'Alta','Robo o suplantación de sesiones y tokens','Tokens sin expiración, sin firma adecuada o expuestos en tránsito o en el cliente.','Tokens firmados con expiración corta, rotación de llaves, cierre de sesión efectivo y TLS.'],
-['C-06',0,[1],[0],'Media','Datos expuestos en el almacenamiento local de la aplicación','Información y tokens en texto plano en el dispositivo o en el navegador; robo del dispositivo.','Almacenamiento seguro del token (keystore o keychain), base local cifrada cuando sea viable, guardar solo lo indispensable.'],
-['C-07',0,[1,0],[1,2],'Media','Exposición de información mediante herramientas de IA','Introducir información sensible en prompts, archivos o conversaciones externas.','No compartir credenciales, llaves ni datos personales reales; usar datos sintéticos o anonimizados.'],
-['I-01',1,[1,2],[0],'Media','Modificación no autorizada del catálogo','Validación insuficiente de entradas y controles de autorización débiles en la API.','Validación de entradas, consultas parametrizadas, autorización por roles y restricciones en la base de datos.'],
-['I-02',1,[1,2],[0],'Media','Manipulación de favoritos, búsquedas y outfits','Falta de validación de propiedad de registros y autorización insuficiente.','Verificar identidad y permisos en cada operación y registrar modificaciones relevantes.'],
-['I-03',1,[2],[0,2],'Alta','Inyección SQL o NoSQL','Construcción insegura de consultas y validación insuficiente de parámetros.','Consultas parametrizadas, validación de entradas y privilegios mínimos para cuentas de servicio.'],
-['I-04',1,[1,0],[0],'Media','Alteración de información durante la replicación','Verificación, control de acceso y supervisión insuficientes en la replicación.','Conexiones cifradas, privilegios restringidos, monitoreo y verificación de integridad.'],
-['I-05',1,[1],[0,1],'Media','Alteración o corrupción de respaldos y bitácoras','Archivos modificables por quien accede al nodo; respaldos sin verificación.','Sumas de verificación, firma digital con llave pública y privada, bitácoras enviadas a otro nodo y permisos de solo escritura.'],
-['I-06',1,[2],[0,1],'Media','Dependencias o librerías comprometidas o vulnerables','Paquetes desactualizados, maliciosos o inventados; imágenes de contenedor sin revisar.','Fijar versiones, auditar dependencias, imágenes base mínimas y revisión por pull request.'],
-['I-07',1,[2,0],[0,1],'Media','Datos de tiendas incorrectos o manipulados durante la carga','Fuentes externas sin validar, procesos de limpieza incompletos.','Validación de esquema y rangos en la carga, registro del origen de los datos y revisión de anomalías.'],
-['I-08',1,[2],[0,2],'Media','Incorporación de código inseguro generado por IA','Aceptar código generado sin revisión, pruebas ni comprensión.','Revisión humana, pruebas unitarias, análisis de dependencias y revisión antes de integrar cambios.'],
-['D-01',2,[1,2],[0],'Media','Denegación de servicio contra la API REST','Ausencia de límites de solicitudes y de protección ante tráfico anormal.','Limitación de solicitudes, firewall, monitoreo y detección de actividad anormal.'],
-['D-02',2,[1,0],[0,1],'Alta','Caída de nodos','Dependencia de nodos individuales o mecanismos de recuperación insuficientes.','Replicación, monitoreo del estado de nodos, respaldos y procedimientos de recuperación.'],
-['D-03',2,[1,0],[0,1],'Alta','Fallos en replicación y recuperación','Configuración incorrecta o ausencia de pruebas de recuperación.','Monitoreo, pruebas de pérdida de nodo y partición de red, respaldos y restauración documentada.'],
-['D-04',2,[2],[1,2],'Baja','Configuraciones incorrectas generadas con IA','Implementar configuraciones sin comprobar compatibilidad y funcionamiento.','Validar en entornos de prueba, documentar cambios y mantener respaldos.']
+['C-01',0,[1],[0],'Alta','Acceso no autorizado a datos personales','Controles insuficientes, permisos incorrectos o consultas mal hechas.','Autenticación segura y por roles, consultas asociadas a la identidad del usuario y mínimo privilegio.',0],
+['C-02',0,[0],[0],'Alta','Interceptación de comunicaciones','Conexiones sin cifrado o configuraciones inadecuadas.','HTTPS mediante TLS y conexiones cifradas.',0],
+['C-03',0,[1,0],[0,1],'Alta','Exposición de credenciales y secretos técnicos','Secretos en código fuente, repositorios, archivos de configuración o registros.','Variables de entorno fuera del código, permisos restringidos y hash seguro para contraseñas.',1],
+['C-04',0,[1,2],[0,1],'Alta','Acceso indebido a nodos y bases de datos','Puertos expuestos, cuentas compartidas o privilegios excesivos.','Firewall, NAT, ACL, SSH con llaves, VPN o túneles seguros para acceso remoto.',1],
+['C-05',0,[2,0],[0],'Alta','Robo o suplantación de sesiones y tokens','Tokens sin expiración, sin firma adecuada o expuestos en tránsito o en el cliente.','Tokens firmados con expiración corta, rotación de llaves, cierre de sesión efectivo y TLS.',0],
+['C-06',0,[1],[0],'Media','Datos expuestos en el almacenamiento local de la aplicación','Información y tokens en texto plano en el dispositivo o en el navegador; robo del dispositivo.','Almacenamiento seguro del token (keystore o keychain), base local cifrada cuando sea viable, guardar solo lo indispensable.',0],
+['C-07',0,[1,0],[1,2],'Media','Exposición de información mediante herramientas de IA','Introducir información sensible en prompts, archivos o conversaciones externas.','No compartir credenciales, llaves ni datos personales reales; usar datos sintéticos o anonimizados.',1],
+['C-08',0,[2],[0,2],'Media','Falsos positivos de Suricata que ocultan alertas reales','Reglas que alertan sobre tráfico legítimo, por ejemplo ET HUNTING ZIP hacia el WireServer de Azure. El ruido constante puede esconder una alerta real.','Documentar cada falso positivo sin suprimir la regla a ciegas, revisar las alertas con regularidad y afinar reglas solo con evidencia.',1],
+['C-09',0,[0],[1,2],'Media','Datos sensibles pegados en el chat de la IA','Pegar llaves privadas, auth keys, contraseñas o IP públicas al pedir ayuda a un asistente.','Regla de no pegar secretos, tapar IP y endpoints en toda evidencia, rotar cualquier llave expuesta y registrar el incidente en la bitácora.',1],
+['I-01',1,[1,2],[0],'Media','Modificación no autorizada del catálogo','Validación insuficiente de entradas y controles de autorización débiles en la API.','Validación de entradas, consultas parametrizadas, autorización por roles y restricciones en la base de datos.',0],
+['I-02',1,[1,2],[0],'Media','Manipulación de favoritos, búsquedas y outfits','Falta de validación de propiedad de registros y autorización insuficiente.','Verificar identidad y permisos en cada operación y registrar modificaciones relevantes.',0],
+['I-03',1,[2],[0,2],'Alta','Inyección SQL o NoSQL','Construcción insegura de consultas y validación insuficiente de parámetros.','Consultas parametrizadas, validación de entradas y privilegios mínimos para cuentas de servicio.',0],
+['I-04',1,[1,0],[0],'Media','Alteración de información durante la replicación','Verificación, control de acceso y supervisión insuficientes en la replicación.','Conexiones cifradas, privilegios restringidos, monitoreo y verificación de integridad.',0],
+['I-05',1,[1],[0,1],'Media','Alteración o corrupción de respaldos y bitácoras','Archivos modificables por quien accede al nodo; respaldos sin verificación.','Sumas de verificación, firma digital con llave pública y privada, bitácoras enviadas a otro nodo y permisos de solo escritura.',0],
+['I-06',1,[2],[0,1],'Media','Dependencias o librerías comprometidas o vulnerables','Paquetes desactualizados, maliciosos o inventados; imágenes de contenedor sin revisar.','Fijar versiones, auditar dependencias, imágenes base mínimas y revisión por pull request.',0],
+['I-07',1,[2,0],[0,1],'Media','Datos de tiendas incorrectos o manipulados durante la carga','Fuentes externas sin validar, procesos de limpieza incompletos.','Validación de esquema y rangos en la carga, registro del origen de los datos y revisión de anomalías.',0],
+['I-08',1,[2],[0,2],'Media','Incorporación de código inseguro generado por IA','Aceptar código generado sin revisión, pruebas ni comprensión.','Revisión humana, pruebas unitarias, análisis de dependencias y revisión antes de integrar cambios.',0],
+['I-09',1,[0],[0,2],'Media','Escaneos SSH reales contra el servidor','Se detectaron escaneos reales (ET SCAN Potential SSH Scan). Es ruido de internet, pero confirma que el puerto 22 está expuesto.','SSH solo con llaves, UFW con límite de conexiones, Fail2Ban, NSG restringido, y acceso administrativo por el túnel VPN. Personas: distinguir ruido de ataque dirigido.',1],
+['I-10',1,[1],[0,1,2],'Alta','Respaldos sin firmar y pérdida de la llave de firma','Los respaldos son un activo crítico: si no se firman todos, una alteración pasa inadvertida. La llave privada Ed25519 se copiará a una USB, con riesgo de pérdida o robo.','Firmar todos los respaldos con Ed25519 y verificar antes de restaurar; llave privada con passphrase; copia en USB resguardada y con responsable asignado.',0],
+['I-11',1,[2],[1,2],'Media','Comandos de IA que ocultan fallos','La IA sugirió un comando con 2>/dev/null que ocultó errores y dio falsa sensación de éxito.','Se dejó de usar 2>/dev/null en comandos de seguridad; se revisa la salida completa y se registra el hallazgo.',1],
+['I-12',1,[2],[1,2],'Alta','Configuración y código de IA sin revisión cruzada','Comandos y código generados por IA integrados sin que otra integrante los revise (SSH, UFW, WireGuard, criptografía y ACL).','Todo lo «con verificación» se registra en la bitácora de IA y lo revisa otra integrante mediante pull request antes de integrarlo.',0],
+['D-01',2,[1,2],[0],'Media','Denegación de servicio contra la API REST','Ausencia de límites de solicitudes y de protección ante tráfico anormal.','Limitación de solicitudes, firewall, monitoreo y detección de actividad anormal.',0],
+['D-02',2,[1,0],[0,1],'Alta','Caída de nodos','Dependencia de nodos individuales o mecanismos de recuperación insuficientes.','Replicación, monitoreo del estado de nodos, respaldos y procedimientos de recuperación.',1],
+['D-03',2,[1,0],[0,1],'Alta','Fallos en replicación y recuperación','Configuración incorrecta o ausencia de pruebas de recuperación.','Monitoreo, pruebas de pérdida de nodo y partición de red, respaldos y restauración documentada.',0],
+['D-04',2,[2],[1,2],'Baja','Configuraciones incorrectas generadas con IA','Implementar configuraciones sin comprobar compatibilidad y funcionamiento.','Validar en entornos de prueba, documentar cambios y mantener respaldos.',0],
+['D-05',2,[0,2],[0,1,2],'Alta','El hub es punto único de falla','Si cae la VM, se corta la comunicación entre todos los nodos y se pierde la comunicación con la API. Ya ocurrió por un apagado automático.','Desactivar el auto-shutdown en días de prueba, monitoreo, snapshots y respaldos para restaurar rápido, y plan B documentado (datos móviles, SSH de respaldo). A futuro, un segundo hub.',1],
+['D-06',2,[1],[0,1,2],'Media','Diferencia temporal de datos de autenticación tras una caída','Si un dato de autenticación cambia justo antes de una caída, puede haber una diferencia temporal hasta que se sincronice. Es consecuencia de la postura AP (disponibilidad sobre consistencia inmediata) y es un riesgo de seguridad a tener presente.','Limitación asumida para el proyecto académico (por confirmar con el equipo): tokens con expiración corta, replicación monitoreada y revisión de la sincronización tras cada recuperación.',0]
 ];
-const rk=a=>({id:a[0],c:a[1],s:a[2],g:a[3],p:a[4],n:a[5],t:a[6],m:a[7]});
+const rk=a=>({id:a[0],c:a[1],s:a[2],g:a[3],p:a[4],n:a[5],t:a[6],m:a[7],o:a[8]});
 const RISKS=R.map(rk);
 
 /* ejes del cubo: x = estado, y = objetivo, z = medida */
 const S = innerWidth<560 ? 62 : 80, W=S-6, H=S/2;
 const cube=document.getElementById('cube'), stage=document.getElementById('stage'), lbls=document.getElementById('lbls');
+const panel=document.getElementById('panel'), statsEl=document.getElementById('stats'), spinBtn=document.getElementById('spin');
 cube.style.setProperty('--w',W+'px'); cube.style.setProperty('--h',H+'px');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const inCell=(r,i,j,k)=>r.c===j && r.s.includes(i) && r.g.includes(k);
 const cellRisks=(i,j,k)=>RISKS.filter(r=>inCell(r,i,j,k));
 
-let rx=-25, ry=-35, f={c:null,s:null,g:null}, sel=null;
-const cubies=[];
+let rx=-25, ry=-35, f={c:null,s:null,g:null}, sel=null, pf='all';
+let vel=0, lastV=0, auto=!RM, lastAct=0, vis=false, dragging=false, hov=false;
+const pass=r=>pf==='all'||(pf==='obs'?!!r.o:r.p===pf);
+const colorFor=n=>n?(n>=4?'rgba(196,18,111,.96)':'rgba(255,61,154,'+Math.min(.95,.32+.18*n)+')'):'rgba(122,60,255,.13)';
+const touch=()=>{lastAct=performance.now();};
+const cubies=[]; let idx=0;
 
 for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++){
   const faces=[]; if(k===2)faces.push('front'); if(k===0)faces.push('back');
   if(i===2)faces.push('right'); if(i===0)faces.push('left'); if(j===0)faces.push('top'); if(j===2)faces.push('bot');
   if(!faces.length) continue;
-  const n=cellRisks(i,j,k).length;
   const el=document.createElement('div');
   el.className='mc-c';
   el.style.transform='translate3d('+(i-1)*S+'px,'+(j-1)*S+'px,'+(k-1)*S+'px)';
+  el.style.setProperty('--d',idx++);
   el.dataset.i=i; el.dataset.j=j; el.dataset.k=k;
-  el.innerHTML=faces.map(c=>{
-    const bg=n?''+(n>=4?'rgba(196,18,111,.96)':'rgba(255,61,154,'+Math.min(.95,.32+.18*n)+')')+'':'rgba(122,60,255,.13)';
-    return '<div class="mc-f '+c+(n>=3?' hot':'')+'" style="background:'+bg+'">'+(n||'')+'</div>';
-  }).join('');
+  el.innerHTML=faces.map(c=>'<div class="mc-f '+c+'"></div>').join('');
   cube.appendChild(el); cubies.push({el,i,j,k});
 }
 
@@ -869,6 +498,15 @@ ST.forEach((t,i)=>addL('s',i,t,[(i-1)*S,-e-22,e+22]));
 CI.forEach((t,j)=>addL('c',j,t,[-e-58,(j-1)*S,e]));
 SGs.forEach((t,k)=>addL('g',k,t,[e+30,-e-22,(k-1)*S]));
 
+/* filtros / contadores */
+let covered=0;
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++) if(cellRisks(i,j,k).length) covered++;
+const cnt=fn=>RISKS.filter(fn).length;
+const defs=[['all','Todos',RISKS.length],['Alta','Prioridad alta',cnt(r=>r.p==='Alta')],['Media','Media',cnt(r=>r.p==='Media')],['Baja','Baja',cnt(r=>r.p==='Baja')],['obs','Observados',cnt(r=>r.o)]];
+statsEl.innerHTML=defs.map(d=>'<button type="button" class="mc-chip" data-f="'+d[0]+'"><b data-count="'+d[2]+'">'+d[2]+'</b><span>'+d[1]+'</span></button>').join('')+
+  '<span class="mc-chip static"><b data-count="'+covered+'" data-suf="/27">'+covered+'/27</b><span>combinaciones cubiertas</span></span>';
+statsEl.addEventListener('click',ev=>{const b=ev.target.closest('button[data-f]'); if(!b)return; pf=b.dataset.f; sel=null; touch(); paint();});
+
 function project([x,y,z]){
   const a=ry*Math.PI/180, b=rx*Math.PI/180;
   const x1=x*Math.cos(a)+z*Math.sin(a), z1=-x*Math.sin(a)+z*Math.cos(a);
@@ -880,29 +518,39 @@ function place(){
   labels.forEach(l=>{const p=project(l.pt); l.b.style.left=(cx+p[0])+'px'; l.b.style.top=(cy+p[1])+'px';});
 }
 
-const match=r=>(f.c===null||r.c===f.c)&&(f.s===null||r.s.includes(f.s))&&(f.g===null||r.g.includes(f.g));
+const match=r=>pass(r)&&(f.c===null||r.c===f.c)&&(f.s===null||r.s.includes(f.s))&&(f.g===null||r.g.includes(f.g));
 const cellOn=(i,j,k)=>(f.c===null||f.c===j)&&(f.s===null||f.s===i)&&(f.g===null||f.g===k);
 
+function hl(id){
+  const r=id&&RISKS.find(x=>x.id===id);
+  stage.classList.toggle('hlmode',!!r);
+  cubies.forEach(c=>c.el.classList.toggle('hl',!!r&&inCell(r,c.i,c.j,c.k)));
+}
+
 function paint(){
+  hl(null);
   cubies.forEach(c=>{
-    c.el.classList.toggle('off',!cellOn(c.i,c.j,c.k));
+    const n=cellRisks(c.i,c.j,c.k).filter(pass).length;
+    c.el.classList.toggle('off',!cellOn(c.i,c.j,c.k)||(pf!=='all'&&!n));
     c.el.classList.toggle('sel',!!sel&&sel[0]===c.i&&sel[1]===c.j&&sel[2]===c.k);
+    c.el.querySelectorAll('.mc-f').forEach(fc=>{fc.style.background=colorFor(n);fc.textContent=n||'';fc.classList.toggle('hot',n>=3);});
   });
   labels.forEach(l=>l.b.classList.toggle('on',f[l.axis]===l.v));
-  const panel=document.getElementById('panel');
+  statsEl.querySelectorAll('button[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===pf));
   let title,list;
   if(sel){
-    list=cellRisks(...sel);
+    list=cellRisks(...sel).filter(pass);
     title=CI[sel[1]]+' · '+ST[sel[0]]+' · '+SGs[sel[2]];
   }else{
     list=RISKS.filter(match);
     const parts=[]; if(f.c!==null)parts.push(CI[f.c]); if(f.s!==null)parts.push(ST[f.s]); if(f.g!==null)parts.push(SG[f.g]);
     title=parts.length?parts.join(' · '):'Todos los riesgos';
   }
+  const any=sel||f.c!==null||f.s!==null||f.g!==null||pf!=='all';
   panel.innerHTML='<h3>'+title+'</h3><div class="sub">'+list.length+(list.length===1?' riesgo':' riesgos')+
-    ((sel||f.c!==null||f.s!==null||f.g!==null)?' · <button class="mc-btn" id="clr" type="button">Quitar selección</button>':'')+'</div>'+
-    (list.length?'<div class="mc-list">'+list.map(r=>
-      '<button class="mc-it" data-id="'+r.id+'"><span class="chip '+r.id[0]+'">'+r.id+'</span><span>'+r.n+'</span><small>'+r.p+'</small></button>').join('')+'</div>'
+    (any?' · <button class="mc-btn" id="clr" type="button">Quitar selección</button>':'')+'</div>'+
+    (list.length?'<div class="mc-list">'+list.map((r,ix)=>
+      '<button class="mc-it" style="--n:'+ix+'" data-id="'+r.id+'"><span class="chip '+r.id[0]+'">'+r.id+'</span><span>'+r.n+'</span>'+(r.o?'<em>observado</em>':'')+'<small>'+r.p+'</small></button>').join('')+'</div>'
       :'<div class="mc-empty">Ningún riesgo identificado en esta combinación. Puede ser una oportunidad para revisar si falta cubrir algo.</div>');
 }
 
@@ -914,67 +562,147 @@ function openRisk(id){
       '<h4>Dónde cae en el cubo</h4><p>'+CI[r.c]+' · '+r.s.map(i=>ST[i]).join(' / ')+' · '+r.g.map(k=>SGs[k]).join(' / ')+'</p>'+
       '<h4>Amenaza o vulnerabilidad</h4><p>'+r.t+'</p>'+
       '<h4>Protección propuesta</h4><p>'+r.m+'</p>'+
+      '<h4>Estado</h4><p>'+(r.o?'Observado durante el desarrollo del proyecto.':'Escenario potencial.')+'</p>'+
       '<h4>Prioridad</h4><span class="tool">'+r.p+'</span>'
   });
 }
 
 /* interacción */
-document.getElementById('panel').addEventListener('click',ev=>{
-  if(ev.target.id==='clr'){f={c:null,s:null,g:null};sel=null;paint();return;}
+panel.addEventListener('click',ev=>{
+  if(ev.target.id==='clr'){f={c:null,s:null,g:null};sel=null;pf='all';touch();paint();return;}
   const it=ev.target.closest('.mc-it'); if(it) openRisk(it.dataset.id);
 });
+panel.addEventListener('mouseover',ev=>{const it=ev.target.closest('.mc-it'); hl(it?it.dataset.id:null);});
+panel.addEventListener('mouseleave',()=>hl(null));
+panel.addEventListener('pointerenter',()=>{hov=true;});
+panel.addEventListener('pointerleave',()=>{hov=false;});
+stage.addEventListener('pointerenter',()=>{hov=true;});
+stage.addEventListener('pointerleave',()=>{hov=false;});
 lbls.addEventListener('click',ev=>{
   const b=ev.target.closest('.mc-l'); if(!b) return;
   const a=b.dataset.a, v=+b.dataset.v;
-  f[a]=f[a]===v?null:v; sel=null; paint();
+  f[a]=f[a]===v?null:v; sel=null; touch(); paint();
 });
-document.getElementById('reset').onclick=()=>{rx=-25;ry=-35;place();};
+document.getElementById('reset').onclick=()=>{rx=-25;ry=-35;vel=0;touch();place();};
+spinBtn.onclick=()=>{auto=!auto;spinBtn.textContent=auto?'⏸ Pausar giro':'▶ Girar solo';};
+if(RM) spinBtn.style.display='none';
 
-let drag=null;
 stage.addEventListener('pointerdown',ev=>{
   if(ev.target.closest('.mc-l')) return;
-  drag={x:ev.clientX,y:ev.clientY,moved:0,tgt:ev.target.closest('.mc-c')};
+  const drag={x:ev.clientX,y:ev.clientY,moved:0,tgt:ev.target.closest('.mc-c')};
+  dragging=true; vel=0; touch();
   const mv=m=>{
     const dx=m.clientX-drag.x, dy=m.clientY-drag.y;
     drag.moved+=Math.abs(dx)+Math.abs(dy);
+    lastV=dx*.5;
     ry+=dx*.5; rx=Math.max(-85,Math.min(85,rx-dy*.5));
     drag.x=m.clientX; drag.y=m.clientY; place();
   };
   const up=()=>{
     removeEventListener('pointermove',mv); removeEventListener('pointerup',up);
+    dragging=false; touch();
     if(drag.moved<6){
       if(drag.tgt && !drag.tgt.classList.contains('off')){
         const t=[+drag.tgt.dataset.i,+drag.tgt.dataset.j,+drag.tgt.dataset.k];
         sel=(sel&&sel.join()===t.join())?null:t;
       }else sel=null;
       paint();
-    }
-    drag=null;
+    }else if(!RM){ vel=Math.max(-8,Math.min(8,lastV)); }
   };
   addEventListener('pointermove',mv); addEventListener('pointerup',up);
 });
+
+/* giro automático (se pausa con selección, filtros, cursor encima o al arrastrar) e inercia */
+function tick(t){
+  if(!dragging && vis){
+    if(Math.abs(vel)>.03){ ry+=vel; vel*=.93; place(); }
+    else if(auto && !hov && !sel && f.c===null && f.s===null && f.g===null && t-lastAct>3000){ ry+=.15; place(); }
+  }
+  requestAnimationFrame(tick);
+}
+new IntersectionObserver(es=>{
+  vis=es[0].isIntersecting;
+  if(vis && !cube.classList.contains('shown')){
+    cube.classList.add('shown','in');
+    setTimeout(()=>cube.classList.remove('in'),2200);
+  }
+},{threshold:.2}).observe(stage);
+if(!RM) requestAnimationFrame(tick);
 addEventListener('resize',place);
 place(); paint();
 </script>
 
-<!-- ===== ANIMACIÓN DE APARICIÓN (nuevo) ===== -->
+<!-- ANIMACIONES Y DINAMISMO -->
 <script>
-const mcElements = document.querySelectorAll('.mc-reveal');
-
-if ('IntersectionObserver' in window) {
-  const mcObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        mcObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  mcElements.forEach((el) => mcObserver.observe(el));
-} else {
-  mcElements.forEach((el) => el.classList.add('visible'));
+(function(){
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const fmt=(el,v)=>{const d=+el.dataset.dec||0;return (el.dataset.pre||'')+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+(el.dataset.suf||'');};
+function countTo(el,to,dur){
+  dur=dur||1100; const from=el._cur||0;
+  cancelAnimationFrame(el._r);
+  if(rm||from===to){el._cur=to;el.textContent=fmt(el,to);return;}
+  const t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),k=1-Math.pow(1-p,3);el._cur=from+(to-from)*k;el.textContent=fmt(el,el._cur);if(p<1)el._r=requestAnimationFrame(step);};
+  el._r=requestAnimationFrame(step);
 }
+
+/* escalonado de tarjetas */
+document.querySelectorAll('.mc-stg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--k',i)));
+
+/* calculadora de recuperación */
+const DEV=337280, SRV=683; let price=2490, plan='Crecimiento';
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){
+  const n=+$('brands').value, inc=n*price, net=inc-SRV, m=net>0?DEV/net:Infinity;
+  $('nBrands').textContent=n;
+  countTo($('rBrands'),n,600); countTo($('rIncome'),inc,700);
+  $('rLbl').textContent='marcas (plan '+plan+')';
+  const mEl=$('rMonths');
+  if(!isFinite(m)||m>120){mEl.textContent=isFinite(m)?'> 10 años':'—';mEl._cur=0;}
+  else countTo(mEl,Math.round(m),900);
+  $('roiBar').style.width=(isFinite(m)?Math.min(100,m/36*100):0)+'%';
+  $('roiNote').textContent=isFinite(m)
+    ?'Cálculo: '+money(inc)+' − $683 = '+money(net)+' al mes; $337,280 ÷ '+money(net)+' ≈ '+m.toFixed(1)+' meses.'+(m>36?' La barra se llena al llegar a los 36 meses.':'')
+    :'Con estos ingresos no se cubre ni el costo del servidor.';
+}
+$('brands').addEventListener('input',calc);
+const plans=$('plans');
+const pick=card=>{
+  if(!card)return;
+  plans.querySelectorAll('.mc-plan').forEach(p=>p.classList.toggle('active',p===card));
+  price=+card.dataset.price; plan=card.dataset.plan; calc();
+};
+plans.addEventListener('click',ev=>pick(ev.target.closest('.mc-plan')));
+plans.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(ev.target.closest('.mc-plan'));}});
+
+/* aparición al hacer scroll + contadores */
+const els=document.querySelectorAll('.mc-reveal');
+const show=el=>{
+  el.classList.add('visible');
+  el.querySelectorAll('[data-count]').forEach(c=>countTo(c,+c.dataset.count));
+  el.querySelectorAll('.mc-stg').forEach(g=>setTimeout(()=>g.classList.add('done'),1800));
+  if(el.id==='negocio')calc();
+};
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){show(en.target);io.unobserve(en.target);}}),{threshold:.12});
+  els.forEach(el=>io.observe(el));
+}else els.forEach(show);
+
+/* barra de progreso */
+const bar=$('prog');
+const onScroll=()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?(window.scrollY||h.scrollTop)/m*100:0)+'%';};
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* navegación lateral con sección activa */
+const secs=[['modelo','Fundamento'],['ejes','Ejes y controles'],['cubo','Mapa de riesgos'],['costos','Costos'],['negocio','Modelo de negocio']];
+$('dots').innerHTML=secs.map(s=>'<a href="#'+s[0]+'" data-t="'+s[1]+'" aria-label="'+s[1]+'"></a>').join('');
+const dl=[...$('dots').children];
+if('IntersectionObserver' in window){
+  const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)dl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}),{rootMargin:'-45% 0px -45% 0px'});
+  secs.forEach(x=>{const el=$(x[0]);if(el)so.observe(el);});
+}
+})();
 </script>
 
 </body>

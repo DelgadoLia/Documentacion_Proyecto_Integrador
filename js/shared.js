@@ -35,8 +35,8 @@ const materias = [
     ['INTEGRACIÓN Y PRUEBAS', 'python-integracion.html']
   ]},
   { id: 'seguridad', label: 'SEGURIDAD', items: [
-    ['Cubo de McCumber', 'seguridad.html'],
     ['VM y MODELO DE DEFENSA', 'defensa.html'],
+    ['Cubo de McCumber', 'seguridad.html'],
     ['FASE 1', 'fase1.html'],
     ['FASE 2', 'fase2.html'],
     ['FASE 3', 'fase3.html'],
