@@ -81,52 +81,69 @@
 <script src="js/shared.js"></script>
 <script>
 (function(){
-  const info={
-    proc:{t:"Proceso de copia",d:"Copia las búsquedas nuevas desde una réplica de PostgreSQL hacia MongoDB, de forma unidireccional y asíncrona. Los filtros, que en PostgreSQL son texto, se guardan como objeto. Se ejecuta con un script; hoy no está programado de forma periódica."},
-    pg:{t:"PostgreSQL (réplica)",d:"La lectura se hace siempre desde una réplica, nunca desde el primario, para no cargar los nodos que reciben escrituras."},
-    ei:{t:"eventos_interaccion",d:"Colección definida con validación e índices para prendas vistas o elegidas y outfits sugeridos o guardados. Aún no recibe datos."},
-    sc:{t:"snapshots_catalogo",d:"Colección definida para guardar copias del catálogo y comparar precios en el tiempo. Aún no recibe datos."},
-    ec:{t:"estadisticas_catalogos",d:"Resultado del procesamiento de Dulce: cantidad de productos, precio mínimo, máximo y promedio, y productos con oferta por tienda y categoría."},
-    ebs:{t:"estadisticas_busquedas",d:"Resultado del procesamiento de Dulce: términos de búsqueda con su cantidad y porcentaje."},
-    rp:{t:"reportes_procesamiento",d:"Resultado de la limpieza y validación de catálogos (Dulce): productos recibidos, aceptados, descartados, duplicados y porcentaje de aceptación."}
+  const info = {
+    pg:    {t:"PostgreSQL (réplica)",  d:"La lectura se hace siempre desde una réplica, nunca desde el primario, para no cargar los nodos que reciben escrituras."},
+    proc:  {t:"Proceso de copia",       d:"Copia las búsquedas nuevas desde una réplica de PostgreSQL hacia MongoDB, de forma unidireccional y asíncrona. Los filtros, que en PostgreSQL son texto, se guardan como objeto. Se ejecuta con un script; hoy no está programado de forma periódica."},
+    mongo: {t:"MongoDB nodo0",          d:"Al terminar el script de Python (<code>postgres_a_mongo.py</code>), los datos quedan listos en MongoDB. Es un <strong>almacén de análisis independiente</strong>: las búsquedas que estaban como texto en PostgreSQL ahora viven como documentos JSON flexibles, listos para reportes sin frenar la velocidad de la app principal."},
+    eb:    {t:"eventos_busqueda",       d:"Guarda el historial de lo que buscan las usuarias. Cada documento JSON tiene <code>id_usuario</code>, <code>termino</code>, <code>filtros</code> (objeto anidado), <code>fecha</code> y <code>fragmento</code>. Sirve para saber qué está de moda y analizar el mercado sin afectar el rendimiento de la app."},
+    ei:    {t:"eventos_interaccion",    d:"Colección definida con validación e índices para prendas vistas o elegidas y outfits sugeridos o guardados. Aún no recibe datos."},
+    sc:    {t:"snapshots_catalogo",     d:"Colección definida para guardar copias del catálogo y comparar precios en el tiempo. Aún no recibe datos."},
+    ec:    {t:"estadisticas_catalogos", d:"Resultado del procesamiento de Dulce: cantidad de productos, precio mínimo, máximo y promedio, y productos con oferta por tienda y categoría."},
+    ebs:   {t:"estadisticas_busquedas", d:"Resultado del procesamiento de Dulce: términos de búsqueda con su cantidad y porcentaje."},
+    rp:    {t:"reportes_procesamiento", d:"Resultado de la limpieza y validación de catálogos (Dulce): productos recibidos, aceptados, descartados, duplicados y porcentaje de aceptación."}
   };
-  const seen=new Set(), total=Object.keys(info).length;
-  const infoEl=document.getElementById('de-info');
-  const fillEl=document.querySelector('.de-progress .fill');
-  const txtEl=document.querySelector('.de-progress .txt');
+
+  const seen = new Set();
+  const total = Object.keys(info).length;            // ← ahora son 9
+  const infoEl = document.getElementById('de-info');
+  const fillEl = document.querySelector('.de-progress .fill');
+  const txtEl  = document.querySelector('.de-progress .txt');
+
   function update(){
-    fillEl.style.width=(seen.size/total*100)+'%';
-    txtEl.textContent=seen.size+'/'+total;
-    if(seen.size===total&&!update.done){update.done=true;confetti();}
+    fillEl.style.width = (seen.size/total*100) + '%';
+    txtEl.textContent = seen.size + '/' + total;
+    if(seen.size === total && !update.done){ update.done = true; confetti(); }
   }
-  document.querySelectorAll('[data-id]').forEach(el=>{
-    el.addEventListener('click',()=>{
-      document.querySelectorAll('[data-id]').forEach(x=>x.classList.remove('active'));
+
+  document.querySelectorAll('[data-id]').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('[data-id]').forEach(x => x.classList.remove('active'));
       el.classList.add('active');
-      infoEl.innerHTML=`<h4>${info[el.dataset.id].t}</h4><p>${info[el.dataset.id].d}</p>`;
-      if(!seen.has(el.dataset.id)){seen.add(el.dataset.id);update();}
+      const item = info[el.dataset.id];
+      if(!item) return;
+      infoEl.innerHTML = `<h4>${item.t}</h4><p>${item.d}</p>`;
+      if(!seen.has(el.dataset.id)){ seen.add(el.dataset.id); update(); }
     });
   });
+
   function confetti(){
-    const c=document.createElement('div');c.className='de-confetti';
-    const chars=['✦','✧','★','✿','♡'],colors=['#e743a0','#ffd166','#a64c83','#f4a3d6','#c8f560'];
-    for(let i=0;i<40;i++){const sp=document.createElement('span');
-      sp.textContent=chars[Math.floor(Math.random()*chars.length)];
-      sp.style.left=Math.random()*100+'%';
-      sp.style.color=colors[Math.floor(Math.random()*colors.length)];
-      sp.style.animationDelay=Math.random()*0.8+'s';
-      sp.style.fontSize=(12+Math.random()*16)+'px';
-      c.appendChild(sp);}
-    document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
+    const c = document.createElement('div'); c.className = 'de-confetti';
+    const chars = ['✦','✧','★','✿','♡'];
+    const colors = ['#e743a0','#ffd166','#a64c83','#f4a3d6','#c8f560'];
+    for(let i=0;i<40;i++){
+      const sp = document.createElement('span');
+      sp.textContent = chars[Math.floor(Math.random()*chars.length)];
+      sp.style.left = Math.random()*100+'%';
+      sp.style.color = colors[Math.floor(Math.random()*colors.length)];
+      sp.style.animationDelay = Math.random()*0.8+'s';
+      sp.style.fontSize = (12+Math.random()*16)+'px';
+      c.appendChild(sp);
+    }
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3800);
   }
-  // estrellas
-  const s=document.createElement('div');s.className='de-stars';
-  for(let i=0;i<15;i++){const st=document.createElement('span');st.textContent='✦';
-    st.style.left=Math.random()*100+'%';st.style.top=Math.random()*100+'%';
+
+  // estrellas de fondo
+  const s = document.createElement('div'); s.className = 'de-stars';
+  for(let i=0;i<15;i++){
+    const st = document.createElement('span'); st.textContent = '✦';
+    st.style.left = Math.random()*100+'%';
+    st.style.top  = Math.random()*100+'%';
     st.style.setProperty('--s',(10+Math.random()*15)+'px');
     st.style.setProperty('--d',(5+Math.random()*5)+'s');
     st.style.setProperty('--delay',(Math.random()*4)+'s');
-    s.appendChild(st);}
+    s.appendChild(st);
+  }
   document.body.appendChild(s);
 })();
 </script>

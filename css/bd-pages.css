@@ -19,3 +19,55 @@ body.bd-page .wrap > .lead,
 body.bd-page .wrap > .banner {
   text-align: center;
 }
+
+body.bd-page .card {
+  background: linear-gradient(145deg, #fffafd 0%, #fce8f3 100%);
+  border: 1px solid #e8b6d1;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(126, 48, 92, 0.16);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.bd-page .card:hover {
+  transform: translateY(-5px);
+  border-color: #db82b0;
+  box-shadow: 0 16px 30px rgba(126, 48, 92, 0.23);
+}
+
+body.bd-page .card h3 {
+  color: #87365f;
+}
+
+body.bd-page .banner {
+  background: linear-gradient(120deg, #fff4fa, #f8dce9);
+  border: 1px solid #e8b6d1;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(126, 48, 92, 0.12);
+}
+
+body.bd-page .steps li {
+  background: linear-gradient(145deg, #fffafd 0%, #fce8f3 100%);
+  border: 1px solid #e8b6d1;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(126, 48, 92, 0.14);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.bd-page .steps li:hover {
+  transform: translateY(-4px);
+  border-color: #db82b0;
+  box-shadow: 0 14px 26px rgba(126, 48, 92, 0.2);
+}
+
+body.bd-page .steps li::before {
+  background: #f3bdd8;
+  border: 2px solid #d98ab4;
+  color: #71304f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.bd-page .card,
+  body.bd-page .steps li {
+    transition: none;
+  }
+}

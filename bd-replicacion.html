@@ -10,11 +10,77 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/modales.css">
 <link rel="stylesheet" href="css/bd-pages.css">
+<link rel="stylesheet" href="css/data-engine.css">
 <style>
-.wrap { margin: 0 auto; }
-.bd-event summary { cursor: pointer; }
-.bd-event summary h3 { display: inline; }
-.bd-event[open] summary { display: block; margin-bottom: 10px; }
+  .wrap { margin: 0 auto; }
+  .bd-event summary { cursor: pointer; }
+  .bd-event summary h3 { display: inline; }
+  .bd-event[open] summary { display: block; margin-bottom: 10px; }
+
+  /* ---------- Tabs Teoría / Proyecto ---------- */
+  .bd-tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:2px solid rgba(137,67,111,.15);flex-wrap:wrap}
+  .bd-tab{padding:8px 16px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#78556d;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;letter-spacing:.3px}
+  .bd-tab:hover{color:#89436f;background:rgba(231,67,160,.06);border-radius:8px 8px 0 0}
+  .bd-tab.active{color:#89436f;border-bottom-color:#e743a0}
+  .bd-tab-panel{display:none}
+  .bd-tab-panel.active{display:block;animation:bd-fade .3s both}
+  @keyframes bd-fade{from{opacity:0;transform:translateY(6px)}}
+
+  /* ---------- Mapa visual de fragmentos ---------- */
+  .bd-fragmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:18px 0}
+  .bd-fragcol{padding:16px 14px;border-radius:16px;text-align:center;border:2px solid;background:#fff;transition:all .35s ease}
+  .bd-fragcol.primary{background:linear-gradient(150deg,#fde5f2,#f4a3d6);border-color:#e743a0;box-shadow:4px 4px 0 #e743a0}
+  .bd-fragcol.replica{background:linear-gradient(150deg,#e6ebff,#d9a9ef);border-color:#a64c83;box-shadow:4px 4px 0 #a64c83}
+  .bd-fragcol.failed{background:linear-gradient(150deg,#ffd0d0,#ff8f8f);border-color:#c62f2f;box-shadow:4px 4px 0 #c62f2f;opacity:.75;transform:scale(.96)}
+  .bd-fragcol.partitioned{background:linear-gradient(150deg,#fef0c4,#ffd166);border-color:#a86b00;box-shadow:4px 4px 0 #a86b00}
+  .bd-fragcol.promoted{background:linear-gradient(150deg,#d4f5c4,#a5d94a);border-color:#3f7a1f;box-shadow:4px 4px 0 #3f7a1f}
+  .bd-fragcol h4{font-family:'Cormorant Garamond',serif;font-size:20px;color:#3a1e40;margin:0 0 4px;font-weight:900;line-height:1}
+  .bd-fragcol .role{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#89436f;margin-bottom:10px}
+  .bd-frags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
+  .bd-frag{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 10px;background:#fff;border:2px solid #b8629a;border-radius:8px;font-weight:900;font-size:13px;color:#89436f;font-family:'Comfortaa',sans-serif}
+  .bd-frag.w{background:linear-gradient(135deg,#e743a0,#a64c83);color:#fff;border-color:#661a46}
+  .bd-frag.r{background:#fff;color:#661a46;border-style:dashed}
+
+  /* ---------- Contadores de suscripciones ---------- */
+  .bd-subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:10px;margin:16px 0}
+  .bd-sub{padding:12px 8px;background:#fff;border:2px solid #d99cc6;border-radius:12px;text-align:center;transition:all .2s}
+  .bd-sub:hover{transform:translateY(-2px);border-color:#e743a0;box-shadow:0 4px 10px rgba(231,67,160,.18)}
+  .bd-sub b{display:block;font-family:'Cormorant Garamond',serif;font-size:30px;font-style:italic;color:#89436f;font-weight:900;line-height:1}
+  .bd-sub span{font-size:11px;font-weight:700;color:#78556d;margin-top:6px;display:block;letter-spacing:.4px}
+
+  /* ---------- Simulador ---------- */
+  .bd-sim{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;justify-content:center}
+  .bd-sim-btn{padding:10px 18px;border:2px solid #661a46;border-radius:22px;background:linear-gradient(180deg,#ffa8c9,#e743a0);color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;box-shadow:0 3px 0 #661a46;transition:all .1s;font-family:inherit}
+  .bd-sim-btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 4px 0 #661a46}
+  .bd-sim-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #661a46}
+  .bd-sim-btn.ghost{background:#fff;color:#89436f}
+  .bd-sim-btn.ghost:hover{background:#fde5f2}
+  .bd-sim-log{padding:16px 20px;background:linear-gradient(135deg,#fff8fc,#f0e6ff);border:2px solid #b8629a;border-radius:14px;min-height:100px;font-size:13px;line-height:1.75;color:#3a1e40;margin:12px 0}
+  .bd-sim-log p{margin:6px 0;animation:bd-fade .4s both;font-size:13px}
+  .bd-sim-log p:first-child{font-family:'Comfortaa',sans-serif;font-size:14px;color:#87365f;margin-bottom:10px}
+  .bd-sim-log strong{color:#e743a0}
+  .bd-sim-log .empty{color:#a890a0;font-style:italic;text-align:center}
+
+  /* ---------- Concept cards con tabs ---------- */
+  .bd-concept{background:linear-gradient(145deg,#fffafd 0%,#fce8f3 100%);border:1px solid #e8b6d1;border-radius:18px;box-shadow:0 10px 24px rgba(126,48,92,.16);padding:20px 22px;transition:transform .22s,box-shadow .22s,border-color .22s;height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+  .bd-concept:hover{transform:translateY(-3px);border-color:#db82b0;box-shadow:0 14px 30px rgba(126,48,92,.22)}
+  .bd-concept h3{color:#87365f;font-family:'Comfortaa',sans-serif;font-size:14px;font-weight:800;margin:0 0 14px;text-transform:uppercase;letter-spacing:.5px}
+  .bd-concept .bd-tab-panel p{font-size:13px;line-height:1.75;margin:0 0 10px}
+  .bd-concept .bd-tab-panel p:last-child{margin-bottom:0}
+  .bd-concept .bd-tab-panel code{background:#fff;padding:1px 6px;border-radius:5px;font-size:12px;color:#a64c83;border:1px solid #e8b6d1}
+  .bd-concept .bd-tab-panel em{color:#89436f;font-style:normal;background:rgba(231,67,160,.08);padding:0 3px;border-radius:3px}
+  .bd-concept .bd-tab-panel strong{color:#87365f}
+  .bd-concept .bd-tab-panel{flex:1}
+
+  @media (prefers-reduced-motion: reduce) {
+    .bd-concept,.bd-fragcol,.bd-sub,.bd-sim-btn,.bd-tab{transition:none}
+    .bd-tab-panel.active,.bd-sim-log p{animation:none}
+  }
+  @media (max-width:600px){
+    .bd-fragcol h4{font-size:17px}
+    .bd-frag{min-width:28px;height:28px;padding:0 8px;font-size:12px}
+    .bd-sub b{font-size:24px}
+  }
 </style>
 </head>
 <body class="inner bd-page">
@@ -27,39 +93,199 @@
   </header>
   <div class="wrap">
     <div class="banner"><strong>Topología:</strong> cuatro nodos PostgreSQL 17, arquitectura shared-nothing y replicación lógica asíncrona primario–réplica por fragmento.</div>
+
+    <!-- ============================================================
+         MAPA VISUAL DE LA TOPOLOGÍA
+         ============================================================ -->
+    <section class="de-hub">
+      <h2 class="de-hub-title">✦ Mapa visual de la topología</h2>
+      <p class="de-hub-hint">Cada nodo es primario de algunos fragmentos y réplica de otros. Fragmentos con relleno rosa = escritura; con borde punteado = copia replicada.</p>
+
+      <div class="bd-fragmap">
+        <div class="bd-fragcol primary">
+          <h4>nodo0</h4>
+          <div class="role">primario</div>
+          <div class="bd-frags">
+            <span class="bd-frag w" title="Fragmento A: escritura">A</span>
+            <span class="bd-frag w" title="Fragmento R: escritura">R</span>
+            <span class="bd-frag r" title="Replicado">U0</span>
+            <span class="bd-frag r" title="Replicado">U1</span>
+          </div>
+        </div>
+        <div class="bd-fragcol primary">
+          <h4>nodo1</h4>
+          <div class="role">primario</div>
+          <div class="bd-frags">
+            <span class="bd-frag w">B</span>
+            <span class="bd-frag w">U0</span>
+            <span class="bd-frag r">A</span>
+            <span class="bd-frag r">R</span>
+          </div>
+        </div>
+        <div class="bd-fragcol primary">
+          <h4>nodo2</h4>
+          <div class="role">primario</div>
+          <div class="bd-frags">
+            <span class="bd-frag w">P</span>
+            <span class="bd-frag w">U1</span>
+            <span class="bd-frag r">A</span>
+            <span class="bd-frag r">R</span>
+          </div>
+        </div>
+        <div class="bd-fragcol replica">
+          <h4>nodo3</h4>
+          <div class="role">réplica total</div>
+          <div class="bd-frags">
+            <span class="bd-frag r">A</span>
+            <span class="bd-frag r">B</span>
+            <span class="bd-frag r">P</span>
+            <span class="bd-frag r">R</span>
+            <span class="bd-frag r">U0</span>
+            <span class="bd-frag r">U1</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Suscripciones activas por nodo</h3>
+      <div class="bd-subs">
+        <div class="bd-sub"><b>2</b><span>nodo0</span></div>
+        <div class="bd-sub"><b>3</b><span>nodo1</span></div>
+        <div class="bd-sub"><b>2</b><span>nodo2</span></div>
+        <div class="bd-sub"><b>6</b><span>nodo3</span></div>
+        <div class="bd-sub" style="background:linear-gradient(150deg,#fde5f2,#f4a3d6);border-color:#e743a0"><b>13</b><span>total</span></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONCEPTOS EN TABS
+         ============================================================ -->
+    <h2 class="h2">Conceptos clave</h2>
+    <p class="lead">Cada tarjeta separa la teoría del cómo se aplicó realmente en Clue-me-in.</p>
     <div class="grid">
-      <article class="card">
-        <h3>Reglas del router</h3>
-        <ul>
-          <li>Las escrituras se envían siempre al primario del fragmento.</li>
-          <li>Las lecturas se atienden desde réplicas, con respaldo de lectura desde otro nodo disponible.</li>
-          <li>Después de escribir, se lee desde el primario para mostrar el cambio reciente.</li>
-          <li>Las escrituras pendientes se guardan en una cola persistente y se reenvían cuando vuelve el nodo.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <h3>Suscripciones activas</h3>
-        <p>La topología probada registró 2 suscripciones en nodo0, 3 en nodo1, 2 en nodo2 y 6 en nodo3. Nodo3 replica todos los fragmentos y no es primario de ninguno.</p>
-      </article>
+
+      <div class="bd-concept">
+        <h3>Arquitectura shared-nothing</h3>
+        <div class="bd-tabs">
+          <button type="button" class="bd-tab active" data-tab="0">Concepto</button>
+          <button type="button" class="bd-tab" data-tab="1">En el proyecto</button>
+        </div>
+        <div class="bd-tab-panel active" data-panel="0">
+          <p>En una arquitectura <em>shared-nothing</em>, cada nodo tiene procesador, memoria y almacenamiento propios; los nodos se comunican por red y no dependen de un disco compartido.</p>
+          <p>Esto evita que un recurso común sea cuello de botella o punto único de falla, y permite escalar agregando nodos. En <em>shared-disk</em>, en cambio, varios servidores usan el mismo almacenamiento.</p>
+        </div>
+        <div class="bd-tab-panel" data-panel="1">
+          <p>Cada nodo es una instancia PostgreSQL 17 en una máquina distinta y usa su propio volumen de Docker: la PC local, una VM, la PC de Gina y una VM de Azure.</p>
+          <p>Ningún nodo lee el disco de otro; la red privada WireGuard transporta la replicación y las consultas del router.</p>
+        </div>
+      </div>
+
+      <div class="bd-concept">
+        <h3>Fragmentación mixta</h3>
+        <div class="bd-tabs">
+          <button type="button" class="bd-tab active" data-tab="0">Concepto</button>
+          <button type="button" class="bd-tab" data-tab="1">En el proyecto</button>
+        </div>
+        <div class="bd-tab-panel active" data-panel="0">
+          <p>La fragmentación <em>horizontal</em> distribuye filas de una tabla entre nodos; la <em>vertical</em> distribuye columnas y conserva la llave primaria; la <em>mixta</em> combina ambas.</p>
+        </div>
+        <div class="bd-tab-panel" data-panel="1">
+          <p><strong>Vertical:</strong> no hubo una tabla física <code>usuario</code> que se dividiera. Se diseñó en dos fragmentos unidos por <code>id_usuario</code>: <code>usuario_a</code> (id, correo y contraseña) en nodo0, y <code>usuario_b</code> (nombre, rol, fecha y foto) más <code>perfil_corporal</code> en nodo1. El hash de contraseña queda aislado.</p>
+          <p>El router divide las escrituras y reconstruye al leer; las cargas CSV y el registro escriben en ambas tablas con el mismo id. PostgreSQL no hace esta fragmentación automáticamente.</p>
+          <p><strong>Horizontal:</strong> las siete tablas de usuaria se distribuyen según <code>id_usuario % 2</code>: U0 (pares) en nodo1 y U1 (impares) en nodo2. R se copia en todos los nodos y P queda en un solo fragmento.</p>
+        </div>
+      </div>
+
+      <div class="bd-concept">
+        <h3>Replicación lógica asíncrona</h3>
+        <div class="bd-tabs">
+          <button type="button" class="bd-tab active" data-tab="0">Concepto</button>
+          <button type="button" class="bd-tab" data-tab="1">En el proyecto</button>
+        </div>
+        <div class="bd-tab-panel active" data-panel="0">
+          <p>La replicación <em>física</em> copia el WAL a nivel de bloques y mantiene una copia completa del clúster, normalmente de solo lectura.</p>
+          <p>La replicación <em>lógica</em> transmite cambios de filas (INSERT, UPDATE y DELETE) de tablas seleccionadas: el origen define <em>publicaciones</em> y el destino crea <em>suscripciones</em>.</p>
+          <p>Es <em>asíncrona</em>: el primario confirma la escritura sin esperar a la réplica. Reduce la espera, pero una réplica puede quedar atrasada y una caída del primario puede dejar cambios sin replicar.</p>
+        </div>
+        <div class="bd-tab-panel" data-panel="1">
+          <p>Cada primario publica sus fragmentos y las réplicas se suscriben; se registraron <strong>13 suscripciones</strong>: 2 en nodo0, 3 en nodo1, 2 en nodo2 y 6 en nodo3.</p>
+          <p>Se eligió replicación lógica porque cada nodo es primario de algunos fragmentos y réplica de otros, combinación que no ofrece la replicación física de un clúster completo. No se puede usar <code>pg_promote</code>; por eso la promoción se realiza con un script propio.</p>
+        </div>
+      </div>
+
+      <div class="bd-concept">
+        <h3>Un primario por fragmento</h3>
+        <div class="bd-tabs">
+          <button type="button" class="bd-tab active" data-tab="0">Concepto</button>
+          <button type="button" class="bd-tab" data-tab="1">En el proyecto</button>
+        </div>
+        <div class="bd-tab-panel active" data-panel="0">
+          <p>Si varios nodos aceptan escrituras sobre los mismos datos (<em>multi-master</em>), pueden aparecer versiones en conflicto que requieren resolución.</p>
+          <p>Mantener un único primario por fragmento establece un orden claro para sus escrituras.</p>
+        </div>
+        <div class="bd-tab-panel" data-panel="1">
+          <p><strong>Asignación:</strong> nodo0 escribe A y R; nodo1 escribe B y U0; nodo2 escribe P y U1. Nodo3 no es primario de ningún fragmento.</p>
+          <p>Así se distribuye la escritura entre tres nodos sin aceptar escrituras concurrentes del mismo fragmento.</p>
+        </div>
+      </div>
+
     </div>
 
-    <h2 class="h2">Pruebas de continuidad</h2>
-    <p class="lead">Abre cada escenario para consultar qué ocurrió durante las pruebas descritas en el reporte.</p>
-    <div class="grid">
-      <details class="card bd-event">
-        <summary><h3>Caída de nodo3</h3></summary>
-        <p>Se apagó mientras los primarios recibían escrituras. Las demás réplicas recibieron los cambios, las lecturas continuaron y, al encenderlo, sus suscripciones se sincronizaron.</p>
-      </details>
-      <details class="card bd-event">
-        <summary><h3>Caída de un primario</h3></summary>
-        <p>Las lecturas continuaron desde las réplicas y la escritura quedó encolada hasta recuperar el nodo.</p>
-      </details>
-      <details class="card bd-event">
-        <summary><h3>Partición de nodo1</h3></summary>
-        <p>El nodo quedó aislado pero encendido. Las lecturas de los fragmentos siguieron desde otros nodos; la escritura del fragmento B quedó en cola y las suscripciones hacia el nodo aislado reportaron errores de conexión.</p>
-      </details>
-    </div>
+    <!-- ============================================================
+         REGLAS DEL ROUTER
+         ============================================================ -->
+    <h2 class="h2">Reglas del router</h2>
+    <article class="card">
+      <ul style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.95">
+        <li>Las escrituras se envían siempre al primario del fragmento.</li>
+        <li>Las lecturas se atienden desde réplicas, con respaldo de lectura desde otro nodo disponible.</li>
+        <li>Después de escribir, se lee desde el primario para mostrar el cambio reciente.</li>
+        <li>Las escrituras pendientes se guardan en una cola persistente y se reenvían cuando vuelve el nodo.</li>
+      </ul>
+    </article>
 
+    <!-- ============================================================
+         SIMULADOR DE FALLAS
+         ============================================================ -->
+    <h2 class="h2">Simulador de fallas</h2>
+    <p class="lead">Elige un escenario para ver qué pasa con las lecturas, escrituras y suscripciones del sistema.</p>
+    <section class="de-hub">
+      <h2 class="de-hub-title">✦ ¿Qué pasa si falla un nodo?</h2>
+      <p class="de-hub-hint">Cada botón dispara una falla real de las pruebas. Observa el mapa y el registro para entender la respuesta del sistema.</p>
+
+      <div class="bd-sim">
+        <button type="button" class="bd-sim-btn" data-falla="n3">Caída de nodo3</button>
+        <button type="button" class="bd-sim-btn" data-falla="primary">Caída de un primario</button>
+        <button type="button" class="bd-sim-btn" data-falla="n1">Partición de nodo1</button>
+        <button type="button" class="bd-sim-btn ghost" data-falla="reset">↺ Reiniciar</button>
+      </div>
+
+      <div class="bd-fragmap" id="fragmap-sim">
+        <div class="bd-fragcol primary" data-sim="n0">
+          <h4>nodo0</h4>
+          <div class="role">primario A · R</div>
+        </div>
+        <div class="bd-fragcol primary" data-sim="n1">
+          <h4>nodo1</h4>
+          <div class="role">primario B · U0</div>
+        </div>
+        <div class="bd-fragcol primary" data-sim="n2">
+          <h4>nodo2</h4>
+          <div class="role">primario P · U1</div>
+        </div>
+        <div class="bd-fragcol replica" data-sim="n3">
+          <h4>nodo3</h4>
+          <div class="role">réplica total</div>
+        </div>
+      </div>
+
+      <div class="bd-sim-log" id="sim-log" aria-live="polite">
+        <p class="empty">Elige un escenario para empezar el simulador.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROMOCIÓN
+         ============================================================ -->
     <h2 class="h2">Promoción y reincorporación</h2>
     <ol class="steps">
       <li>Se elige la réplica con mayor LSN aplicado; si hay empate, se usa el orden del directorio.</li>
@@ -68,10 +294,113 @@
       <li>Se actualiza el directorio dinámico del router. La promoción se rechaza si el primario anterior aún responde, para evitar dos primarios activos.</li>
       <li>La cola se reenvía al nuevo primario. Antes de reincorporar un nodo, el comando compara conteos y se detiene si encuentra filas que no se replicaron.</li>
     </ol>
+
     <div class="banner"><strong>Límite conocido:</strong> la promoción es manual; con cuatro nodos no hay quórum para elegir automáticamente un primario seguro. La replicación asíncrona también implica una pérdida potencial si una fila no alcanzó a replicarse.</div>
   </div>
 </main>
 <script src="js/config.js"></script>
 <script src="js/shared.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Tabs teoría / proyecto ---------- */
+  document.querySelectorAll('.bd-concept').forEach(function(card){
+    var tabs = card.querySelectorAll('.bd-tab');
+    var panels = card.querySelectorAll('.bd-tab-panel');
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        tabs.forEach(function(t){ t.classList.remove('active'); });
+        panels.forEach(function(p){ p.classList.remove('active'); });
+        tab.classList.add('active');
+        var target = card.querySelector('.bd-tab-panel[data-panel="' + tab.dataset.tab + '"]');
+        if(target) target.classList.add('active');
+      });
+    });
+  });
+
+  /* ---------- Simulador de fallas ---------- */
+  var sim = document.getElementById('fragmap-sim');
+  var log = document.getElementById('sim-log');
+  if(!sim || !log) return;
+
+  var BASE_CLASS = {
+    n0: 'bd-fragcol primary',
+    n1: 'bd-fragcol primary',
+    n2: 'bd-fragcol primary',
+    n3: 'bd-fragcol replica'
+  };
+
+  var ESCENARIOS = {
+    n3: {
+      states: { n3: 'failed' },
+      log: [
+        '<strong>Caída de nodo3.</strong>',
+        'nodo3 se apagó mientras los primarios recibían escrituras.',
+        '✓ Las demás réplicas recibieron los cambios.',
+        '✓ Las lecturas continuaron desde otros nodos.',
+        'Al encenderlo, sus 6 suscripciones se sincronizaron automáticamente.'
+      ]
+    },
+    primary: {
+      states: { n1: 'failed' },
+      log: [
+        '<strong>Caída de un primario (nodo1).</strong>',
+        'nodo1 era primario de los fragmentos B y U0.',
+        '✓ Las lecturas continuaron desde réplicas de otros nodos.',
+        '⏸ Las escrituras al fragmento B quedaron encoladas.',
+        'Cuando nodo1 volvió, la cola persistente se reenvió.'
+      ]
+    },
+    n1: {
+      states: { n1: 'partitioned' },
+      log: [
+        '<strong>Partición de nodo1.</strong>',
+        'nodo1 quedó aislado pero encendido (sigue respondiendo localmente).',
+        '✓ Las lecturas de fragmentos siguieron desde otros nodos.',
+        '⏸ La escritura del fragmento B quedó en cola.',
+        '⚠ Las suscripciones hacia el nodo aislado reportaron errores de conexión.'
+      ]
+    }
+  };
+
+  function resetNodos(){
+    ['n0','n1','n2','n3'].forEach(function(id){
+      var el = sim.querySelector('[data-sim="' + id + '"]');
+      if(el) el.className = BASE_CLASS[id];
+    });
+  }
+
+  function pintarEstados(states){
+    Object.keys(states).forEach(function(id){
+      var el = sim.querySelector('[data-sim="' + id + '"]');
+      if(el && states[id]) el.classList.add(states[id]);
+    });
+  }
+
+  function escribirLog(lineas){
+    log.innerHTML = lineas.map(function(l){ return '<p>' + l + '</p>'; }).join('');
+  }
+
+  document.querySelectorAll('.bd-sim-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.dataset.falla;
+
+      if(k === 'reset'){
+        resetNodos();
+        log.innerHTML = '<p class="empty">Simulador reiniciado. Elige un escenario para empezar de nuevo.</p>';
+        return;
+      }
+
+      var e = ESCENARIOS[k];
+      if(!e) return;
+
+      resetNodos();
+      pintarEstados(e.states);
+      escribirLog(e.log);
+    });
+  });
+})();
+</script>
 </body>
 </html>
