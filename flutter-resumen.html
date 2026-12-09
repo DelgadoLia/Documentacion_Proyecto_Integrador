@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<title>La app en Flutter · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/flutter-docs.css">
+</head>
+<body class="inner">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Desarrollo de Aplicaciones Móviles</div>
+  <h1>La app en Flutter</h1>
+  <p>Resumen de la aplicación multiplataforma.</p>
+</header>
+<div class="fl-container">
+<section class="fl-poster">
+  <div class="fl-poster-top"><span>CLUE-ME-IN</span><span>DESARROLLO DE APLICACIONES MÓVILES</span></div>
+  <div class="fl-poster-title"><span>LA APP</span><span>EN</span><span>FLUTTER.</span></div>
+  <div class="fl-poster-bottom"><span>ANDROID · WINDOWS · WEB</span><a href="#que-es">EXPLORAR ↓</a></div>
+</section>
+<section class="fl-section rv" id="que-es">
+<div class="fl-heading"><small>01 / LA APLICACIÓN</small><h2>¿Qué es la app de Clue-me-in?</h2></div>
+<div class="fl-intro"><h3>Una sola aplicación para tres plataformas</h3>
+<p>La aplicación de Clue-me-in se desarrolló con <strong>Flutter</strong> y el lenguaje <strong>Dart</strong>. Es la parte que ve la usuaria: desde ahí consulta el catálogo de las tiendas, guarda sus medidas, arma outfits con prendas de distintas tiendas, los planea en un calendario y recibe recomendaciones.</p>
+<p>Todo sale de <strong>un mismo proyecto</strong>: el mismo código se compila como APK para Android, como programa para Windows y como página web. No se programó tres veces.</p></div>
+<div class="fl-cards">
+  <article class="fl-card"><h3>Un solo código</h3><p>La carpeta <code>app</code> del repositorio contiene las tres plataformas (<code>android</code>, <code>windows</code> y <code>web</code>) y una sola carpeta <code>lib</code> con todo el código en Dart.</p></article>
+  <article class="fl-card"><h3>Datos reales</h3><p>La app no inventa información: el catálogo, las tallas y las recomendaciones vienen de la API REST del equipo, publicada en Azure con HTTPS.</p></article>
+  <article class="fl-card"><h3>Funciona sin esperar</h3><p>La sesión, las medidas, los favoritos, los outfits y el calendario se guardan en el dispositivo y se sincronizan con el servidor.</p></article>
+</div>
+<div class="fl-metrics">
+  <div><strong>3</strong><span>PLATAFORMAS</span></div>
+  <div><strong>6</strong><span>TIENDAS</span></div>
+  <div><strong>31</strong><span>PRUEBAS AUTOMÁTICAS</span></div>
+  <div><strong>0</strong><span>PROBLEMAS EN FLUTTER ANALYZE</span></div>
+  <div><strong>1.0.1</strong><span>VERSIÓN PUBLICADA</span></div>
+</div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>02 / HERRAMIENTAS</small><h2>Tecnologías y paquetes</h2><p>Cada paquete se agregó en <code>pubspec.yaml</code> para resolver una necesidad concreta de la app.</p></div>
+<div class="fl-scroll"><table class="fl-table"><thead><tr><th>Paquete</th><th>Para qué se usa</th></tr></thead><tbody><tr><td><code>http</code></td><td>Hacer las peticiones a la API REST (GET, POST, PUT y DELETE).</td></tr><tr><td><code>sqflite</code> y <code>sqflite_common_ffi</code></td><td>Base de datos SQLite en Android y en Windows.</td></tr><tr><td><code>shared_preferences</code></td><td>Guardar los datos en el navegador (en la web no existe SQLite).</td></tr><tr><td><code>image_picker</code></td><td>Tomar la foto de perfil con la cámara o elegirla de la galería.</td></tr><tr><td><code>permission_handler</code></td><td>Pedir el permiso de la cámara y abrir la configuración si se bloqueó.</td></tr><tr><td><code>image</code></td><td>Recortar y reducir la foto antes de subirla.</td></tr><tr><td><code>url_launcher</code></td><td>Abrir la página de la tienda de cada prenda.</td></tr><tr><td><code>google_fonts</code></td><td>Tipografías del diseño, incluidas dentro de la app.</td></tr><tr><td><code>path_provider</code> y <code>path</code></td><td>Ubicar la carpeta donde se guarda la base de datos.</td></tr></tbody></table></div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>03 / ENTREGAS</small><h2>¿Cómo fue creciendo?</h2><p>La parte de Flutter avanzó entrega por entrega, de la planeación a la app publicada.</p></div>
+<div class="fl-linea">
+  <article class="fl-hito"><small>PRIMERA ENTREGA</small><h3>La planeación</h3><p>Se hizo el bosquejo de las pantallas para celular, computadora y web, definiendo qué comparten y en qué cambian. Se creó el repositorio en GitHub con sus Issues y su tablero, y se armó la estructura del proyecto separando el diseño, los datos, la lógica y las pantallas.</p></article>
+  <article class="fl-hito"><small>SEGUNDA ENTREGA</small><h3>El diseño</h3><p>La maqueta se convirtió en la app: se agregó el tema visual, se construyeron todas las pantallas (Inicio, Catálogo, Creador de outfits, Calendario, Favoritos y Perfil) con su navegación y se configuró para Android.</p></article>
+  <article class="fl-hito"><small>TERCERA ENTREGA</small><h3>La app funcionando</h3><p>Se agregó la base de datos local, la foto de perfil con cámara o galería y la conexión a la API con el catálogo real. La app se rediseñó para ser más vistosa y rápida, y se sumaron la sugerencia de talla, el panel de administración con gráficas, la sincronización entre dispositivos y las recomendaciones personalizadas.</p></article>
+  <article class="fl-hito"><small>ENTREGA FINAL</small><h3>Publicada y documentada</h3><p>La app se publicó en Android, Windows y web, se comprobó con 31 pruebas automáticas y se documentó en cuatro documentos, una guía de instalación y un video.</p></article>
+</div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>04 / DESCARGAS</small><h2>Documentos y enlaces</h2><p>La documentación completa, con capturas paso a paso, está en los cuatro documentos.</p></div>
+<div class="fl-docs">
+  <a href="assets/flutter/docs/01-instalacion-y-configuracion-flutter.pdf" target="_blank" rel="noopener"><i>PDF</i><b>01 · Instalación</b><span>Entorno, SDK, dependencias y configuración del proyecto.</span></a>
+  <a href="assets/flutter/docs/02-arquitectura-y-estructura-flutter.pdf" target="_blank" rel="noopener"><i>PDF</i><b>02 · Arquitectura</b><span>Capas, estado, datos locales, API y cada entrega.</span></a>
+  <a href="assets/flutter/docs/03-pantallas-y-diseno-flutter.pdf" target="_blank" rel="noopener"><i>PDF</i><b>03 · Pantallas</b><span>Diseño, navegación y pruebas en las tres plataformas.</span></a>
+  <a href="assets/flutter/docs/04-publicacion-y-despliegue-flutter.pdf" target="_blank" rel="noopener"><i>PDF</i><b>04 · Publicación</b><span>Compilación del APK, Windows y web, y el Release.</span></a>
+  <a href="assets/flutter/docs/guia-de-instalacion-clue-me-in.pdf" target="_blank" rel="noopener"><i>PDF</i><b>Guía de instalación</b><span>Pasos para que cualquier persona instale la app.</span></a>
+  <a href="https://github.com/clue-me-in/clue-me-in/releases/latest" target="_blank" rel="noopener"><i>APK · EXE</i><b>Descargar la app</b><span>GitHub Release con el APK y el zip de Windows.</span></a>
+  <a href="https://clue-me-in.onrender.com" target="_blank" rel="noopener"><i>WEB</i><b>Abrir la versión web</b><span>Sin instalar nada, desde cualquier navegador.</span></a>
+</div>
+</section>
+
+<section class="fl-final rv"><h2>Una prenda, muchas tiendas, una sola app.</h2><p>En los siguientes apartados se explica cómo está construida: su arquitectura, sus pantallas, cómo maneja los datos, cómo usa la cámara y cómo se publicó en cada plataforma.</p></section>
+<nav class="fl-nav"><span></span><a href="flutter-arquitectura.html">Arquitectura y estado →</a></nav>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/flutter-docs.js"></script>
+
+</body>
+</html>

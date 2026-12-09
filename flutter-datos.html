@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<title>API y datos locales · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/flutter-docs.css">
+</head>
+<body class="inner">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Desarrollo de Aplicaciones Móviles</div>
+  <h1>API y datos locales</h1>
+  <p>Consumo de la API REST, almacenamiento local y sincronización.</p>
+</header>
+<div class="fl-container">
+<section class="fl-poster">
+  <div class="fl-poster-top"><span>CLUE-ME-IN</span><span>DATOS</span></div>
+  <div class="fl-poster-title"><span>API,</span><span>DATOS &amp;</span><span>SQLITE.</span></div>
+  <div class="fl-poster-bottom"><span>HTTP · JSON · SQLITE · SINCRONIZACIÓN</span><a href="#peticion">EXPLORAR ↓</a></div>
+</section>
+<section class="fl-section rv" id="peticion">
+<div class="fl-heading"><small>01 / API REST</small><h2>¿Cómo viaja una petición?</h2><p>Todas las peticiones de la app pasan por una sola clase, <code>ApiCliente</code>. Ahí se agrega el token, se convierte la información a JSON, se espera la respuesta sin congelar la pantalla y se traducen los errores a mensajes claros.</p></div>
+<div class="fl-pasos cinco" id="seq-api">
+  <div class="fl-paso" data-paso="1"><b>1</b><h4>Pantalla</h4><p>La usuaria abre el catálogo y se muestra el indicador de carga.</p></div>
+  <div class="fl-paso" data-paso="2"><b>2</b><h4>ApiCliente</h4><p>Arma la petición con <code>Authorization: Bearer</code> y JSON.</p></div>
+  <div class="fl-paso" data-paso="3"><b>3</b><h4>Nginx · HTTPS</h4><p>La recibe en Azure de forma cifrada.</p></div>
+  <div class="fl-paso" data-paso="4"><b>4</b><h4>FastAPI</h4><p>Valida el token y consulta PostgreSQL o MongoDB.</p></div>
+  <div class="fl-paso" data-paso="5"><b>5</b><h4 id="api-h">Respuesta</h4><p id="api-p"><code>jsonDecode</code> convierte el JSON en objetos de Dart.</p></div>
+</div>
+<div class="fl-btns"><button id="api-ok">▶ Consultar el catálogo</button><button id="api-401">Sesión vencida</button><button id="api-red" class="oscuro">Sin internet</button></div>
+<p class="fl-msg" id="api-msg"></p>
+<div class="fl-term"><div class="fl-term-bar"><i></i><i></i><i></i><span>lib/data/api_cliente.dart</span></div><pre><span class="k">if</span> (token != <span class="k">null</span>) peticion.headers[<span class="s">'Authorization'</span>] = <span class="s">'Bearer $token'</span>;
+<span class="k">if</span> (cuerpo != <span class="k">null</span>) peticion.body = jsonEncode(cuerpo);       <span class="c">// construye el JSON</span>
+respuesta = <span class="k">await</span> ... _cliente.send(peticion).timeout(<span class="k">const</span> Duration(seconds: 15));
+<span class="k">final</span> datos = jsonDecode(utf8.decode(respuesta.bodyBytes));     <span class="c">// lee el JSON</span></pre></div>
+<div class="fl-cards">
+  <article class="fl-card"><h3>Al mismo tiempo</h3><p><code>Future.wait</code> pide tiendas, prendas, guías de tallas y categorías a la vez, en lugar de una tras otra.</p></article>
+  <article class="fl-card"><h3>Sin congelarse</h3><p>Con <code>async</code> y <code>await</code> la app sigue respondiendo mientras espera; se muestra un <code>CircularProgressIndicator</code>.</p></article>
+  <article class="fl-card"><h3>Dirección configurable</h3><p>La dirección del servidor se pasa al compilar con <code>--dart-define=API_URL</code>, no está escrita en el código.</p></article>
+</div>
+<div class="fl-scroll"><table class="fl-table"><thead><tr><th>Situación</th><th>Qué ve la usuaria</th></tr></thead><tbody><tr><td>Sin internet o el servidor tarda más de 15 s</td><td>"No hay conexión con el servidor. Revisa tu internet e intenta de nuevo." y el botón Reintentar</td></tr><tr><td>401 · sesión vencida</td><td>Se cierra la sesión y aparece "Tu sesión venció. Inicia sesión de nuevo."</td></tr><tr><td>409 · dato repetido</td><td>Por ejemplo, un correo que ya está registrado</td></tr><tr><td>422 · dato inválido</td><td>El mensaje de validación que regresa la API</td></tr><tr><td>503 · servicio no disponible</td><td>Aviso de que la base de datos no está disponible por el momento</td></tr></tbody></table></div>
+<p style="font-size:12px;margin-top:14px"><strong>Rutas que usa la app:</strong> <code>/usuarios/registro</code>, <code>/usuarios/login</code>, <code>/tiendas</code>, <code>/categorias</code>, <code>/productos</code>, <code>/guias-tallas</code>, <code>/perfil-corporal</code>, <code>/outfits</code>, <code>/favoritos</code>, <code>/calendario</code>, <code>/recomendaciones</code> y <code>/analitica/catalogos</code>.</p>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>02 / ALMACENAMIENTO LOCAL</small><h2>La base de datos dentro del dispositivo</h2><p>Gracias a ella, la app abre al instante y conserva la sesión y los datos aunque se cierre. Sus tablas siguen la estructura de la base de datos del equipo.</p></div>
+<div class="fl-cards">
+  <article class="fl-card"><h3>Android</h3><p>SQLite con el paquete <code>sqflite</code>.</p></article>
+  <article class="fl-card"><h3>Windows</h3><p>SQLite con <code>sqflite_common_ffi</code>.</p></article>
+  <article class="fl-card"><h3>Web</h3><p>El navegador con <code>shared_preferences</code>. Se elige al compilar con una exportación condicional.</p></article>
+</div>
+<div class="fl-note">Haz clic en una tabla para ver qué guarda.</div>
+<div class="fl-duo">
+  <div class="fl-box"><div class="fl-stage" id="tablas-stage" data-panel="tablas-panel" data-inicio="outfit">
+<svg viewBox="0 0 800 430" aria-label="Tablas de la base de datos local">
+  <path class="fl-flujo" d="M400 214 V250 M400 250 H130 V290 M400 250 V290 M400 250 H670 V290"/>
+  <path d="M130 80 H670" stroke="#963b9c" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+  <text x="400" y="30" text-anchor="middle" font-family="Comfortaa" font-weight="700" font-size="13" fill="#17122b">todas las tablas se separan por usuario</text>
+  <g class="fl-pieza" data-k="cuenta" data-t="cuenta" data-d="datos de la cuenta">
+    <rect x="30" y="50" width="140" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="100.0" y="75" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">cuenta</text>
+    <text x="100.0" y="92" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">datos de la cuenta</text>
+  </g>
+  <g class="fl-pieza" data-k="sesion" data-t="sesion" data-d="una sola fila">
+    <rect x="190" y="50" width="130" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="255.0" y="75" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">sesion</text>
+    <text x="255.0" y="92" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">una sola fila</text>
+  </g>
+  <g class="fl-pieza" data-k="perfil" data-t="perfil_corporal" data-d="medidas">
+    <rect x="340" y="50" width="140" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="410.0" y="75" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">perfil_corporal</text>
+    <text x="410.0" y="92" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">medidas</text>
+  </g>
+  <g class="fl-pieza" data-k="favprod" data-t="producto_favorito" data-d="prendas">
+    <rect x="500" y="50" width="140" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="570.0" y="75" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">producto_favorito</text>
+    <text x="570.0" y="92" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">prendas</text>
+  </g>
+  <g class="fl-pieza" data-k="favtienda" data-t="tienda_favorita" data-d="tiendas">
+    <rect x="660" y="50" width="120" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="720.0" y="75" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">tienda_favorita</text>
+    <text x="720.0" y="92" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">tiendas</text>
+  </g>
+  <g class="fl-pieza" data-k="foto" data-t="foto_perfil" data-d="imagen de perfil">
+    <rect x="30" y="150" width="140" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="100.0" y="175" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">foto_perfil</text>
+    <text x="100.0" y="192" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">imagen de perfil</text>
+  </g>
+  <g class="fl-pieza" data-k="outfit" data-t="outfit" data-d="outfits guardados">
+    <rect x="310" y="160" width="180" height="54" rx="12" fill="#f7d5e9" stroke="#17122b" stroke-width="2"/>
+    <text x="400.0" y="185" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">outfit</text>
+    <text x="400.0" y="202" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">outfits guardados</text>
+  </g>
+  <g class="fl-pieza" data-k="outprod" data-t="outfit_producto" data-d="prendas del outfit">
+    <rect x="40" y="290" width="180" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="130.0" y="315" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">outfit_producto</text>
+    <text x="130.0" y="332" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">prendas del outfit</text>
+  </g>
+  <g class="fl-pieza" data-k="outfav" data-t="outfit_favorito" data-d="outfits favoritos">
+    <rect x="310" y="290" width="180" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="400.0" y="315" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">outfit_favorito</text>
+    <text x="400.0" y="332" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">outfits favoritos</text>
+  </g>
+  <g class="fl-pieza" data-k="cal" data-t="calendario_outfit" data-d="outfit de cada día">
+    <rect x="580" y="290" width="180" height="54" rx="12" fill="#fff8fc" stroke="#17122b" stroke-width="2"/>
+    <text x="670.0" y="315" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="13" fill="#17122b">calendario_outfit</text>
+    <text x="670.0" y="332" text-anchor="middle" font-family="Quicksand" font-size="10" fill="#963b9c">outfit de cada día</text>
+  </g>
+  <text x="400" y="395" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="12" fill="#17122b">ON DELETE CASCADE: al borrar un outfit se borra todo lo que depende de él</text>
+</svg><div class="fl-tip"></div></div></div>
+  <div class="fl-box fl-panel" id="tablas-panel"></div>
+</div>
+
+<template id="k-cuenta"><h3>cuenta</h3><ul><li><code>usuario</code> (llave primaria), <code>nombre</code>, <code>correo</code>.</li><li>Datos básicos para mostrar el perfil sin esperar al servidor.</li></ul></template>
+<template id="k-sesion"><h3>sesion</h3><ul><li><code>CHECK (id = 1)</code>: solo puede existir una sesión a la vez.</li><li>Guarda el usuario, el rol y el token de la API.</li><li><strong>La contraseña nunca se guarda</strong> en el dispositivo: solo se envía a la API al iniciar sesión.</li></ul></template>
+<template id="k-perfil"><h3>perfil_corporal</h3><ul><li>Altura, peso, busto, cintura y cadera.</li><li>Con estas medidas se calcula la talla sugerida en cada prenda.</li></ul></template>
+<template id="k-favprod"><h3>producto_favorito</h3><ul><li><code>PRIMARY KEY (usuario, id_producto)</code>.</li><li>La llave compuesta impide guardar la misma prenda dos veces.</li></ul></template>
+<template id="k-favtienda"><h3>tienda_favorita</h3><ul><li><code>PRIMARY KEY (usuario, id_tienda)</code>.</li><li>Sirve para los filtros de "mis tiendas favoritas" en Inicio, el Catálogo y el Creador.</li></ul></template>
+<template id="k-foto"><h3>foto_perfil</h3><ul><li>La foto de perfil ya reducida, para mostrarla al instante.</li><li>Se agregó en la versión 2 de la base sin borrar los datos que ya existían.</li></ul></template>
+<template id="k-outfit"><h3>outfit</h3><ul><li><code>id_outfit</code>, nombre y estilo.</li><li>Es la tabla "padre": las demás dependen de ella con <code>REFERENCES outfit</code>.</li></ul></template>
+<template id="k-outprod"><h3>outfit_producto</h3><ul><li>Cada prenda del tablero con su orden, nombre, imagen y precio.</li><li>Guardar nombre, imagen y precio permite mostrar el outfit aunque no haya internet.</li></ul></template>
+<template id="k-outfav"><h3>outfit_favorito</h3><ul><li>Outfits marcados como favoritos.</li><li>Se borran solos si se borra el outfit.</li></ul></template>
+<template id="k-cal"><h3>calendario_outfit</h3><ul><li><code>PRIMARY KEY (usuario, fecha)</code>: un outfit por día.</li><li>Se borra solo si se elimina el outfit.</li></ul></template>
+
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>03 / COHERENCIA</small><h2>Sin datos a medias ni duplicados</h2></div>
+<div class="fl-cards">
+  <article class="fl-card"><h3>Transacción</h3><p><code>guardarDatos</code> trabaja dentro de <code>_db.transaction</code>: o se guarda todo o no se guarda nada. Si algo falla a la mitad, los datos anteriores quedan intactos.</p></article>
+  <article class="fl-card"><h3>Reemplazar, no sumar</h3><p>Primero se borran los datos de la usuaria y después se insertan los nuevos en un solo lote. Así nunca se duplican.</p></article>
+  <article class="fl-card"><h3>El servidor manda</h3><p>Cada cambio se guarda en el dispositivo y se envía a la API. Si la API lo rechaza, <code>deshacer</code> lo revierte para que el dispositivo nunca quede distinto al servidor.</p></article>
+</div>
+<div class="fl-note"><strong>Sincronización:</strong> al iniciar sesión y al volver a la app, <code>sincronizar()</code> trae del servidor las medidas, los outfits, los favoritos y el calendario. Por eso lo que se hace en la computadora aparece después en el celular.</div>
+</section>
+
+<section class="fl-final rv"><h2>Rápida en el dispositivo, confiable en el servidor.</h2><p>La copia local hace que la app abra al instante; la API asegura que la información sea la misma en el celular, en Windows y en la web.</p></section>
+<nav class="fl-nav"><a href="flutter-pantallas.html">← Pantallas y navegación</a><a href="flutter-dispositivo.html">Cámara y permisos →</a></nav>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/flutter-docs.js"></script>
+<script>const api = document.getElementById("seq-api"), apiMsg = document.getElementById("api-msg");
+const apiH = document.getElementById("api-h"), apiP = document.getElementById("api-p");
+document.getElementById("api-ok").onclick = () => {
+  apiH.textContent = "200 · Listo"; apiP.innerHTML = "<code>jsonDecode</code> convierte el JSON en prendas y se muestra el catálogo.";
+  flSecuencia(api, [["1","Se muestra el indicador de carga..."],["2","GET /productos con el token."],["3","Viaja cifrado por HTTPS."],["4","FastAPI consulta la base de datos."],["5","Respuesta 200: el catálogo aparece en pantalla."]], apiMsg);
+};
+document.getElementById("api-401").onclick = () => {
+  apiH.textContent = "401 · Sesión vencida"; apiP.textContent = "Se cierra la sesión y se pide iniciarla de nuevo.";
+  flSecuencia(api, [["1","La usuaria guarda un outfit..."],["2","POST /outfits con un token viejo."],["3","Viaja cifrado por HTTPS."],["4","FastAPI rechaza el token."],["5","Respuesta 401: \"Tu sesión venció. Inicia sesión de nuevo.\"",1]], apiMsg);
+};
+document.getElementById("api-red").onclick = () => {
+  apiH.textContent = "Sin conexión"; apiP.textContent = "Se muestra el aviso con el botón Reintentar.";
+  flSecuencia(api, [["1","Se muestra el indicador de carga..."],["2","Se envía la petición... y pasan 15 segundos."],["5","Sin respuesta: \"No hay conexión con el servidor\" + botón Reintentar.",1]], apiMsg);
+};</script>
+</body>
+</html>

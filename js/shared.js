@@ -49,7 +49,14 @@ const materias = [
     ['ZAP', 'zap.html'],
     ['RIESGOS CIA', S.docs.riesgos, 1]
   ]},
-  { id: 'flutter', label: 'FLUTTER', items: [] },
+  { id: 'flutter', label: 'FLUTTER', items: [
+    ['LA APP EN FLUTTER', 'flutter-resumen.html'],
+    ['ARQUITECTURA Y ESTADO', 'flutter-arquitectura.html'],
+    ['PANTALLAS Y NAVEGACIÓN', 'flutter-pantallas.html'],
+    ['API Y DATOS LOCALES', 'flutter-datos.html'],
+    ['CÁMARA Y PERMISOS', 'flutter-dispositivo.html'],
+    ['MULTIPLATAFORMA Y PUBLICACIÓN', 'flutter-publicacion.html']
+  ]},
   { id: 'bd', label: 'BD DISTRIBUIDAS', items: [
     ['MODELO DE DATOS', 'modelo.html'],
     ['NODOS', 'nodos.html'],

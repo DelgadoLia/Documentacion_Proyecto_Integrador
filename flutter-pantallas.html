@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<title>Pantallas y navegación · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/flutter-docs.css">
+</head>
+<body class="inner">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Desarrollo de Aplicaciones Móviles</div>
+  <h1>Pantallas y navegación</h1>
+  <p>Secciones por rol, navegación, galería y validaciones.</p>
+</header>
+<div class="fl-container">
+<section class="fl-poster">
+  <div class="fl-poster-top"><span>CLUE-ME-IN</span><span>INTERFAZ</span></div>
+  <div class="fl-poster-title"><span>PANTALLAS</span><span>&amp;</span><span>NAVEGACIÓN.</span></div>
+  <div class="fl-poster-bottom"><span>MATERIAL DESIGN · NAVIGATOR · INDEXEDSTACK</span><a href="#roles">EXPLORAR ↓</a></div>
+</section>
+<section class="fl-section rv" id="roles">
+<div class="fl-heading"><small>01 / SECCIONES</small><h2>Cada quien ve lo que le toca</h2><p>La barra de navegación cambia según quién entra. Lo decide la función <code>seccionesPara(rol)</code> en <code>shell_principal.dart</code>: recibe el rol y regresa la lista de secciones.</p></div>
+<div class="fl-duo">
+  <div class="fl-box fl-panel">
+    <div class="fl-tel"><div class="fl-tel-pantalla" id="tel-pantalla">Inicio</div><div class="fl-tel-barra" id="tel-barra"></div></div>
+    <div class="fl-btns" style="justify-content:center"><button data-rol="visitante" class="on">Visitante</button><button data-rol="usuaria">Usuaria registrada</button><button data-rol="admin">Administradora</button></div>
+  </div>
+  <div>
+    <div class="fl-box fl-panel" id="rol-panel"></div>
+    <div class="fl-term"><div class="fl-term-bar"><i></i><i></i><i></i><span>lib/ui/shell_principal.dart</span></div><pre><span class="k">List</span>&lt;Seccion&gt; seccionesPara(Rol rol) =&gt; <span class="k">switch</span> (rol) {{
+  Rol.visitante =&gt; [Seccion.inicio, Seccion.perfil],
+  Rol.usuaria =&gt; [Seccion.inicio, Seccion.creador, Seccion.calendario,
+                  Seccion.favoritos, Seccion.perfil],
+  Rol.admin =&gt; [Seccion.panel, Seccion.inicio, Seccion.perfil],
+}};</pre></div>
+  </div>
+</div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>02 / NAVEGACIÓN</small><h2>¿Cómo se pasa de una pantalla a otra?</h2><p>La app usa dos formas de navegar, según lo que necesita cada caso.</p></div>
+<div class="fl-cards dos">
+  <article class="fl-card"><h3>Entre secciones · IndexedStack</h3><p>Las secciones de la barra (Inicio, Creador, Calendario, Outfits, Perfil) viven en un <code>IndexedStack</code>: todas quedan abiertas y solo se muestra una. Por eso, al cambiar de sección, <strong>no se pierde lo que estabas haciendo</strong>, como un outfit a medio armar.</p></article>
+  <article class="fl-card"><h3>Encima · Navigator</h3><p>El catálogo, el detalle de una prenda o Mis medidas se abren <strong>encima</strong> con <code>Navigator.push</code>, como una hoja sobre otra. La flecha de regresar llama a <code>Navigator.maybePop</code> y quita la hoja de arriba.</p></article>
+</div>
+<div class="fl-term"><div class="fl-term-bar"><i></i><i></i><i></i><span>Abrir el catálogo y regresar</span></div><pre><span class="c">// inicio_screen.dart · se abre encima, ya filtrado por tienda</span>
+Navigator.of(context).push(
+  MaterialPageRoute(builder: (_) =&gt; CatalogoScreen(tiendaId: tiendaId)),
+);
+
+<span class="c">// catalogo_screen.dart · la flecha regresa</span>
+onPressed: () =&gt; Navigator.of(context).maybePop(),</pre></div>
+<div class="fl-note">En celular, la barra va abajo con el componente <code>NavigationBar</code> de Material. En computadora va arriba y, en pantallas anchas, muestra los nombres junto a los íconos.</div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>03 / GALERÍA</small><h2>Las pantallas en las tres plataformas</h2><p>Capturas de la versión 1.0.1. Haz clic en cualquiera para verla en grande.</p></div>
+<div class="fl-tabs fl-btns" data-grupo="gal"><button data-tab="cel" class="on">Celular</button><button data-tab="pc">Windows</button><button data-tab="web">Web</button></div>
+<div class="fl-gal cel" data-grupo="gal" data-tab="cel"><figure><img src="assets/flutter/cel-inicio.jpg" alt="Inicio" loading="lazy"><figcaption>Inicio</figcaption></figure><figure><img src="assets/flutter/cel-ofertas.jpg" alt="Novedades y ofertas" loading="lazy"><figcaption>Novedades y ofertas</figcaption></figure><figure><img src="assets/flutter/cel-catalogo.jpg" alt="Catálogo con búsqueda" loading="lazy"><figcaption>Catálogo con búsqueda</figcaption></figure><figure><img src="assets/flutter/cel-detalle.jpg" alt="Detalle de prenda" loading="lazy"><figcaption>Detalle de prenda</figcaption></figure><figure><img src="assets/flutter/cel-creador.jpg" alt="Creador de outfits" loading="lazy"><figcaption>Creador de outfits</figcaption></figure><figure><img src="assets/flutter/cel-recomendar.jpg" alt="¿Qué outfit buscas?" loading="lazy"><figcaption>¿Qué outfit buscas?</figcaption></figure><figure><img src="assets/flutter/cel-recomendaciones.jpg" alt="Recomendaciones" loading="lazy"><figcaption>Recomendaciones</figcaption></figure><figure><img src="assets/flutter/cel-calendario.jpg" alt="Calendario" loading="lazy"><figcaption>Calendario</figcaption></figure><figure><img src="assets/flutter/cel-closet.jpg" alt="Mi clóset" loading="lazy"><figcaption>Mi clóset</figcaption></figure><figure><img src="assets/flutter/cel-tiendas.jpg" alt="Tiendas favoritas" loading="lazy"><figcaption>Tiendas favoritas</figcaption></figure><figure><img src="assets/flutter/cel-medidas.jpg" alt="Mis medidas" loading="lazy"><figcaption>Mis medidas</figcaption></figure><figure><img src="assets/flutter/cel-login.jpg" alt="Perfil sin sesión" loading="lazy"><figcaption>Perfil sin sesión</figcaption></figure></div>
+<div class="fl-gal pc" data-grupo="gal" data-tab="pc" hidden><figure><img src="assets/flutter/pc-inicio.jpg" alt="Inicio" loading="lazy"><figcaption>Inicio</figcaption></figure><figure><img src="assets/flutter/pc-para-ti.jpg" alt="Para ti" loading="lazy"><figcaption>Para ti</figcaption></figure><figure><img src="assets/flutter/pc-catalogo.jpg" alt="Catálogo con búsqueda" loading="lazy"><figcaption>Catálogo con búsqueda</figcaption></figure><figure><img src="assets/flutter/pc-ofertas.jpg" alt="Ofertas en tu talla" loading="lazy"><figcaption>Ofertas en tu talla</figcaption></figure><figure><img src="assets/flutter/pc-detalle.jpg" alt="Detalle y Completa mi outfit" loading="lazy"><figcaption>Detalle y Completa mi outfit</figcaption></figure><figure><img src="assets/flutter/pc-creador.jpg" alt="Creador de outfits" loading="lazy"><figcaption>Creador de outfits</figcaption></figure><figure><img src="assets/flutter/pc-recomendar.jpg" alt="¿Qué outfit buscas?" loading="lazy"><figcaption>¿Qué outfit buscas?</figcaption></figure><figure><img src="assets/flutter/pc-recomendaciones.jpg" alt="Te recomendamos" loading="lazy"><figcaption>Te recomendamos</figcaption></figure><figure><img src="assets/flutter/pc-calendario.jpg" alt="Calendario" loading="lazy"><figcaption>Calendario</figcaption></figure><figure><img src="assets/flutter/pc-outfits.jpg" alt="Mis outfits" loading="lazy"><figcaption>Mis outfits</figcaption></figure><figure><img src="assets/flutter/pc-tiendas.jpg" alt="Tiendas favoritas" loading="lazy"><figcaption>Tiendas favoritas</figcaption></figure><figure><img src="assets/flutter/pc-medidas.jpg" alt="Mis medidas" loading="lazy"><figcaption>Mis medidas</figcaption></figure></div>
+<div class="fl-gal pc" data-grupo="gal" data-tab="web" hidden><figure><img src="assets/flutter/web-inicio.jpg" alt="Inicio" loading="lazy"><figcaption>Inicio</figcaption></figure><figure><img src="assets/flutter/web-login.jpg" alt="Inicio de sesión" loading="lazy"><figcaption>Inicio de sesión</figcaption></figure><figure><img src="assets/flutter/web-catalogo.jpg" alt="Prendas en el Creador" loading="lazy"><figcaption>Prendas en el Creador</figcaption></figure><figure><img src="assets/flutter/web-creador.jpg" alt="Creador de outfits" loading="lazy"><figcaption>Creador de outfits</figcaption></figure><figure><img src="assets/flutter/web-recomendaciones.jpg" alt="Te recomendamos" loading="lazy"><figcaption>Te recomendamos</figcaption></figure><figure><img src="assets/flutter/web-calendario.jpg" alt="Calendario" loading="lazy"><figcaption>Calendario</figcaption></figure><figure><img src="assets/flutter/web-closet.jpg" alt="Mi clóset" loading="lazy"><figcaption>Mi clóset</figcaption></figure></div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>04 / FORMULARIOS</small><h2>Validaciones</h2><p>Los formularios revisan los datos antes de enviarlos. Si algo está mal, el mensaje aparece en rojo debajo del campo y no se manda nada al servidor.</p></div>
+<div class="fl-scroll"><table class="fl-table"><thead><tr><th>Formulario</th><th>Campo</th><th>Regla</th><th>Mensaje</th></tr></thead><tbody><tr><td>Iniciar sesión</td><td>Correo</td><td>Obligatorio y con formato válido (expresión regular)</td><td>"Escribe tu correo electrónico" · "El correo no tiene un formato válido"</td></tr><tr><td>Iniciar sesión</td><td>Contraseña</td><td>Mínimo 12 caracteres, igual que la API · el ojo la muestra u oculta</td><td>"La contraseña debe tener al menos 12 caracteres"</td></tr><tr><td>Crear cuenta</td><td>Nombre</td><td>Al menos 4 caracteres</td><td>"Escribe tu nombre completo"</td></tr><tr><td>Crear cuenta</td><td>Confirmar contraseña</td><td>Igual a la contraseña</td><td>"Las contraseñas no coinciden"</td></tr><tr><td>Crear cuenta</td><td>Aviso de privacidad</td><td>Casilla marcada</td><td>"Para crear tu cuenta debes aceptar el aviso de privacidad."</td></tr><tr><td>Mis medidas</td><td>Altura, peso, busto, cintura, cadera</td><td>Solo números, cada uno en un rango lógico (altura de 120 a 220 cm)</td><td>"Debe estar entre 120 y 220 cm"</td></tr></tbody></table></div>
+<div class="fl-gal pc" style="margin-top:16px">
+  <figure><img src="assets/flutter/pc-login.jpg" alt="Errores al iniciar sesión" loading="lazy"><figcaption>Errores al iniciar sesión</figcaption></figure>
+  <figure><img src="assets/flutter/pc-medidas-error.jpg" alt="Errores en Mis medidas" loading="lazy"><figcaption>Errores en Mis medidas</figcaption></figure>
+</div>
+</section>
+
+<section class="fl-final rv"><h2>Misma app, cada pantalla en su lugar.</h2><p>Todos los componentes son de Material Design y comparten un solo tema, así que la app se ve igual en el celular, en Windows y en el navegador.</p></section>
+<nav class="fl-nav"><a href="flutter-arquitectura.html">← Arquitectura y estado</a><a href="flutter-datos.html">API y datos locales →</a></nav>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/flutter-docs.js"></script>
+<script>const ROLES = {
+  visitante: { s: [["⌂","Inicio"],["♙","Perfil"]], t: "<h3>Visitante</h3><ul><li>Puede ver el inicio y el catálogo completo.</li><li>En Perfil encuentra el botón para iniciar sesión o crear cuenta.</li><li>Para guardar favoritos, medidas y outfits necesita una cuenta.</li></ul>" },
+  usuaria: { s: [["⌂","Inicio"],["✂","Creador"],["▦","Calendario"],["♡","Outfits"],["♙","Perfil"]], t: "<h3>Usuaria registrada</h3><ul><li>Arma outfits en el Creador y pide recomendaciones.</li><li>Los planea en el Calendario.</li><li>Guarda prendas, tiendas y outfits en su clóset.</li><li>Registra sus medidas para ver su talla.</li></ul>" },
+  admin: { s: [["▥","Panel"],["⌂","Inicio"],["♙","Perfil"]], t: "<h3>Administradora</h3><ul><li>Ve el panel de tiendas con gráficas de precios, ofertas y productos.</li><li>Las gráficas se dibujan con <code>CustomPainter</code> con los datos de la API.</li></ul>" }
+};
+const barra = document.getElementById("tel-barra"), pant = document.getElementById("tel-pantalla"), rolPanel = document.getElementById("rol-panel");
+function ponerRol(r) {
+  const d = ROLES[r];
+  barra.innerHTML = d.s.map(([i, n], k) => `<span style="animation-delay:${k * .06}s"><b>${i}</b>${n}</span>`).join("");
+  pant.textContent = d.s[0][1];
+  rolPanel.innerHTML = d.t;
+  barra.querySelectorAll("span").forEach((s, k) => s.onclick = () => {
+    barra.querySelectorAll("span").forEach(x => x.classList.toggle("on", x === s));
+    pant.textContent = d.s[k][1];
+  });
+  barra.firstElementChild.classList.add("on");
+  document.querySelectorAll("[data-rol]").forEach(b => b.classList.toggle("on", b.dataset.rol === r));
+}
+document.querySelectorAll("[data-rol]").forEach(b => b.onclick = () => ponerRol(b.dataset.rol));
+ponerRol("visitante");</script>
+</body>
+</html>

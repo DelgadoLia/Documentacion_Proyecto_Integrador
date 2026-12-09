@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<title>Arquitectura y estado · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/flutter-docs.css">
+</head>
+<body class="inner">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Desarrollo de Aplicaciones Móviles</div>
+  <h1>Arquitectura y estado</h1>
+  <p>Capas del código, manejo del estado y ciclo de vida.</p>
+</header>
+<div class="fl-container">
+<section class="fl-poster">
+  <div class="fl-poster-top"><span>CLUE-ME-IN</span><span>ARQUITECTURA</span></div>
+  <div class="fl-poster-title"><span>CAPAS,</span><span>ESTADO &amp;</span><span>CICLO.</span></div>
+  <div class="fl-poster-bottom"><span>LIB · CORE · DATA · LOGIC · UI</span><a href="#capas">EXPLORAR ↓</a></div>
+</section>
+<section class="fl-section rv" id="capas">
+<div class="fl-heading"><small>01 / ARQUITECTURA EN CAPAS</small><h2>¿Cómo está organizado el código?</h2><p>El código en <code>lib</code> se divide en capas. Cada una tiene una sola responsabilidad y solo habla con la de abajo: así se puede cambiar el diseño sin tocar los datos, o la API sin tocar las pantallas.</p></div>
+<div class="fl-note">Pasa el cursor sobre cada capa o haz clic en ella (o en los botones) para ver qué archivos tiene y qué hace.</div>
+<div class="fl-duo">
+  <div class="fl-box"><div class="fl-stage" id="capas-stage" data-panel="capas-panel" data-inicio="logic">
+<svg viewBox="0 0 800 470" aria-label="Capas de la aplicación">
+  <defs><linearGradient id="gCapa" x1="0" x2="1"><stop offset="0" stop-color="#fff8fc"/><stop offset="1" stop-color="#f7d5e9"/></linearGradient></defs>
+  <path class="fl-flujo" d="M440 92 V118 M440 172 V198 M440 252 V278 M330 332 V385 M560 332 V385"/>
+  <g class="fl-pieza" data-k="core" data-t="core" data-d="Colores, letras y tema compartido por toda la app.">
+    <rect x="30" y="40" width="110" height="292" rx="16" fill="#493c9d"/>
+    <text x="85" y="180" text-anchor="middle" fill="#fff" font-family="Comfortaa" font-weight="700" font-size="16">CORE</text>
+    <text x="85" y="202" text-anchor="middle" fill="#ffd5a0" font-family="Quicksand" font-size="11">tema</text>
+  </g>
+  <g class="fl-pieza" data-k="screens" data-t="ui/screens" data-d="Las pantallas completas: Inicio, Catálogo, Creador, Calendario, Favoritos, Perfil, Admin.">
+    <rect x="160" y="40" width="560" height="52" rx="14" fill="#e743a0"/>
+    <text x="440" y="72" text-anchor="middle" fill="#fff" font-family="Comfortaa" font-weight="700" font-size="16">UI · PANTALLAS</text>
+  </g>
+  <g class="fl-pieza" data-k="widgets" data-t="ui/widgets" data-d="Piezas que se reutilizan en varias pantallas.">
+    <rect x="160" y="120" width="560" height="52" rx="14" fill="#c86fc9"/>
+    <text x="440" y="152" text-anchor="middle" fill="#fff" font-family="Comfortaa" font-weight="700" font-size="16">UI · WIDGETS REUTILIZABLES</text>
+  </g>
+  <g class="fl-pieza" data-k="logic" data-t="logic" data-d="AppState guarda el estado de la usuaria y avisa a las pantallas.">
+    <rect x="160" y="200" width="560" height="52" rx="14" fill="#963b9c"/>
+    <text x="440" y="232" text-anchor="middle" fill="#fff" font-family="Comfortaa" font-weight="700" font-size="16">LÓGICA · APPSTATE</text>
+  </g>
+  <g class="fl-pieza" data-k="data" data-t="data" data-d="Habla con la API y con el almacenamiento del dispositivo.">
+    <rect x="160" y="280" width="560" height="52" rx="14" fill="#6a3ec8"/>
+    <text x="440" y="312" text-anchor="middle" fill="#fff" font-family="Comfortaa" font-weight="700" font-size="16">DATOS · API Y ALMACENAMIENTO</text>
+  </g>
+  <g class="fl-pieza" data-k="api" data-t="API REST" data-d="FastAPI en Azure, detrás de Nginx con HTTPS.">
+    <rect x="200" y="385" width="260" height="60" rx="30" fill="url(#gCapa)" stroke="#17122b" stroke-width="2"/>
+    <text x="330" y="412" text-anchor="middle" fill="#17122b" font-family="Comfortaa" font-weight="700" font-size="14">API REST · AZURE</text>
+    <text x="330" y="431" text-anchor="middle" fill="#963b9c" font-family="Quicksand" font-size="11">fuente de verdad</text>
+  </g>
+  <g class="fl-pieza" data-k="local" data-t="Almacenamiento local" data-d="SQLite en Android y Windows; el navegador en la web.">
+    <rect x="480" y="385" width="260" height="60" rx="30" fill="url(#gCapa)" stroke="#17122b" stroke-width="2"/>
+    <text x="610" y="412" text-anchor="middle" fill="#17122b" font-family="Comfortaa" font-weight="700" font-size="14">DISPOSITIVO</text>
+    <text x="610" y="431" text-anchor="middle" fill="#963b9c" font-family="Quicksand" font-size="11">SQLite · navegador</text>
+  </g>
+</svg><div class="fl-tip"></div></div></div>
+  <div class="fl-box fl-panel" id="capas-panel"></div>
+</div>
+<div class="fl-btns" data-stage="capas-stage"><button data-k="core">Core</button><button data-k="screens">Pantallas</button><button data-k="widgets">Widgets</button><button data-k="logic">Lógica</button><button data-k="data">Datos</button><button data-k="api">API</button><button data-k="local">Dispositivo</button></div>
+
+<template id="k-core"><h3>core · el diseño</h3><ul><li><code>app_theme.dart</code> define el tema de Material: colores, letras, botones y campos.</li><li>Todas las pantallas usan el mismo tema, por eso se ven iguales en Android, Windows y web.</li><li>No depende de ninguna otra capa.</li></ul></template>
+<template id="k-screens"><h3>ui/screens · las pantallas</h3><ul><li>Inicio, Catálogo, Creador de outfits, Calendario, Favoritos, Perfil, Mis medidas, Inicio de sesión y Panel de administración.</li><li><code>shell_principal.dart</code> arma la barra de navegación según el rol.</li><li>Solo dibujan y reaccionan a la usuaria: la información la piden a la capa de lógica.</li></ul></template>
+<template id="k-widgets"><h3>ui/widgets · piezas reutilizables</h3><ul><li><code>PrendaCard</code>: la tarjeta de prenda que aparece en el catálogo, el Creador, los carruseles y Favoritos.</li><li><code>EstadoCatalogo</code>: muestra el indicador de carga o el error con el botón Reintentar.</li><li><code>graficas.dart</code>: las gráficas del panel de administración, dibujadas con <code>CustomPainter</code>.</li><li><code>selector_foto.dart</code>: el menú de la foto de perfil.</li></ul></template>
+<template id="k-logic"><h3>logic · el estado</h3><ul><li><code>AppState</code> extiende <code>ChangeNotifier</code>: guarda la sesión, las medidas, los favoritos, los outfits y el calendario.</li><li>Cuando algo cambia llama a <code>notifyListeners()</code> y las pantallas se redibujan.</li><li><code>AppScope</code> reparte el estado a toda la app con un <code>InheritedNotifier</code>.</li></ul></template>
+<template id="k-data"><h3>data · los datos</h3><ul><li><code>api_cliente.dart</code>: todas las peticiones HTTP, con token, JSON y tiempo límite de 15 segundos.</li><li><code>modelos.dart</code>: convierte el JSON en objetos (<code>fromJson</code>) y al revés (<code>toJson</code>).</li><li><code>almacenamiento_sqlite.dart</code> y <code>almacenamiento_web.dart</code>: guardan los datos en el dispositivo.</li><li>Los repositorios separan el catálogo de los datos de cada usuaria.</li></ul></template>
+<template id="k-api"><h3>API REST del equipo</h3><ul><li>Hecha en Python con FastAPI y publicada en una máquina virtual de Azure.</li><li>Nginx recibe las peticiones por HTTPS y las pasa al contenedor de Docker.</li><li>Es la fuente de verdad: si el servidor rechaza un cambio, la app lo deshace.</li></ul></template>
+<template id="k-local"><h3>Almacenamiento del dispositivo</h3><ul><li>Android y Windows: base de datos SQLite.</li><li>Web: el almacenamiento del navegador, porque ahí no existe SQLite.</li><li>Se elige automáticamente al compilar con una exportación condicional.</li></ul></template>
+
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>02 / ESTADO</small><h2>¿Qué pasa cuando marcas un favorito?</h2><p>Al tocar el corazón de una prenda, el cambio aparece al instante en todas las pantallas y después se confirma con el servidor. Si el servidor falla, el cambio se deshace y se avisa.</p></div>
+<div class="fl-pasos" id="seq-fav">
+  <div class="fl-paso" data-paso="1"><b>1</b><h4>Toque</h4><p>El corazón de <code>PrendaCard</code> llama a <code>alternarPrendaFavorita</code>.</p></div>
+  <div class="fl-paso" data-paso="2"><b>2</b><h4>AppState</h4><p><code>_alternar</code> agrega la prenda; si ya estaba, la quita.</p></div>
+  <div class="fl-paso" data-paso="3"><b>3</b><h4>Aviso</h4><p><code>notifyListeners()</code> avisa que hubo un cambio.</p></div>
+  <div class="fl-paso" data-paso="4"><b>4</b><h4>Pantallas</h4><p>Catálogo, Favoritos y Perfil se redibujan solos.</p></div>
+  <div class="fl-paso" data-paso="5"><b>5</b><h4>Dispositivo</h4><p>Se guarda en SQLite dentro de una transacción.</p></div>
+  <div class="fl-paso" data-paso="6"><b>6</b><h4>Servidor</h4><p><code>_enServidor</code> envía el favorito a la API.</p></div>
+  <div class="fl-paso" data-paso="7"><b>7</b><h4 id="fav-fin">Listo</h4><p id="fav-fin-p">El servidor confirma y todo queda igual en los demás dispositivos.</p></div>
+</div>
+<div class="fl-btns"><button id="fav-ok">▶ Marcar favorito</button><button id="fav-falla" class="oscuro">✕ Simular falla del servidor</button></div>
+<p class="fl-msg" id="fav-msg"></p>
+<div class="fl-cards dos">
+  <article class="fl-card"><h3>AppScope.of</h3><p>La pantalla lee el estado <strong>y se suscribe</strong>: cada vez que AppState cambia, se vuelve a dibujar. Se usa para dibujar información.</p></article>
+  <article class="fl-card"><h3>AppScope.read</h3><p>Solo lee el estado, <strong>sin suscribirse</strong>. Se usa dentro de botones para pedir un cambio sin redibujar de más.</p></article>
+</div>
+<div class="fl-cards">
+  <article class="fl-card"><h3>StatelessWidget</h3><p>Solo dibuja lo que recibe y no guarda nada propio. Ejemplo: la tarjeta de prenda.</p></article>
+  <article class="fl-card"><h3>StatefulWidget</h3><p>Guarda datos que cambian mientras la pantalla está abierta, con <code>setState</code>. Ejemplo: los filtros del catálogo.</p></article>
+  <article class="fl-card"><h3>La regla</h3><p>Lo que es de la usuaria (favoritos, outfits, medidas) vive en AppState. Lo que solo importa en una pantalla vive en su propio estado.</p></article>
+</div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>03 / CICLO DE VIDA</small><h2>¿Qué hace la app al salir y volver?</h2><p>La app escucha su ciclo de vida con <code>WidgetsBindingObserver</code> en <code>main.dart</code>. Así puede ponerse al día cuando la usuaria regresa, por ejemplo después de usarla en la computadora.</p></div>
+<div class="fl-pasos cinco" id="seq-ciclo">
+  <div class="fl-paso" data-paso="a"><b>1</b><h4>initState</h4><p>Abre el almacenamiento, carga el catálogo y empieza a escuchar el ciclo de vida.</p></div>
+  <div class="fl-paso" data-paso="b"><b>2</b><h4>Segundo plano</h4><p>La usuaria cambia a otra app o a la cámara.</p></div>
+  <div class="fl-paso" data-paso="c"><b>3</b><h4>resumed</h4><p>Regresa: si el catálogo no había cargado, lo intenta otra vez.</p></div>
+  <div class="fl-paso" data-paso="d"><b>4</b><h4 id="ciclo-h">¿Pasó un minuto?</h4><p id="ciclo-p">Si pasó más de un minuto, llama a <code>sincronizar()</code> y trae los cambios del servidor.</p></div>
+  <div class="fl-paso" data-paso="e"><b>5</b><h4>dispose</h4><p>Al cerrar deja de escuchar y libera AppState.</p></div>
+</div>
+<div class="fl-btns"><button id="ciclo-corto">Volver en 10 segundos</button><button id="ciclo-largo">Volver después de 5 minutos</button></div>
+<p class="fl-msg" id="ciclo-msg"></p>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>04 / CARPETAS</small><h2>Estructura del proyecto</h2></div>
+<div class="fl-term"><div class="fl-term-bar"><i></i><i></i><i></i><span>app/lib</span></div><pre>lib/
+├── main.dart                 <span class="c"># arranque y ciclo de vida</span>
+├── core/                     <span class="c"># tema, colores y letras</span>
+├── data/                     <span class="c"># API, modelos y almacenamiento</span>
+│   ├── api_cliente.dart
+│   ├── modelos.dart
+│   ├── almacenamiento.dart   <span class="c"># elige SQLite o navegador</span>
+│   ├── almacenamiento_sqlite.dart
+│   └── almacenamiento_web.dart
+├── logic/                    <span class="c"># estado de la app</span>
+│   ├── app_state.dart
+│   └── app_scope.dart
+└── ui/
+    ├── shell_principal.dart  <span class="c"># barra de navegación</span>
+    ├── screens/              <span class="c"># pantallas</span>
+    └── widgets/              <span class="c"># piezas reutilizables</span></pre></div>
+</section>
+
+<section class="fl-final rv"><h2>Cada capa hace una sola cosa.</h2><p>Separar la interfaz, la lógica y los datos permitió trabajar el diseño, la conexión a la API y el almacenamiento local por separado, y probar cada parte con pruebas automáticas.</p></section>
+<nav class="fl-nav"><a href="flutter-resumen.html">← La app en Flutter</a><a href="flutter-pantallas.html">Pantallas y navegación →</a></nav>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/flutter-docs.js"></script>
+<script>const fav = document.getElementById("seq-fav"), favMsg = document.getElementById("fav-msg");
+const favFin = document.getElementById("fav-fin"), favFinP = document.getElementById("fav-fin-p");
+document.getElementById("fav-ok").onclick = () => {
+  favFin.textContent = "Listo"; favFinP.textContent = "El servidor confirma y todo queda igual en los demás dispositivos.";
+  flSecuencia(fav, [["1","Tocaste el corazón."],["2","AppState agrega la prenda a tus favoritas."],["3","notifyListeners() avisa del cambio."],["4","Todas las pantallas muestran el favorito."],["5","Se guarda en el dispositivo."],["6","Se envía a la API..."],["7","El servidor respondió 200: favorito guardado."]], favMsg);
+};
+document.getElementById("fav-falla").onclick = () => {
+  favFin.textContent = "Se deshace"; favFinP.textContent = "La API falló: deshacer quita el favorito y se muestra un aviso.";
+  flSecuencia(fav, [["1","Tocaste el corazón."],["2","AppState agrega la prenda a tus favoritas."],["3","notifyListeners() avisa del cambio."],["4","Todas las pantallas muestran el favorito."],["5","Se guarda en el dispositivo."],["6","Se envía a la API..."],["7","El servidor no respondió: el cambio se deshizo y se avisó a la usuaria.",1]], favMsg);
+};
+const ciclo = document.getElementById("seq-ciclo"), cicloMsg = document.getElementById("ciclo-msg");
+document.getElementById("ciclo-corto").onclick = () => {
+  document.getElementById("ciclo-h").textContent = "Menos de un minuto";
+  document.getElementById("ciclo-p").textContent = "No vuelve a pedir todo al servidor: así no se satura al regresar de la cámara.";
+  flSecuencia(ciclo, [["a","La app arrancó."],["b","La usuaria salió un momento."],["c","Regresó a la app (resumed)."],["d","Pasaron 10 segundos: no hace falta sincronizar."]], cicloMsg);
+};
+document.getElementById("ciclo-largo").onclick = () => {
+  document.getElementById("ciclo-h").textContent = "Más de un minuto";
+  document.getElementById("ciclo-p").innerHTML = "Llama a <code>sincronizar()</code>: trae medidas, outfits, favoritos y calendario.";
+  flSecuencia(ciclo, [["a","La app arrancó."],["b","La usuaria salió y usó la app en la computadora."],["c","Regresó a la app (resumed)."],["d","Pasaron 5 minutos: se sincroniza con el servidor."],["e","Al cerrar la app, se libera todo."]], cicloMsg);
+};</script>
+</body>
+</html>

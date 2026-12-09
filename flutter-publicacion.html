@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<title>Multiplataforma y publicación · Clue-me-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modales.css">
+<link rel="stylesheet" href="css/flutter-docs.css">
+</head>
+<body class="inner">
+<aside id="side"></aside>
+<main>
+<header class="hdr">
+  <div class="crumb">Clue-me-in / Desarrollo de Aplicaciones Móviles</div>
+  <h1>Multiplataforma y publicación</h1>
+  <p>Adaptación a cada dispositivo, compilación, pruebas y publicación.</p>
+</header>
+<div class="fl-container">
+<section class="fl-poster">
+  <div class="fl-poster-top"><span>CLUE-ME-IN</span><span>MULTIPLATAFORMA</span></div>
+  <div class="fl-poster-title"><span>UN CÓDIGO,</span><span>TRES</span><span>PLATAFORMAS.</span></div>
+  <div class="fl-poster-bottom"><span>APK · WINDOWS · WEB · GITHUB RELEASE · RENDER</span><a href="#tamanos">EXPLORAR ↓</a></div>
+</section>
+<section class="fl-section rv" id="tamanos">
+<div class="fl-heading"><small>01 / ADAPTACIÓN</small><h2>La pantalla se acomoda sola</h2><p>La app no pregunta "¿esto es un celular?": mide el ancho disponible con <code>MediaQuery</code> y decide el acomodo. Por eso también se adapta al girar el celular o al hacer más chica la ventana.</p></div>
+<div class="fl-box fl-sim">
+  <label for="ancho" style="font-weight:700;font-size:12px">Mueve la barra para cambiar el ancho de la pantalla: <span id="ancho-txt"></span></label>
+  <input type="range" id="ancho" min="340" max="1400" value="1200" step="10">
+  <div class="fl-marco" id="marco"><div class="fl-marco-barra" id="marco-barra"></div><div class="fl-marco-cuerpo" id="marco-cuerpo"><div class="tablero">TABLERO DEL OUTFIT</div><div>PRENDAS</div></div></div>
+  <p class="fl-msg" id="ancho-msg" style="text-align:center;margin-top:12px"></p>
+</div>
+<div class="fl-scroll"><table class="fl-table"><thead><tr><th>Ancho</th><th>Qué cambia</th><th>Dónde</th></tr></thead><tbody><tr><td>Menos de 700 px</td><td>La barra de secciones pasa abajo (<code>NavigationBar</code>), como en el celular</td><td><code>shell_principal.dart</code></td></tr><tr><td>De 700 a 999 px</td><td>Barra superior solo con íconos</td><td><code>shell_principal.dart</code></td></tr><tr><td>1000 px o más</td><td>Barra superior con íconos y nombres</td><td><code>conEtiquetas: ancho &gt;= 1000</code></td></tr><tr><td>1100 px o más</td><td>El Creador muestra el tablero y las prendas en dos columnas</td><td><code>creador_screen.dart</code></td></tr></tbody></table></div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>02 / INTERACCIÓN</small><h2>Dedo, mouse y teclado</h2></div>
+<div class="fl-cards">
+  <article class="fl-card"><h3>Pantalla táctil</h3><ul><li>Los carruseles se deslizan con el dedo.</li><li>Jalar hacia abajo recarga el Inicio.</li><li>Dejar el dedo apretado muestra la ayuda de los botones.</li></ul></article>
+  <article class="fl-card"><h3>Mouse</h3><ul><li><code>MouseRegion</code> detecta el cursor: las tarjetas se levantan al pasar encima.</li><li>Los carruseles se mueven solos y se pausan con el mouse encima.</li><li>La ayuda aparece al pasar el cursor.</li></ul></article>
+  <article class="fl-card"><h3>Teclado</h3><ul><li>En Mis medidas se abre el teclado numérico y solo se aceptan números.</li><li>Enter pasa al siguiente campo o envía el formulario.</li></ul></article>
+</div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>03 / COMPILACIÓN</small><h2>Del código a las tres plataformas</h2><p>Las tres versiones salen del mismo proyecto en modo <code>--release</code> (optimizado). La dirección de la API se indica al compilar.</p></div>
+<div class="fl-pasos" id="seq-build">
+  <div class="fl-paso" data-paso="1"><b>1</b><h4>Código</h4><p>Un solo proyecto en <code>app/lib</code>.</p></div>
+  <div class="fl-paso" data-paso="2"><b>2</b><h4>Pruebas</h4><p><code>flutter analyze</code> y <code>flutter test</code> sin errores.</p></div>
+  <div class="fl-paso" data-paso="3"><b>3</b><h4>Android</h4><p><code>ClueMeIn.apk</code></p></div>
+  <div class="fl-paso" data-paso="4"><b>4</b><h4>Windows</h4><p><code>ClueMeIn-Windows.zip</code> con el .exe y sus archivos.</p></div>
+  <div class="fl-paso" data-paso="5"><b>5</b><h4>Web</h4><p>La carpeta <code>build/web</code>.</p></div>
+  <div class="fl-paso" data-paso="6"><b>6</b><h4>Publicación</h4><p>APK y Windows en GitHub Release v1.0.1; la web en Render.</p></div>
+</div>
+<div class="fl-btns"><button id="build-play">▶ Compilar y publicar</button></div>
+<p class="fl-msg" id="build-msg"></p>
+<div class="fl-term"><div class="fl-term-bar"><i></i><i></i><i></i><span>PowerShell · C:\proyectos\clue-me-in\app</span></div><pre>flutter build apk --release --dart-define=API_URL=https://cluemein.northcentralus.cloudapp.azure.com
+flutter build windows --release --dart-define=API_URL=https://cluemein.northcentralus.cloudapp.azure.com
+flutter build web --release --dart-define=API_URL=https://cluemein.northcentralus.cloudapp.azure.com</pre></div>
+<div class="fl-docs">
+  <a href="https://github.com/clue-me-in/clue-me-in/releases/latest" target="_blank" rel="noopener"><i>RELEASE</i><b>APK y Windows</b><span>Descarga desde GitHub Releases.</span></a>
+  <a href="https://clue-me-in.onrender.com" target="_blank" rel="noopener"><i>WEB</i><b>Versión web</b><span>Publicada en Render; se actualiza con cada cambio integrado a main.</span></a>
+  <a href="assets/flutter/docs/guia-de-instalacion-clue-me-in.pdf" target="_blank" rel="noopener"><i>PDF</i><b>Guía de instalación</b><span>Pasos y comandos para instalarla.</span></a>
+</div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>04 / PRUEBAS</small><h2>Comprobado antes de publicar</h2></div>
+<div class="fl-metrics">
+  <div><strong>31</strong><span>PRUEBAS AUTOMÁTICAS</span></div>
+  <div><strong>0</strong><span>PROBLEMAS EN ANALYZE</span></div>
+  <div><strong>3</strong><span>PLATAFORMAS PROBADAS</span></div>
+</div>
+<div class="fl-scroll"><table class="fl-table"><thead><tr><th>Archivo de pruebas</th><th>Qué comprueba</th></tr></thead><tbody><tr><td><code>widget_test.dart</code></td><td>Pruebas de la interfaz, entre ellas que el inicio de sesión valide los campos vacíos y entre con datos correctos.</td></tr><tr><td><code>almacenamiento</code> y <code>almacenamiento_web</code></td><td>Guardar y recuperar los datos después de cerrar la app, en SQLite y en el navegador.</td></tr><tr><td><code>sincronizacion</code></td><td>Que un cambio se deshaga si el servidor falla, la sesión vencida y la contraseña incorrecta.</td></tr><tr><td><code>tallas</code></td><td>El cálculo de la talla sugerida a partir de las medidas.</td></tr><tr><td><code>recomendaciones</code></td><td>El JSON que se envía al pedir recomendaciones.</td></tr><tr><td><code>busqueda</code></td><td>La búsqueda de prendas en el catálogo.</td></tr><tr><td><code>foto</code></td><td>El procesamiento de la foto de perfil.</td></tr></tbody></table></div>
+<div class="fl-note">Además se probaron a mano, en Android, Windows y web, la navegación, la captura de datos y la consulta a la API.</div>
+</section>
+
+<section class="fl-section rv">
+<div class="fl-heading"><small>05 / TRABAJO EN EQUIPO</small><h2>Cada cambio con su rastro</h2></div>
+<div class="fl-cards cuatro">
+  <article class="fl-card"><h3>Issue</h3><p>Cada tarea se registró como issue en el tablero del Project.</p></article>
+  <article class="fl-card"><h3>Rama</h3><p>Cada cambio se hizo en su propia rama; nadie sube directo a main.</p></article>
+  <article class="fl-card"><h3>Pull Request</h3><p>Se probó y lo revisaron las compañeras antes de integrarlo.</p></article>
+  <article class="fl-card"><h3>Bitácora</h3><p>El uso de IA y las decisiones técnicas quedaron registrados en el repositorio.</p></article>
+</div>
+</section>
+
+<section class="fl-final rv"><h2>Escrita una vez, disponible en todas partes.</h2><p>Clue-me-in se puede instalar en un celular Android, abrir en Windows o usar desde cualquier navegador, con la misma cuenta y los mismos datos.</p></section>
+<nav class="fl-nav"><a href="flutter-dispositivo.html">← Cámara y permisos</a><a href="index.html">Volver al inicio →</a></nav>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/flutter-docs.js"></script>
+<script>const ancho = document.getElementById("ancho"), marco = document.getElementById("marco");
+const barraM = document.getElementById("marco-barra"), cuerpo = document.getElementById("marco-cuerpo");
+const SECC = [["⌂","Inicio"],["✂","Creador"],["▦","Calendario"],["♡","Outfits"],["♙","Perfil"]];
+function medir() {
+  const v = +ancho.value;
+  document.getElementById("ancho-txt").textContent = v + " px";
+  const max = marco.parentElement.clientWidth - 40;
+  marco.style.width = Math.min(max, v / 1400 * max) + "px";
+  const cel = v < 700, nombres = v >= 1000;
+  barraM.innerHTML = SECC.map(([i, n]) => cel ? `<span style="display:flex;flex-direction:column;align-items:center">${i}<small style="font-size:7px">${n}</small></span>` : `<span>${i}${nombres ? " " + n : ""}</span>`).join("");
+  marco.style.flexDirection = cel ? "column-reverse" : "column";
+  cuerpo.style.gridTemplateColumns = v >= 1100 ? "1.3fr 1fr" : "1fr";
+  document.getElementById("ancho-msg").textContent = cel ? "Celular: barra abajo y el Creador en una columna."
+    : v < 1000 ? "Ventana mediana: barra arriba solo con íconos."
+    : v < 1100 ? "Barra arriba con nombres; el Creador sigue en una columna."
+    : "Computadora: barra con nombres y el Creador en dos columnas.";
+}
+ancho.oninput = medir; addEventListener("resize", medir); medir();
+document.getElementById("build-play").onclick = () => flSecuencia(document.getElementById("seq-build"), [["1","Se parte del mismo código."],["2","El análisis y las 31 pruebas pasan."],["3","flutter build apk genera el APK."],["4","flutter build windows genera el programa."],["5","flutter build web genera la página."],["6","Publicado: Release v1.0.1 y Render."]], document.getElementById("build-msg"), 900);</script>
+</body>
+</html>
