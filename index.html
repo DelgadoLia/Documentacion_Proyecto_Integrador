@@ -128,44 +128,39 @@
 (function(){
   const desk=document.getElementById('desk');
   const wins=[...desk.querySelectorAll('.win')];
-    const ENTREGAS = {
-    e1: {t:'PRIMERA_ENTREGA', h:`
-      <p><b>Temática, contexto y alcance.</b> Se definió Clue-me-in como una plataforma
-      de descubrimiento de moda que genera outfits con prendas de distintas tiendas a partir de
-      una prenda elegida.</p>
-      <ul>
-        <li>Planteamiento del problema y público objetivo.</li>
-        <li>Propuesta del equipo y carta de acuerdo de uso de IA.</li>
-        <li>Respuestas a las observaciones de la revisión anterior (cambio de temática,
-        criterio de fragmentación y algoritmo de combinaciones).</li>
-      </ul>`},
-    e2: {t:'SEGUNDA_ENTREGA', h:`
-      <p><b>Estructura del sistema definida.</b></p>
-      <ul>
-        <li>Esquema relacional con procedimientos, funciones y triggers.</li>
-        <li>Arquitectura distribuida y postura CAP (AP).</li>
-        <li>Estructura del proyecto Python con módulos, pruebas e integración continua.</li>
-        <li>Prototipo de pantallas y navegación en Flutter.</li>
-        <li>Análisis de riesgos y marco legal.</li>
-      </ul>`},
-    e3: {t:'TERCERA_ENTREGA', h:`
-      <p><b>Sistema en desarrollo.</b></p>
-      <ul>
-        <li>MongoDB para el análisis de datos.</li>
-        <li>Servicios en POO conectados a ambas bases y gráficas.</li>
-        <li>App con recursos del dispositivo, almacenamiento local y consumo de la API.</li>
-        <li>Criptografía aplicada, hardening y detección de intrusos.</li>
-      </ul>`},
-    e4: {t:'ENTREGA_FINAL', h:`
-      <p><b>Sistema integrado y publicado.</b> Reporte técnico, bitácora de IA, registro de
-      decisiones y defensa individual con prueba de falla en vivo.</p>
-      <ul>
-        <li><b>Base de datos:</b> cuatro nodos PostgreSQL con fragmentación mixta y replicación
-        lógica, router en Python con cola de escrituras, promoción de primarios, monitoreo con
-        Prometheus y Grafana, roles de mínimo privilegio, respaldos
-        verificados.</li>
-      </ul>`}
-  };
+  const ENTREGAS = {
+  e1: { t: 'PRIMERA_ENTREGA', h: `
+    <ul>
+      <li><b>Python:</b> propuesta del proyecto.</li>
+      <li><b>Seguridad:</b> análisis de riesgos.</li>
+      <li><b>Ingeniería de datos:</b> criterio de fragmentación y algoritmo de combinaciones.</li>
+      <li><b>Flutter:</b> planeación y diseño de pantallas.</li>
+    </ul>`},
+
+  e2: { t: 'SEGUNDA_ENTREGA', h: `
+    <ul>
+      <li><b>Python:</b> módulos, pruebas e integración continua; pandas y datos sintéticos.</li>
+      <li><b>Seguridad:</b> marco legal.</li>
+      <li><b>Ingeniería de datos:</b> esquema relacional y arquitectura distribuida (CAP: AP).</li>
+      <li><b>Flutter:</b> maqueta convertida en app Android.</li>
+    </ul>`},
+
+  e3: { t: 'TERCERA_ENTREGA', h: `
+    <ul>
+      <li><b>Python:</b> servicios en POO, gráficas y API.</li>
+      <li><b>Seguridad:</b> hardening.</li>
+      <li><b>Ingeniería de datos:</b> MongoDB para análisis de datos.</li>
+      <li><b>Flutter:</b> app funcional con BD local y API.</li>
+    </ul>`},
+
+  e4: { t: 'ENTREGA_FINAL', h: `
+    <ul>
+      <li><b>Python:</b> despliegue en Azure.</li>
+      <li><b>Seguridad:</b> auditoría final.</li>
+      <li><b>Ingeniería de datos:</b> 4 nodos PostgreSQL, fragmentación mixta, replicación lógica, router con cola, Prometheus y Grafana.</li>
+      <li><b>Flutter:</b> publicada en Android, Windows y web.</li>
+    </ul>`}
+};
   desk.addEventListener('click', ev => {
     const b = ev.target.closest('.ver');
     if (!b) return;
